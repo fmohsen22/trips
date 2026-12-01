@@ -43,3 +43,4 @@ body.print .daybar,body.print .hero-cta{display:none}body.print .day,body.print 
 .fg h3{font-size:1rem;margin-top:10px}.fg ul{margin-top:.2em}
 .wx{margin:10px 0 4px;font-size:.9rem}.wx p{margin:0 0 6px;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .wx .live{color:var(--muted);font-size:.85rem}.wx .livef{color:var(--accent)}
+.insopt{margin-bottom:12px}.insopt .card.pick{border:2px solid var(--accent)}.insopt .big2{font-weight:800;font-size:1.05rem;margin:.2em 0}.insopt h3{margin:.1em 0}

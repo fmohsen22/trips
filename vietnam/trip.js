@@ -127,7 +127,7 @@
       </section>`; }).join('')}
       ${T.clothes ? `<section class="stop" id="clothes"><h2>🧥 ${esc(T.clothes.t)}</h2><p class="muted">${esc(T.clothes.p)}</p><div class="grid3">${T.clothes.rows.map(r => `<div class="card"><p class="eyebrow">${esc(r.dates)}</p><h3>${esc(r.place)}</h3><p><b>${esc(r.temp)}</b></p><p>${esc(r.feel)}</p></div>`).join('')}<div class="card"><h3>👕 Packing rules</h3><ul class="pros">${T.clothes.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>` : ''}
       <section class="stop"><h2>🧭 Useful every day</h2><div class="grid3">${T.practical.map(p => `<div class="card"><div class="ico">${p.icon}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${srcs(p.src)}</div>`).join('')}</div></section>
-      ${T.insurance ? `<section class="stop"><h2>🩺 ${esc(T.insurance.t)}</h2><div class="card">${T.insurance.p.map(x => `<p>${esc(x)}</p>`).join('')}<ul class="pros">${T.insurance.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${srcs(T.insurance.src)}</div></section>` : ''}
+      ${T.insurance ? `<section class="stop"><h2>🩺 ${esc(T.insurance.t)}</h2>${T.insurance.p.map(x => `<p class="muted">${esc(x)}</p>`).join('')}<div class="grid2 insopt">${(T.insurance.options || []).map((o, i) => `<div class="card ${i ? '' : 'pick'}"><p class="eyebrow">${esc(o.tag)}</p><h3>${esc(o.name)}</h3><p class="big2">${esc(o.price)}</p><p>${esc(o.d)}</p><p><a class="btn small" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.link)} ↗</a></p></div>`).join('')}</div><div class="card"><ul class="pros">${T.insurance.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${srcs(T.insurance.src)}</div></section>` : ''}
       <section class="stop"><h2>💶 What we have paid</h2><div class="tablewrap"><table class="tbl"><tbody>${T.paid.map(p => `<tr><td><b>${esc(p.t)}</b><br><small>${esc(p.d)}</small></td><td>${esc(p.v)}</td></tr>`).join('')}</tbody></table></div></section>
       <p class="muted small">Photos are from Wikimedia Commons; tap a photo credit for the licence. Restaurant links open Google Maps or the place’s own website, where you can see photos, opening hours and the menu. Opening times and prices change — check the day before.</p>`;
     updateProgress();
@@ -144,7 +144,7 @@
     const b = $('#cl-bar'); if (b) { b.style.width = (n / a.length * 100) + '%'; $('#cl-txt').textContent = `${n} of ${a.length} done`; }
     $$('[data-gcount]').forEach(e => { const g = T.checklist[+e.dataset.gcount]; e.textContent = g.items.filter(isDone).length + ' / ' + g.items.length; });
   }
-  const item = it => `<label class="check todo"><input type="checkbox" data-todo="${esc(it.id)}" ${isDone(it) ? 'checked' : ''}><span><b>${esc(it.t)}</b> ${it.when ? `<em>${esc(it.when)}</em>` : ''}<small>${esc(it.d || '')} ${srcs(it.src)}</small></span></label>`;
+  const item = it => `<label class="check todo"><input type="checkbox" data-todo="${esc(it.id)}" ${isDone(it) ? 'checked' : ''}><span><b>${esc(it.t)}</b> ${it.when ? `<em>${esc(it.when)}</em>` : ''}<small>${esc(it.d || '')} ${it.links ? srcs(it.links).replace('Source: ', 'Links: ') : ''}${srcs(it.src)}</small></span></label>`;
   function renderChecklist() {
     const [must, ...rest] = T.checklist;
     $('#checklist').innerHTML = `<div class="head"><div><h2>Checklist</h2><p class="muted">Everything left to do before and during the trip. Tick things off — the ticks are shared between us once online saving is on.</p></div></div>
