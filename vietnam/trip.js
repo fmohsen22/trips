@@ -88,7 +88,7 @@
         <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Jump to today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div>
         <div class="hero-card"><small>${toGo > 0 ? 'Countdown — we fly on 28 December in' : cur ? 'We are on' : 'Trip'}</small><div class="big">${toGo > 0 ? toGo + ' day' + (toGo > 1 ? 's' : '') : cur ? 'Day ' + cur.n : '🌴'}</div>
           <p class="muted small" id="prog"></p><ol class="steps">${T.stops.map(s => `<li><a href="#stop-${s.id}"><span class="fl-n">${s.nights}</span><span><b>${s.emoji} ${esc(s.city)}</b><small>${esc(s.dates)} · ${esc(s.hotel)}</small></span></a></li>`).join('')}</ol></div></div>
-      ${PRINT ? '' : `<div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div>`}
+      ${PRINT ? '' : `<div class="daybar"><button class="dnav" data-dir="-1" aria-label="Earlier days" hidden>‹</button><div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div><button class="dnav" data-dir="1" aria-label="Later days" hidden>›</button></div>`}
       ${T.alerts && T.alerts.length ? `<div class="must"><h2>⚠️ Still to sort out</h2>${T.alerts.map(a => `<p><b>${esc(a.t)}</b> ${esc(a.d)}</p>`).join('')}</div>` : ''}
       <h2>✈️ Our flights</h2><div class="grid2">${T.flights.map(flightCard).join('')}</div>
       <details class="fold card" ${PRINT ? 'open' : ''}><summary><b>🧾 Everything to remember for the flights</b> — before, at the airports, in Istanbul, and if something goes wrong</summary><div class="grid2 fg">${T.flightGuide.map(g => `<div><h3>${g.icon} ${esc(g.t)}</h3><ul class="pros">${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${srcs(g.src)}</div>`).join('')}</div></details>
@@ -109,6 +109,7 @@
       <section class="stop"><h2>💶 What we have paid</h2><div class="tablewrap"><table class="tbl"><tbody>${T.paid.map(p => `<tr><td><b>${esc(p.t)}</b><br><small>${esc(p.d)}</small></td><td>${esc(p.v)}</td></tr>`).join('')}</tbody></table></div></section>
       <p class="muted small">Photos are from Wikimedia Commons; tap a photo credit for the licence. Restaurant links open Google Maps or the place’s own website, where you can see photos, opening hours and the menu. Opening times and prices change — check the day before.</p>`;
     updateProgress();
+    dayBar();
   }
 
   /* ---------- checklist ---------- */
@@ -146,6 +147,23 @@
     if (t.id === 'theme') { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('smv.theme', JSON.stringify(r.dataset.theme)); } catch (x) { } }
     if (t.id === 'print') window.open('itinerary.pdf', '_blank');
   });
+  function dayBar() {
+    const bar = document.querySelector('.daychips'); if (!bar) return;
+    const [prev, next] = document.querySelectorAll('.dnav');
+    if (dayBar.ac) dayBar.ac.abort(); dayBar.ac = new AbortController(); const signal = dayBar.ac.signal;
+    const upd = () => { const max = bar.scrollWidth - bar.clientWidth; prev.hidden = bar.scrollLeft < 4; next.hidden = bar.scrollLeft > max - 4; };
+    bar.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd, { signal });
+    bar.addEventListener('wheel', e => { if (bar.scrollWidth <= bar.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); bar.scrollLeft += e.deltaY; }, { passive: false });
+    [prev, next].forEach(b => b.onclick = () => bar.scrollBy({ left: b.dataset.dir * bar.clientWidth * 0.7, behavior: 'smooth' }));
+    let sx = null, sl = 0, moved = false;
+    bar.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { sx = e.clientX; sl = bar.scrollLeft; moved = false; } });
+    addEventListener('pointermove', e => { if (sx === null) return; if (Math.abs(e.clientX - sx) > 5) moved = true; if (moved) bar.scrollLeft = sl - (e.clientX - sx); }, { signal });
+    addEventListener('pointerup', () => { sx = null; }, { signal });
+    bar.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    bar.addEventListener('dragstart', e => e.preventDefault());
+    const on = bar.querySelector('.on'); if (on) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2;
+    upd();
+  }
   document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.map && d.open && !d.querySelector('iframe')) d.insertAdjacentHTML('beforeend', `<iframe class="map" loading="lazy" title="Hotel map" src="${esc(d.dataset.map)}"></iframe>`); }, true);
   document.addEventListener('change', e => { const d = e.target.dataset; if (d.todo) { todo[d.todo] = e.target.checked; ls.set('todo', todo); updateProgress(); } });
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'checklist' || h === 'itinerary') go(h); else if (/^(day|stop-)/.test(h) && tab !== 'itinerary') { go('itinerary', true); const el = document.getElementById(h); if (el) el.scrollIntoView(); } });

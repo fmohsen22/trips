@@ -17,7 +17,10 @@
 .recs{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px}
 .recs summary{cursor:pointer;font-weight:700;color:var(--accent)}.rec{margin-top:10px}.rec b{font-size:.92rem}.rec p{margin:.15em 0;font-size:.92rem}
 .vchips{display:flex;flex-wrap:wrap;gap:6px}.vchips .chip,.daychips .chip{text-decoration:none}
-.daychips{margin:14px 0;position:sticky;top:54px;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:6px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.daybar{margin:14px 0;position:sticky;top:54px;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px}
+.daychips{flex:1;min-width:0;padding:6px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.dnav{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}.dnav:hover{border-color:var(--accent);color:var(--accent)}.dnav[hidden]{display:block;visibility:hidden}
+@media(hover:none),(max-width:640px){.dnav,.dnav[hidden]{display:none}}
 .daychips::-webkit-scrollbar{display:none}.daychips .chip{flex:none;font-size:.78rem;padding:4px 10px}
 .warnnote{background:var(--warn-bg);color:var(--ink)}
 .flight .legs{list-style:none;margin:10px 0;padding:0}.legs li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 0}
@@ -29,7 +32,7 @@
 .progress{display:flex;gap:12px;align-items:center;margin-bottom:14px}.pbar{flex:1;height:12px;background:var(--line);border-radius:999px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
 .steps .fl-n{background:var(--accent-soft);color:var(--ink)}
 .hero-card .big{margin-bottom:2px}
-body.print .daychips,body.print .hero-cta{display:none}body.print .day,body.print .venue{break-inside:avoid}body.print .stop{break-before:page}
+body.print .daybar,body.print .hero-cta{display:none}body.print .day,body.print .venue{break-inside:avoid}body.print .stop{break-before:page}
 .check b{white-space:normal}.must p{margin:.4em 0}
 .stop-head.nophoto{grid-template-columns:1fr}
 .dayph{margin:12px 0 0}.dayph img{height:230px}
