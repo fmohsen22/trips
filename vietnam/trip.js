@@ -1,0 +1,149 @@
+/* Sophie & Mohsey in Vietnam — booked trip: itinerary + checklist. Content lives in trip-data.js. */
+(function () {
+  'use strict';
+  const T = window.BOOKED;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PRINT = new URLSearchParams(location.search).has('print');
+  const PFX = 'vt.';
+  const ls = {
+    get(k, d) { try { const v = localStorage.getItem(PFX + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); if (k === 'todo') { localStorage.setItem(PFX + 'ts', String(Date.now())); schedulePush(); } } catch (e) { } }
+  };
+
+  /* ---------- shared ticks (both of us see the same checklist) ---------- */
+  const API = '/api/state?trip=vietnam-booked';
+  let syncOn = false, pushT = null;
+  const localTs = () => { try { return +localStorage.getItem(PFX + 'ts') || 0; } catch (e) { return 0; } };
+  const syncStatus = (t, c) => { const el = $('#sync'); if (el) { el.textContent = t; el.className = 'sync ' + c; } };
+  function schedulePush() { if (!syncOn) return; clearTimeout(pushT); syncStatus('☁ saving…', 'busy'); pushT = setTimeout(push, 800); }
+  async function push() {
+    pushT = null;
+    try { const r = await fetch(API, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ts: localTs(), data: { todo: localStorage.getItem(PFX + 'todo') || '{}' } }) }); if (!r.ok) throw 0; syncStatus('☁ Shared · saved for both of us', 'on'); }
+    catch (e) { syncStatus('⚠ Could not save online — kept on this device', 'off'); }
+  }
+  async function pull() {
+    if (location.protocol === 'file:' || PRINT) return;
+    try {
+      const r = await fetch(API, { cache: 'no-store' }); if (!r.ok) throw 0; const j = await r.json(); syncOn = true;
+      if (j && typeof j.ts === 'number' && j.data && typeof j.data.todo === 'string' && j.ts > localTs()) {
+        if (pushT) return;
+        localStorage.setItem(PFX + 'todo', j.data.todo); localStorage.setItem(PFX + 'ts', String(j.ts)); todo = ls.get('todo', {}); if (tab === 'checklist') renderChecklist(); else updateProgress();
+      } else if (localTs() && (!j || localTs() > j.ts)) push();
+      syncStatus('☁ Shared · both of us see the same ticks', 'on');
+    } catch (e) { syncOn = false; syncStatus('💾 Saved on this device only', 'off'); }
+  }
+
+  /* ---------- helpers ---------- */
+  const iso = d => d.toISOString().slice(0, 10);
+  const today = iso(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4));
+  const fmt = (s, o) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', Object.assign({ timeZone: 'UTC' }, o));
+  const dayLong = s => fmt(s, { weekday: 'long', day: 'numeric', month: 'long' });
+  const dayShort = s => fmt(s, { day: 'numeric', month: 'short' });
+  const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  const srcs = a => (a && a.length) ? `<span class="srcs">Source: ${a.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</span>` : '';
+  const photo = (p, cls = '') => p && p.src ? `<figure class="ph ${cls}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.alt || '')}" onerror="this.closest('figure').remove()">${p.credit ? `<figcaption>${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">` : ''}Photo: ${esc(p.credit)}${p.page ? '</a>' : ''}</figcaption>` : ''}</figure>` : '';
+  const TYPE = { incl: ['good', 'included'], free: ['info', 'free time'], opt: ['warn', 'optional · extra cost'], move: ['info', 'travel'], idea: ['info', 'our idea'] };
+  const venue = id => { for (const s of T.stops) { const v = (s.venues || []).find(x => x.id === id); if (v) return Object.assign({ city: s.city }, v); } return null; };
+  const vLink = v => v.url || maps(v.name + ' ' + (v.city || ''));
+
+  /* ---------- itinerary ---------- */
+  function flightCard(f) {
+    return `<div class="card flight"><div class="tip-top"><span class="pill accent">${esc(f.label)}</span><span class="status good">✓ booked</span></div>
+      <h3>${esc(f.title)}</h3><p class="muted small">${esc(f.sub)}</p>
+      <ol class="legs">${f.legs.map(l => l.wait ? `<li class="wait">⏳ ${esc(l.wait)}</li>` : `<li><span class="lt"><b>${esc(l.dep)}</b><small>${esc(l.from)}</small></span><span class="lm"><i></i><small>${esc(l.no)} · ${esc(l.dur)}${l.seats ? ' · seats ' + esc(l.seats) : ''}</small></span><span class="lt r"><b>${esc(l.arr)}</b><small>${esc(l.to)}</small></span></li>`).join('')}</ol>
+      <ul class="pros">${f.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`;
+  }
+  function venueCard(v, city) {
+    return `<div class="card venue"><div class="tip-top"><span class="pill">${esc(v.kind)}</span><span class="muted small">${esc(v.price || '')}</span></div>
+      <h3>${esc(v.name)}</h3><p class="muted small">${esc(v.where || '')}${v.far ? ' · ' + esc(v.far) : ''}</p>
+      ${v.order ? `<p><b>Order:</b> ${esc(v.order)}</p>` : ''}<p>${esc(v.why || '')}</p>${v.note ? `<p class="small"><span class="status warn">${esc(v.note)}</span></p>` : ''}
+      <p class="small"><a href="${esc(v.url || maps(v.name + ' ' + city))}" target="_blank" rel="noopener">${v.url && !/google\.com\/maps/.test(v.url) ? 'Website ↗' : 'Photos, map & opening hours ↗'}</a>${v.url && !/google\.com\/maps/.test(v.url) ? ` · <a href="${esc(maps(v.name + ' ' + city))}" target="_blank" rel="noopener">Map & photos ↗</a>` : ''}</p>${srcs(v.src)}</div>`;
+  }
+  function dayCard(d) {
+    const isToday = d.date === today;
+    return `<article class="card day ${isToday ? 'today' : ''}" id="day${d.n}"><div class="day-head"><span class="dnum">${d.n}</span><div><h3>${esc(d.title)}</h3><p class="muted">${dayLong(d.date)}${isToday ? ' · <b>today</b>' : ''}${d.weather ? ' · ' + esc(d.weather) : ''}</p></div></div>
+      ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
+      <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
+      ${d.meals ? `<p class="meals">${d.meals.map(m => `<span class="pill ${m.inc ? 'accent' : ''}">${esc(m.t)}</span>`).join(' ')}</p>` : ''}
+      <details class="recs" ${PRINT || isToday ? 'open' : ''}><summary>💡 Our tips for this day</summary>
+        ${d.tips.map(t => `<div class="rec"><b>${esc(t.h)}</b><p>${esc(t.t)}</p>${t.v ? `<p class="vchips">${t.v.map(id => { const v = venue(id); return v ? `<a class="chip" href="${esc(vLink(v))}" target="_blank" rel="noopener">${esc(v.name)} ↗</a>` : ''; }).join('')}</p>` : ''}</div>`).join('')}
+      </details></article>`;
+  }
+  function renderItinerary() {
+    const first = T.days[0].date, last = T.days[T.days.length - 1].date;
+    const toGo = Math.round((Date.parse(first) - Date.parse(today)) / 864e5) - 1;
+    const cur = T.days.find(d => d.date === today);
+    const segs = [], seen = new Set(); T.days.forEach(d => { const l = segs[segs.length - 1]; if (l && l.stop.id === d.stop) l.days.push(d); else { segs.push({ stop: T.stops.find(q => q.id === d.stop), days: [d], first: !seen.has(d.stop) }); seen.add(d.stop); } });
+    $('#itinerary').innerHTML = `
+      <div class="hero"><div><p class="eyebrow">${dayShort(T.meta.leave)} → ${dayShort(last)} ${last.slice(0, 4)} · 18 days · 17 nights · all booked ✓</p>
+        <h1>Sophie &amp; Mohsey<br>in Vietnam <span>🌴</span></h1><p class="lede">${esc(T.meta.lede)}</p>
+        <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Jump to today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div>
+        <div class="hero-card"><small>${toGo > 0 ? 'We fly in' : cur ? 'We are on' : 'Trip'}</small><div class="big">${toGo > 0 ? toGo + ' day' + (toGo > 1 ? 's' : '') : cur ? 'Day ' + cur.n : '🌴'}</div>
+          <p class="muted small" id="prog"></p><ol class="steps">${T.stops.map(s => `<li><a href="#stop-${s.id}"><span class="fl-n">${s.nights}</span><span><b>${s.emoji} ${esc(s.city)}</b><small>${esc(s.dates)} · ${esc(s.hotel)}</small></span></a></li>`).join('')}</ol></div></div>
+      ${PRINT ? '' : `<div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div>`}
+      ${T.alerts && T.alerts.length ? `<div class="must"><h2>⚠️ Still to sort out</h2>${T.alerts.map(a => `<p><b>${esc(a.t)}</b> ${esc(a.d)}</p>`).join('')}</div>` : ''}
+      <h2>✈️ Our flights</h2><div class="grid2">${T.flights.map(flightCard).join('')}</div>
+      ${segs.map(g => { const s = g.stop; return `<section class="stop" ${g.first ? `id="stop-${s.id}"` : ''}>
+        ${g.first ? `<div class="stop-head ${s.photo ? '' : 'nophoto'}">${photo(s.photo, 'wide')}<div><p class="eyebrow">${esc(s.dates)} · ${s.nights} night${s.nights > 1 ? 's' : ''}</p><h2>${s.emoji} ${esc(s.city)}</h2><p>${esc(s.intro)}</p>
+          <p class="hotelline">🏨 <b>${esc(s.hotel)}</b> ${esc(s.hotelNote || '')} <a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a></p>
+          <p class="muted small">🌡 ${esc(s.weather)}</p></div></div>` : `<h2>${s.emoji} Back in ${esc(s.short || s.city)}</h2><p class="hotelline">🏨 <b>${esc(s.hotel)}</b> again for the last night. <a href="#stop-${s.id}">Places to eat and drink in ${esc(s.short || s.city)} ↑</a></p>`}
+        ${g.days.map(dayCard).join('')}
+        ${!g.first ? '' : `${(s.venues || []).length ? `<details class="fold card" ${PRINT ? 'open' : ''}><summary><b>🍜 Where to eat and drink in ${esc(s.short || s.city)}</b> — ${(s.venues || []).length} places with links</summary><div class="grid3">${s.venues.map(v => venueCard(v, s.city)).join('')}</div></details>` : ''}
+        ${(s.dishes || []).length || (s.walks || []).length || (s.warn || []).length ? `<div class="grid3 mini3">
+          ${(s.dishes || []).length ? `<div class="card"><h3>😋 Dishes not to miss</h3><ul class="pros">${s.dishes.map(x => `<li><b>${esc(x.n)}</b> — ${esc(x.d)}</li>`).join('')}</ul></div>` : ''}
+          ${(s.walks || []).length ? `<div class="card"><h3>🚶 Walks and free things</h3><ul class="pros">${s.walks.map(x => `<li><b>${esc(x.n)}</b>${x.t ? ' (' + esc(x.t) + ')' : ''} — ${esc(x.d)}</li>`).join('')}</ul></div>` : ''}
+          ${(s.warn || []).length ? `<div class="card"><h3>⚠️ Good to know</h3><ul class="cons">${s.warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>` : ''}
+        ${(s.extra || []).map(x => `<details class="fold card" ${PRINT ? 'open' : ''}><summary><b>${esc(x.t)}</b></summary>${x.p.map(p => `<p>${esc(p)}</p>`).join('')}${x.list ? `<ul class="pros">${x.list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${srcs(x.src)}</details>`).join('')}`}
+      </section>`; }).join('')}
+      <section class="stop"><h2>🧭 Useful every day</h2><div class="grid3">${T.practical.map(p => `<div class="card"><div class="ico">${p.icon}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${srcs(p.src)}</div>`).join('')}</div></section>
+      <section class="stop"><h2>💶 What we have paid</h2><div class="tablewrap"><table class="tbl"><tbody>${T.paid.map(p => `<tr><td><b>${esc(p.t)}</b><br><small>${esc(p.d)}</small></td><td>${esc(p.v)}</td></tr>`).join('')}</tbody></table></div></section>
+      <p class="muted small">Photos are from Wikimedia Commons; tap a photo credit for the licence. Restaurant links open Google Maps or the place’s own website, where you can see photos, opening hours and the menu. Opening times and prices change — check the day before.</p>`;
+    updateProgress();
+  }
+
+  /* ---------- checklist ---------- */
+  let todo = ls.get('todo', {});
+  const isDone = it => (it.id in todo) ? !!todo[it.id] : !!it.done;
+  const allItems = () => T.checklist.flatMap(g => g.items);
+  function updateProgress() {
+    const a = allItems(), n = a.filter(isDone).length, m = T.checklist[0].items, mn = m.filter(isDone).length;
+    const el = $('#prog'); if (el) el.innerHTML = `Checklist: <b>${n} of ${a.length}</b> done · must-do: <b>${mn} of ${m.length}</b>`;
+    const b = $('#cl-bar'); if (b) { b.style.width = (n / a.length * 100) + '%'; $('#cl-txt').textContent = `${n} of ${a.length} done`; }
+    $$('[data-gcount]').forEach(e => { const g = T.checklist[+e.dataset.gcount]; e.textContent = g.items.filter(isDone).length + ' / ' + g.items.length; });
+  }
+  const item = it => `<label class="check todo"><input type="checkbox" data-todo="${esc(it.id)}" ${isDone(it) ? 'checked' : ''}><span><b>${esc(it.t)}</b> ${it.when ? `<em>${esc(it.when)}</em>` : ''}<small>${esc(it.d || '')} ${srcs(it.src)}</small></span></label>`;
+  function renderChecklist() {
+    const [must, ...rest] = T.checklist;
+    $('#checklist').innerHTML = `<div class="head"><div><h2>Checklist</h2><p class="muted">Everything left to do before and during the trip. Tick things off — the ticks are shared between us once online saving is on.</p></div></div>
+      <div class="card progress"><div class="pbar"><i id="cl-bar"></i></div><span id="cl-txt"></span></div>
+      <div class="must"><h2>⚠️ ${esc(must.t)}</h2><p>${esc(must.d || '')}</p>${must.items.map(item).join('')}</div>
+      <div class="grid2">${rest.map((g, i) => `<div class="card"><div class="head"><h3>${g.icon} ${esc(g.t)}</h3><span class="pill" data-gcount="${i + 1}"></span></div>${g.d ? `<p class="muted small">${esc(g.d)}</p>` : ''}${g.items.map(item).join('')}</div>`).join('')}</div>`;
+    updateProgress();
+  }
+
+  /* ---------- tabs ---------- */
+  let tab = 'itinerary';
+  function go(t, keep) {
+    tab = t === 'checklist' ? 'checklist' : 'itinerary';
+    $$('.tabpane').forEach(p => p.hidden = !PRINT && p.id !== tab);
+    $$('nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === tab));
+    (tab === 'checklist' ? renderChecklist : renderItinerary)();
+    if (!keep) window.scrollTo({ top: 0 });
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button, a'); if (!t) return;
+    if (t.dataset.go) { e.preventDefault(); history.replaceState(null, '', '#' + t.dataset.go); return go(t.dataset.go); }
+    if (t.id === 'theme') { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('smv.theme', JSON.stringify(r.dataset.theme)); } catch (x) { } }
+    if (t.id === 'print') window.open('itinerary.pdf', '_blank');
+  });
+  document.addEventListener('change', e => { const d = e.target.dataset; if (d.todo) { todo[d.todo] = e.target.checked; ls.set('todo', todo); updateProgress(); } });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'checklist' || h === 'itinerary') go(h); else if (/^(day|stop-)/.test(h) && tab !== 'itinerary') { go('itinerary', true); const el = document.getElementById(h); if (el) el.scrollIntoView(); } });
+
+  try { const th = JSON.parse(localStorage.getItem('smv.theme')); if (th) document.documentElement.dataset.theme = th; } catch (e) { }
+  try { localStorage.setItem('trips.summary.vietnam', JSON.stringify({ total: T.meta.paidEur, route: T.meta.routeName, flight: 'Turkish Airlines', nights: 17, d0: T.days[0].date, d1: T.days[T.days.length - 1].date, at: Date.now() })); } catch (e) { }
+  if (PRINT) { document.body.classList.add('print'); renderChecklist(); renderItinerary(); $$('.tabpane').forEach(p => p.hidden = false); }
+  else { const h = location.hash.slice(1); go(h === 'checklist' ? 'checklist' : 'itinerary', true); if (/^(day|stop-)/.test(h)) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } }
+  pull(); setInterval(() => { if (syncOn && !document.hidden) pull(); }, 15000);
+})();

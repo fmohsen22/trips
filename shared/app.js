@@ -815,7 +815,7 @@
   /* boot */
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
   $('#updated').textContent = T.meta.updatedHuman; document.title = M.title; $('#brand').textContent = M.title; $('#logo').textContent = M.emoji;
-  const sw = $('#tripsw'); if (sw && window.TRIPS) { sw.innerHTML = window.TRIPS.map(t => `<option value="${esc(t.key)}" ${t.key === M.key ? 'selected' : ''}>${t.emoji} ${esc(t.country)}</option>`).join(''); sw.addEventListener('change', () => { location.href = '../' + sw.value + '/'; }); }
+  const sw = $('#tripsw'); if (sw && window.TRIPS) { sw.innerHTML = window.TRIPS.map(t => `<option value="${esc(t.key)}" ${t.key === M.key ? 'selected' : ''}>${t.emoji} ${esc(t.country)}</option>`).join(''); sw.addEventListener('change', () => { location.href = (window.TRIPS_ROOT || '../') + sw.value + '/'; }); }
   if (PRINT) { document.body.classList.add('print'); Object.keys(TABS).forEach(k => { tab = k; TABS[k](); }); $$('.tabpane').forEach(p => p.hidden = false); }
   else go(sharedPlan ? 'calc' : (location.hash.slice(1) || 'overview'));
   pull(true); setInterval(() => { if (syncOn && !document.hidden) pull(false); }, 15000);
