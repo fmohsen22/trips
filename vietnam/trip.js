@@ -89,6 +89,7 @@
     const isToday = d.date === today;
     return `<article class="card day ${isToday ? 'today' : ''}" id="day${d.n}"><div class="day-head"><span class="dnum">${d.n}</span><div><h3>${esc(d.title)}</h3><p class="muted">${dayLong(d.date)}${isToday ? ' · <b>today</b>' : ''}</p></div></div>
       ${wxBox(d)}
+      ${d.book ? `<div class="bookbox"><h4>${esc(d.book.t)}</h4><ol>${d.book.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${d.book.links.map(l => `<a href="${esc(l.u)}" ${l.u[0] === '#' ? 'data-open="1"' : 'target="_blank" rel="noopener"'}>${esc(l.t)}${l.u[0] === '#' ? ' ↓' : ' ↗'}</a>`).join(' · ')}</p></div>` : ''}
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
       ${photo(d.photo, 'dayph')}
       <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
@@ -123,7 +124,7 @@
           ${(s.dishes || []).length ? `<div class="card"><h3>😋 Dishes not to miss</h3><ul class="pros">${s.dishes.map(x => `<li><b>${esc(x.n)}</b> — ${esc(x.d)}</li>`).join('')}</ul></div>` : ''}
           ${(s.walks || []).length ? `<div class="card"><h3>🚶 Walks and free things</h3><ul class="pros">${s.walks.map(x => `<li><b>${esc(x.n)}</b>${x.t ? ' (' + esc(x.t) + ')' : ''} — ${esc(x.d)}</li>`).join('')}</ul></div>` : ''}
           ${(s.warn || []).length ? `<div class="card"><h3>⚠️ Good to know</h3><ul class="cons">${s.warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>` : ''}
-        ${(s.extra || []).map(x => `<details class="fold card" ${PRINT ? 'open' : ''}><summary><b>${esc(x.t)}</b></summary>${x.p.map(p => `<p>${esc(p)}</p>`).join('')}${x.list ? `<ul class="pros">${x.list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${srcs(x.src)}</details>`).join('')}`}
+        ${(s.extra || []).map(x => `<details class="fold card" ${x.id ? `id="${x.id}"` : ''} ${PRINT || x.id ? 'open' : ''}><summary><b>${esc(x.t)}</b></summary>${x.p.map(p => `<p>${esc(p)}</p>`).join('')}${x.list ? `<ul class="pros">${x.list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${srcs(x.src)}</details>`).join('')}`}
       </section>`; }).join('')}
       ${T.clothes ? `<section class="stop" id="clothes"><h2>🧥 ${esc(T.clothes.t)}</h2><p class="muted">${esc(T.clothes.p)}</p><div class="grid3">${T.clothes.rows.map(r => `<div class="card"><p class="eyebrow">${esc(r.dates)}</p><h3>${esc(r.place)}</h3><p><b>${esc(r.temp)}</b></p><p>${esc(r.feel)}</p></div>`).join('')}<div class="card"><h3>👕 Packing rules</h3><ul class="pros">${T.clothes.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>` : ''}
       <section class="stop"><h2>🧭 Useful every day</h2><div class="grid3">${T.practical.map(p => `<div class="card"><div class="ico">${p.icon}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${srcs(p.src)}</div>`).join('')}</div></section>
@@ -186,6 +187,7 @@
     const on = bar.querySelector('.on'); if (on) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2;
     upd();
   }
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-open]'); if (!a) return; const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.map && d.open && !d.querySelector('iframe')) d.insertAdjacentHTML('beforeend', `<iframe class="map" loading="lazy" title="Hotel map" src="${esc(d.dataset.map)}"></iframe>`); }, true);
   document.addEventListener('change', e => { const d = e.target.dataset; if (d.todo) { todo[d.todo] = e.target.checked; ls.set('todo', todo); updateProgress(); } });
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'checklist' || h === 'itinerary') go(h); else if (/^(day|stop-)/.test(h) && tab !== 'itinerary') { go('itinerary', true); const el = document.getElementById(h); if (el) el.scrollIntoView(); } });

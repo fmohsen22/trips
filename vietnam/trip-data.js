@@ -162,7 +162,7 @@
         dishes: [{ n: 'Bún bò Huế', d: 'spicy lemongrass beef and pork noodle soup' }, { n: 'Cơm hến', d: 'rice with baby clams, peanuts and herbs' }, { n: 'Bánh khoái', d: 'crisp stuffed pancake with a peanut sauce' }, { n: 'Bánh bèo, nậm, lọc', d: 'small steamed rice and tapioca cakes with shrimp' }, { n: 'Nem lụi', d: 'grilled pork on lemongrass skewers, rolled in rice paper' }],
         walks: [{ n: 'Riverside boardwalk', t: '45 min', d: 'the wooden walkway on Nguyen Dinh Chieu with the view of the lit-up Truong Tien bridge. Best at dusk.' }, { n: 'Night walking street', t: '1 hour', d: 'Pham Ngu Lao, Vo Thi Sau and Chu Van An are closed to traffic on Friday to Sunday evenings — that covers 1 and 2 January.' }, { n: 'Over the bridge', t: '1.5–2 hours', d: 'across Truong Tien bridge to Dong Ba market and the flag tower in front of the Citadel.' }],
         warn: ['January is Hue’s coolest, wettest month: 16–22 °C and drizzle. It rained heavily on New Year’s Eve two years ago.', 'Imperial City: cover shoulders and knees; hats and sunglasses come off inside the halls. Entry is about 200,000 dong each, tombs about 150,000 dong — bring cash.', 'The steps at Khai Dinh tomb are mossy and slippery when wet.', '1 January is a public holiday. Last year a ceremony at the Citadel gate that morning drew crowds.'],
-        extra: [{ t: '🎆 New Year’s Eve in Hue — what to expect and our plan', p: [
+        extra: [{ id: 'nye', t: '🎆 New Year’s Eve in Hue — what to expect and our plan', p: [
           'Hue does not do a big fireworks night on 31 December — the great fireworks at the Citadel are for Lunar New Year. What the city does hold is one free open-air countdown concert with pop acts, and the place has moved every year: last year it was at the Culture and Sports Square in Vy Da, with nearly 10,000 people and a short fireworks display at midnight. This year’s programme had not been officially announced on 1 December. One travel site lists it, unconfirmed, at the same Culture and Sports Square from 20:00, free of charge. It needs no ticket, so there is nothing to book; ask the hotel in the last week of December where it is.',
           'We found no ticketed party in Hue for that night. What can be booked are hotel gala dinners, and hotels usually publish them by mid-December.',
           'We land from Saigon that afternoon and holiday flights often run late, so book dinner for 19:30 or later and keep it cancellable. Also ask Senna Hue whether it holds a gala dinner and whether it is compulsory — we found nothing either way.'],
@@ -270,6 +270,13 @@
           { h: 'Tonight is our only real Saigon evening', t: 'This is the night for a proper dinner and a rooftop drink — we fly to Hue tomorrow. Book a table for about 19:30 before we leave in the morning.' },
           { h: 'Tipping', t: 'It is usual to tip the guide and the driver at the end of their time with us, and the boat rower a small note on the spot.' }] },
       { n: 3, date: '2026-12-31', stop: 'hue', wx: ['hcmc', 'hue'], title: 'Saigon → Hue · New Year’s Eve', weather: 'Saigon 32 °C → Hue 21 °C',
+        book: { t: '🎆 New Year’s Eve — what to book', steps: [
+          'Book dinner at Les Jardins de la Carambole for about 20:00: 32 Dang Tran Con, inside the Citadel walls, phone +84 234 3548 815. There is no online booking, so call, or e-mail Senna Hue and ask reception to reserve for two.',
+          'Ask the restaurant: are you open on 31 December, is there a set menu, and what does it cost?',
+          'Before confirming, ask Voyage Privé for the flight time to Hue, and ask Senna Hue whether the hotel has its own gala dinner that night.',
+          'After dinner: taxi back, drinks at DMZ Bar (60 Le Loi), midnight on the riverside by Truong Tien bridge. No booking needed.',
+          'No ticketed party has been announced in Hue. The city’s countdown concert is free and needs no ticket.'],
+          links: [S('Restaurant on the map', 'https://www.google.com/maps/search/?api=1&query=Les+Jardins+de+la+Carambole+32+Dang+Tran+Con+Hue'), S('Restaurant listing', 'https://khamphahue.com.vn/en-us/Tourism/Detail/tid/Les-Jardins-de-la-Carambole-Restaurant.html/pid/15121/cid/Les%20Jardins%20de%20la%20Carambole%20Restaurant'), S('DMZ Bar on the map', 'https://www.google.com/maps/search/?api=1&query=DMZ+Bar+60+Le+Loi+Hue'), S('Full New Year plan', '#nye')] },
         alert: 'We do not have the flight time yet. Ask Voyage Privé — it decides whether the morning in Saigon is really free and when we reach Hue.',
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel, then check out.' },
@@ -570,7 +577,7 @@
           links: [S('Travel bottles at dm', 'https://www.dm.at/search?query=reiseflaschen')] },
         { id: 'l-carry', t: 'In the cabin bag: documents, medicines, chargers, a change of clothes, jumper', d: 'In case a suitcase arrives late. Power banks and spare batteries are only allowed in the cabin bag.' }] },
       { icon: '🎆', t: 'To book or decide before we go', items: [
-        { id: 'r-nye', t: 'New Year’s Eve dinner in Hue', when: 'by 15 December', d: 'Ask the hotel whether it holds a gala dinner and whether it is compulsory; otherwise reserve a restaurant for about 19:30.' },
+        { id: 'r-nye', t: 'Book New Year’s Eve dinner in Hue', when: 'by 15 December', d: 'Our pick: Les Jardins de la Carambole, 32 Dang Tran Con, phone +84 234 3548 815, for about 20:00. Call, or ask Senna Hue reception to reserve. First ask Voyage Privé for the flight time and the hotel whether it has its own gala dinner. The whole plan is on the Itinerary page under day 3.', links: [S('Restaurant on the map', 'https://www.google.com/maps/search/?api=1&query=Les+Jardins+de+la+Carambole+32+Dang+Tran+Con+Hue')] },
         { id: 'r-citadel', t: 'Decide: Hue Citadel with the tour’s excursion or on our own', d: 'It is the one sight in Hue we should not miss.' },
         { id: 'r-myson', t: 'Decide: My Son Sanctuary', d: '' },
         { id: 'r-ninh', t: 'Decide: Ninh Binh day trip or a day in Hanoi', d: '' },
