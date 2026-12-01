@@ -5,6 +5,7 @@
    ========================================================================== */
 (function () {
   const S = (t, u) => ({ t, u });
+  const V = (id, kind, name, o) => Object.assign({ id, kind, name }, o);
   const P = (file, alt, credit) => ({ src: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=900', page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file), alt, credit });
 
   window.BOOKED = {
@@ -16,6 +17,7 @@
     alerts: [
       { t: 'Ask Voyage Privé for the last-morning pickup.', d: 'Our flight home leaves Hanoi at 08:45 on 15 January, so we must leave the hotel around 05:15. The tour plan talks about breakfast and sightseeing that morning — that will not happen. Ask for the transfer time in writing and a breakfast box.' },
       { t: 'Ask Voyage Privé for the two domestic flights.', d: 'We need the airline, flight numbers and times for Saigon → Hue (31 Dec) and Da Nang → Hanoi (11 Jan), and the e-tickets. The 31 Dec time decides how much of New Year’s Eve we have in Hue.' },
+      { t: 'Ask which “Q Hotel” in Hanoi is ours.', d: 'There are two: The Q Hotel Hanoi on Nguyen Truong To (20 minutes’ walk from the lake) and The Q Boutique Hotel on Nguyen Huu Huan (three minutes from the lake). It changes how we get around.' },
       { t: 'We land in Vienna on Friday 15 January at 21:55,', d: 'not on Saturday 16 January as the tour summary says. Our Turkish Airlines ticket is the one that counts.' }
     ],
 
@@ -35,30 +37,115 @@
     ],
 
     stops: [
-      { id: 'hcmc', city: 'Ho Chi Minh City (Saigon)', short: 'Saigon', emoji: '🏙️', nights: 2, dates: '29–31 Dec', hotel: 'Silverland Jolie Hotel 4★', hotelQuery: 'Silverland Jolie Hotel Ho Chi Minh City', hotelNote: '· District 1, a short walk from the Opera House and Nguyen Hue walking street.',
+      { id: 'hcmc', city: 'Ho Chi Minh City (Saigon)', short: 'Saigon', emoji: '🏙️', nights: 2, dates: '29–31 Dec', hotel: 'Silverland Jolie Hotel 4★', hotelQuery: 'Silverland Jolie Hotel Ho Chi Minh City', hotelNote: '· 4D Thi Sach, District 1 — five minutes’ walk from the Opera House and Nguyen Hue walking street.',
         weather: 'Hot and dry: about 32 °C by day, 22 °C at night.',
         intro: 'Loud, hot, fast and delicious. Two nights is short, so the first evening is for a walk and street food, and day two is the Mekong.',
-        venues: [], dishes: [], walks: [], warn: [] },
-      { id: 'hue', city: 'Hue', emoji: '🏯', nights: 3, dates: '31 Dec – 3 Jan', hotel: 'Senna Hue Hotel 5★', hotelQuery: 'Senna Hue Hotel', hotelNote: '· south bank of the Perfume River, in the centre.',
+        photo: P('Saigon_Notre-Dame_Cathedral_(14056336858).jpg', 'Notre-Dame Cathedral in Saigon', 'DoSon, CC BY 2.0'),
+        venues: [
+          V('pho-minh', '🍜 Pho', 'Phở Minh', { where: '63/6 Pasteur, District 1', far: 'about 10 min walk', price: '€', order: 'pho bo (beef noodle soup)', why: 'A small alley pho shop with a Michelin Bib Gourmand, a few streets from the hotel. Good first meal.', src: [S('Michelin Guide', 'https://guide.michelin.com/vn/en/article/travel/2-days-in-ho-chi-minh-city-for-street-food-lovers')] }),
+          V('bep-me-in', '🍲 Local', 'Bếp Mẹ Ỉn', { where: '136 Le Thanh Ton, District 1 (in an alley)', far: 'about 15 min walk', price: '€', order: 'Saigon street dishes to share', why: 'Hole-in-the-wall with a Bib Gourmand near Ben Thanh market; cheap and lively.', src: [S('Michelin Guide', 'https://guide.michelin.com/en/ho-chi-minh/ho-chi-minh_2978179/restaurant/bep-me-in-le-thanh-ton')] }),
+          V('hoa-tuc', '🍽 Dinner', 'Hoa Túc', { where: 'Alley 74 Hai Ba Trung, District 1', far: 'about 4 min walk', price: '€€', order: 'modern Vietnamese dishes to share', why: 'Michelin-listed, in a courtyard just around the corner from the hotel — the easy choice for our one proper Saigon dinner. Reserve.', src: [S('Michelin Guide', 'https://guide.michelin.com/vn/en/article/travel/best-guide-to-ho-chi-minh-city-vietnam')] }),
+          V('anan', '🍽 Splurge', 'Anan Saigon', { where: '89 Ton That Dam, District 1', far: 'about 15 min walk', price: '€€€', order: 'the tasting menu: modern takes on street food', why: 'Described as the city’s Michelin-starred Vietnamese restaurant. Book well ahead for 30 December.', note: 'check the star and book ahead', src: [S('Restaurant ranking 2026', 'https://restaurantsforkings.com/cuisine/vietnamese/ho-chi-minh-city/')] }),
+          V('huynh-hoa', '🥖 Banh mi', 'Bánh Mì Huỳnh Hoa', { where: '26 Le Thi Rieng, District 1', far: 'about 10 min by taxi', price: '€', order: 'the fully loaded banh mi', why: 'The famous one with the queue. One is enough for two people.', note: 'opening hours differ between sources — check', src: [S('AFAR', 'https://www.afar.com/places/banh-mi-huynh-hoa-ho-chi-minh-city')] }),
+          V('layla', '🍸 Cocktails', 'Layla Eatery & Bar', { where: 'Dong Du street, District 1', far: 'about 5 min walk', price: '€€', order: 'cocktails on the terrace', why: 'In an old French building with an outdoor lounge, five minutes from the hotel.', src: [S('Vietcetera', 'https://vietcetera.com/en/where-to-find-the-best-cocktail-bars-in-ho-chi-minh-city')] }),
+          V('saigon-saigon', '🌇 Rooftop', 'Saigon Saigon Rooftop Bar', { where: 'Caravelle Hotel, Lam Son Square', far: 'about 5 min walk', price: '€€€', order: 'a sundowner', why: 'The classic rooftop next to the Opera House, with live music most evenings.', src: [S('Cathay Pacific guide', 'https://www.cathaypacific.com/cx/en_BD/inspiration/dining/10-best-rooftop-bars-ho-chi-minh-city-vietnam.html')] }),
+          V('pasteur', '🍺 Craft beer', 'Pasteur Street Brewing', { where: 'District 1 (several taprooms)', far: 'check the nearest', price: '€€', order: 'beers brewed with jasmine, lemongrass or rambutan', why: 'Saigon’s craft-beer pioneer.', src: [S('Lonely Planet', 'https://www.lonelyplanet.com/vietnam/ho-chi-minh-city/nightlife')] })],
+        dishes: [{ n: 'Phở', d: 'beef noodle soup, southern style with a plate of herbs and bean sprouts' }, { n: 'Bánh mì', d: 'crisp baguette with pâté, cold cuts and pickles' }, { n: 'Cơm tấm', d: 'broken rice with a grilled pork chop' }, { n: 'Bún thịt nướng', d: 'cold rice noodles with grilled pork and herbs' }],
+        walks: [{ n: 'French-quarter loop', t: '2 hours', d: 'Opera House, Dong Khoi street, Notre-Dame, Central Post Office, Book Street, City Hall, Nguyen Hue walking street.' }, { n: 'Evening stroll', t: '1 hour', d: 'down Nguyen Hue to the river at Bach Dang quay.' }, { n: 'Ben Thanh market', t: '15 min each way', d: 'for a first look at souvenirs.' }],
+        warn: ['Phone and bag snatching from motorbikes is the main risk: keep the phone away from the road side.', 'Fake “Grab” drivers wait at the airport. We have a transfer on arrival; later, only board the car whose plate is in the app, or a Vinasun (white) or Mai Linh (green) taxi.', 'In Bui Vien and at rooftop bars ask for the menu with prices and check the bill.', 'Notre-Dame has been under restoration for years; the inside may be closed to visitors.'] },
+      { id: 'hue', city: 'Hue', emoji: '🏯', nights: 3, dates: '31 Dec – 3 Jan', hotel: 'Senna Hue Hotel 5★', hotelQuery: 'Senna Hue Hotel', hotelNote: '· 7 Nguyen Tri Phuong — five minutes’ walk from the river, Truong Tien bridge and the night walking street.',
         weather: 'Cool and often drizzly: 18–23 °C. Bring a rain jacket.',
         intro: 'The old imperial capital on the Perfume River: citadel, pagodas, royal tombs and the most distinctive cooking in Vietnam. We spend New Year’s Eve here.',
-        venues: [], dishes: [], walks: [], warn: [] },
-      { id: 'hoian', city: 'Hoi An old town', short: 'Hoi An', emoji: '🏮', nights: 3, dates: '3–6 Jan', hotel: 'Anmira Resort & Spa Hoi An 4★', hotelQuery: 'Anmira Resort & Spa Hoi An', hotelNote: '· between the old town and the beach.',
+        photo: P('Meridian_Gate,_Hue_(I).jpg', 'The Meridian Gate of the Imperial City in Hue', 'Supanut Arunoprayote, CC BY 4.0'),
+        venues: [
+          V('madam-thu', '🍲 Hue classics', 'Madam Thu', { where: '45 Vo Thi Sau', far: 'about 5 min walk', price: '€', order: 'the Hue cake sampler (banh beo, nam, loc), nem lui skewers, bun bo Hue', why: 'An easy first taste of Hue cooking on the walking street, with a menu in English.', src: [S('BestPrice Travel', 'https://www.bestpricetravel.com/travel-guide/best-restaurants-in-hue-1380.html')] }),
+          V('quan-hanh', '🍲 Local', 'Quán Hạnh', { where: '11 Pho Duc Chinh', far: 'about 8 min walk', price: '€', order: 'banh khoai (crisp pancake), banh beo, banh cuon', why: 'A friendly, busy local favourite with set plates of Hue specialities.', src: [S('Lonely Planet', 'https://www.lonelyplanet.com/vietnam/central-vietnam/hue/restaurants')] }),
+          V('quan-cam', '🍜 Bun bo Hue', 'Quán Cẩm', { where: '45 Le Loi', far: 'about 9 min walk', price: '€', order: 'bun bo Hue, in the morning', why: 'Hue’s spicy lemongrass beef noodle soup at a well-known spot by the river. Mornings only.', src: [S('Vietnam Tourism', 'https://www.vietnamtourism.com/en/hue-food-scene-bun-bo-hue-and-the-imperial-dishes-worth-seeking-out')] }),
+          V('lac-thien', '🥞 By the Citadel', 'Lạc Thiện', { where: '6 Dinh Tien Hoang', far: 'about 7 min by taxi', price: '€', order: 'banh khoai', why: 'A classic just outside the Citadel walls — the natural lunch after the Imperial City.', src: [S('Will Fly for Food', 'https://willflyforfood.net/hue-food-guide')] }),
+          V('com-hen', '🍚 Com hen', 'Cơm hến at 1 Han Mac Tu', { where: '1 Han Mac Tu', far: 'about 8 min by taxi', price: '€', order: 'com hen or bun hen (rice or noodles with baby clams)', why: 'Hue’s cheapest signature dish, eaten for breakfast or lunch.', src: [S('VnExpress', 'https://e.vnexpress.net/news/travel/food/24-hours-to-explore-hue-cuisine-4296329.html')] }),
+          V('carambole', '🍽 Nicer dinner', 'Les Jardins de la Carambole', { where: 'Dang Tran Con street, inside the Citadel walls', far: 'about 10 min by taxi', price: '€€€', order: 'French and Vietnamese dishes', why: 'A colonial villa with a veranda — our pick for a special New Year’s Eve dinner. Reserve and ask about a set menu that night.', src: [S('Hotels.com guide', 'https://www.hotels.com/go/vietnam/best-restaurants-hue')] }),
+          V('dmz', '🍻 Bar', 'DMZ Bar', { where: '60 Le Loi', far: 'about 6 min walk', price: '€', order: 'beer and simple cocktails', why: 'The long-running corner bar of Hue with a DJ and live acoustic sets, open until about 02:00.', src: [S('Vietnam Coracle', 'https://vietnamcoracle.com/drinking-nightlife-in-hue')] }),
+          V('dong-bar', '🎧 Late bar', 'Đông Bar', { where: 'Pham Ngu Lao', far: 'about 5 min walk', price: '€', order: 'drinks and DJ sets', why: 'Where young Hue goes out, from 21:00.', src: [S('Fodor’s', 'https://www.fodors.com/world/asia/vietnam/the-central-coast/places/hue/things-to-do/nightlife')] }),
+          V('cocktail99', '🍸 Cocktails', '99% Cocktail Bar', { where: 'near the night walking street', far: 'check the map', price: '€€', order: 'cocktails', why: 'The cocktail pick in a recent Hue bar guide.', note: 'check it is open', src: [S('VinWonders guide', 'https://vinwonders.com/en/wonderpedia/news/hue-bars/')] })],
+        dishes: [{ n: 'Bún bò Huế', d: 'spicy lemongrass beef and pork noodle soup' }, { n: 'Cơm hến', d: 'rice with baby clams, peanuts and herbs' }, { n: 'Bánh khoái', d: 'crisp stuffed pancake with a peanut sauce' }, { n: 'Bánh bèo, nậm, lọc', d: 'small steamed rice and tapioca cakes with shrimp' }, { n: 'Nem lụi', d: 'grilled pork on lemongrass skewers, rolled in rice paper' }],
+        walks: [{ n: 'Riverside boardwalk', t: '45 min', d: 'the wooden walkway on Nguyen Dinh Chieu with the view of the lit-up Truong Tien bridge. Best at dusk.' }, { n: 'Night walking street', t: '1 hour', d: 'Pham Ngu Lao, Vo Thi Sau and Chu Van An are closed to traffic on Friday to Sunday evenings — that covers 1 and 2 January.' }, { n: 'Over the bridge', t: '1.5–2 hours', d: 'across Truong Tien bridge to Dong Ba market and the flag tower in front of the Citadel.' }],
+        warn: ['January is Hue’s coolest, wettest month: 16–22 °C and drizzle. It rained heavily on New Year’s Eve two years ago.', 'Imperial City: cover shoulders and knees; hats and sunglasses come off inside the halls. Entry is about 200,000 dong each, tombs about 150,000 dong — bring cash.', 'The steps at Khai Dinh tomb are mossy and slippery when wet.', '1 January is a public holiday. Last year a ceremony at the Citadel gate that morning drew crowds.'],
+        extra: [{ t: '🎆 New Year’s Eve in Hue — what to expect and our plan', p: [
+          'Hue does not do a big fireworks night on 31 December — the great fireworks at the Citadel are for Lunar New Year. What the city does hold is one free open-air countdown concert with pop acts, and the place has moved every year: last year it was at the Culture and Sports Square in Vy Da, with nearly 10,000 people and a short fireworks display at midnight. This year’s programme had not been announced on 1 December, so ask the hotel in the last week of December.',
+          'We land from Saigon that afternoon and holiday flights often run late, so book dinner for 19:30 or later and keep it cancellable. Also ask Senna Hue whether it holds a gala dinner and whether it is compulsory — we found nothing either way.'],
+          list: ['Easy and walkable (our favourite): dinner at Madam Thu or Quán Hạnh, drinks at DMZ Bar and along the walking street, then midnight on the riverside boardwalk by Truong Tien bridge. Everything is within 10 minutes of the hotel.', 'Something special: dinner at Les Jardins de la Carambole, then a taxi back to the bars for midnight.', 'The official countdown: early dinner near the hotel, taxi to the concert at about 21:30. Expect closed roads and a 30–40 minute walk back; take a rain jacket.', 'Grand: the gala dinner at Azerai La Residence, if they sell it to outside guests again. Last year it had a DJ, a dragon dance and a countdown in the lounge.'],
+          src: [S('Nhan Dan: Countdown 2026 in Hue', 'https://nhandan.vn/ocop/hue-don-chao-nam-moi-soi-dong-cung-countdown-2026-post934272.html'), S('Lao Dong: Countdown 2025', 'https://news.laodong.vn/du-lich/tin-tuc/bien-nguoi-di-xem-countdown-hue-don-nam-moi-2025-1443756.html'), S('Hue Today', 'https://news.huengaynay.vn/life/locals-and-tourists-took-to-the-streets-to-watch-fireworks-and-welcome-new-years-eve-123118.html')] }] },
+      { id: 'hoian', city: 'Hoi An old town', short: 'Hoi An', emoji: '🏮', nights: 3, dates: '3–6 Jan', hotel: 'Anmira Resort & Spa Hoi An 4★', hotelQuery: 'Anmira Resort & Spa Hoi An', hotelNote: '· 276 Cua Dai Road, about 2.5 km from the old town: five minutes by taxi or ten by the hotel’s free bicycles.',
         weather: 'Mild with showers: 19–24 °C.',
         intro: 'A lantern-lit trading town of yellow houses, tailors and some of the best food of the trip. Evenings are the highlight.',
-        venues: [], dishes: [], walks: [], warn: [] },
+        photo: P('Lanterns_in_Hoi_An_4.jpg', 'Silk lanterns in Hoi An', 'Christophe95, CC BY-SA 4.0'),
+        venues: [
+          V('cao-lau-thanh', '🍜 Cao lau', 'Cao Lầu Thanh', { where: '26 Thai Phien', far: 'about 8 min by taxi or bike', price: '€', order: 'cao lau', why: 'One of the most traditional bowls of Hoi An’s own noodle dish. Breakfast and lunch only — go early.', src: [S('Vietnam Airlines guide', 'https://www.vietnamairlines.com/us/en/useful-information/travel-guide/best-restaurants-in-hoi-an-ancient-town')] }),
+          V('banh-mi-phuong', '🥖 Banh mi', 'Bánh Mì Phượng', { where: 'old town', far: 'about 8 min by taxi or bike', price: '€', order: 'banh mi thap cam (the mixed one)', why: 'The most famous banh mi stall in Vietnam. Expect a queue.', src: [S('Cathay Pacific guide', 'https://www.cathaypacific.com/cx/en_US/inspiration/dining/eat-hoi-an-best-dishes.html')] }),
+          V('madam-khanh', '🥖 Banh mi', 'Madam Khanh – The Banh Mi Queen', { where: '115 Tran Cao Van', far: 'about 8 min by taxi or bike', price: '€', order: 'the mixed banh mi', why: 'The spicier rival. Try both and pick a side.', src: [S('Cathay Pacific guide', 'https://www.cathaypacific.com/cx/en_US/inspiration/dining/eat-hoi-an-best-dishes.html')] }),
+          V('white-rose', '🥟 Dumplings', 'White Rose Restaurant', { where: 'Hai Ba Trung street', far: 'about 6 min by taxi or bike', price: '€', order: 'white rose dumplings and fried wonton', why: 'The family that makes the town’s white rose dumplings; the menu is just these two dishes.', src: [S('Ms Travel Solo', 'https://www.mstravelsolo.com/best-hoi-an-food/')] }),
+          V('morning-glory', '🍽 Dinner', 'Morning Glory Original', { where: '106 Nguyen Thai Hoc, old town', far: 'about 8 min by taxi or bike', price: '€€', order: 'Hoi An street-food classics in one sitting', why: 'The best-known restaurant in town, in an old house. Reserve for the evening.', src: [S('Fodor’s', 'https://www.fodors.com/world/asia/vietnam/the-central-coast/places/hoi-an/restaurants')] }),
+          V('mango-mango', '🍽 Nicer dinner', 'Mango Mango', { where: 'riverside on An Hoi, opposite the Japanese Covered Bridge', far: 'about 8 min by taxi or bike', price: '€€€', order: 'Vietnamese fusion and a cocktail on the terrace', why: 'The view across the river to the old town at night. Our pick for the farewell dinner.', src: [S('AFAR', 'https://www.afar.com/places/mango-mango-thanh-pho-hoi-an?p=22')] }),
+          V('market-bar', '🍷 Wine bar', 'Market Bar', { where: 'old town, above the market', far: 'about 8 min by taxi or bike', price: '€€', order: 'wine or a cocktail on the terrace', why: 'A breezy terrace with one of the best wine lists in town.', src: [S('Grantourismo', 'https://grantourismotravels.com/best-hoi-an-bars-and-brew-pubs/')] }),
+          V('hoianian', '🍸 Riverside bar', 'The Hoianian', { where: '88 Bach Dang, on the river', far: 'about 8 min by taxi or bike', price: '€€', order: 'wine and cocktails', why: 'Drinks right on the riverfront while the lantern boats go by.', src: [S('VinWonders guide', 'https://vinwonders.com/en/wonderpedia/news/bars-in-hoi-an/')] }),
+          V('hair-dog', '🎶 Late bar', 'Hair of the Dog Bar', { where: '16 Thoai Ngoc Hau', far: 'about 8 min by taxi', price: '€', order: 'cocktails and beers', why: 'The liveliest music bar. Hoi An goes quiet by about 23:00, so this is where the night continues.', src: [S('VinWonders guide', 'https://vinwonders.com/en/wonderpedia/news/bars-in-hoi-an/')] })],
+        dishes: [{ n: 'Cao lầu', d: 'thick chewy noodles with pork, greens and crisp croutons, almost no broth — only made here' }, { n: 'Bánh mì Hội An', d: 'the town’s famously loaded baguette' }, { n: 'White rose (bánh bao vạc)', d: 'translucent shrimp dumplings' }, { n: 'Hoành thánh chiên', d: 'fried wonton topped with a tomato and shrimp salsa' }, { n: 'Mì Quảng', d: 'turmeric noodles with shrimp, pork, peanuts and a rice cracker' }],
+        walks: [{ n: 'Old town at dusk', t: '1.5–2 hours', d: 'Japanese Covered Bridge, Tran Phu street, the Bach Dang riverside, then over to An Hoi for the lanterns.' }, { n: 'By bicycle into town', t: '10 min each way', d: 'the hotel lends bikes.' }, { n: 'By bicycle to the sea', t: '3–5 km', d: 'the other way, to Cua Dai or An Bang beach.' }],
+        warn: ['January is the tail of the rainy season: often cloudy with showers. Floods in the old town are mainly an October–November thing.', 'The old-town ticket costs 120,000 dong and is needed for the old houses and halls.', 'Lantern boats take about 20 minutes. Agree the price before getting in; there can be a holiday surcharge around New Year.', 'Do not choose a tailor because a driver or hotel sends us there — they earn commission.'],
+        extra: [{ t: '🧵 Tailors — where to go, what it costs, how long it takes', p: [
+          'A suit needs two or three fittings over two to three days; a simple dress can be ready within a day. If we order on 3 or 4 January and fit on the 4th and 5th, pickup can still slip into the beach stay — the resort is only 5 km away.',
+          'Typical prices: a two-piece suit about US$150–400 depending on the fabric and the shop, a dress US$35–70 (formal ones more), a shirt US$30–80. First quotes can come down a lot.'],
+          list: ['Yaly Couture (47 Tran Phu and other shops) — the biggest fabric choice and the most polished service; among the most expensive.', 'Bebe Tailor (5–7 Hoang Dieu and others) — one of the largest, good service; choose the better fabrics.', 'A Dong Silk (62 Tran Hung Dao and others) — good at copying a garment from a photo.', 'Kimmy Tailor (70 Tran Hung Dao) — long-established and high-end; keeps our measurements for reorders.', 'Tips: bring photos of what we want, ask whether the workshop is on site, bargain politely, insist on a final fitting, and remember the 20 kg limit on the flight to Hanoi.'],
+          src: [S('Yaly Couture', 'https://www.yalycouture.com/newsletter/previous/2'), S('Culture Trip', 'https://theculturetrip.com/asia/vietnam/articles/the-best-tailors-in-hoi-an-vietnam'), S('Vietnam Airlines guide', 'https://www.vietnamairlines.com/us/en/useful-information/travel-guide/hoi-an-tailoring'), S('Local Vietnam', 'https://localvietnam.com/hoi-an/best-tailors-hoi-an/')] }] },
       { id: 'beach', city: 'Hoi An beach', short: 'Hoi An beach & Da Nang', emoji: '🏖️', nights: 5, dates: '6–11 Jan', hotel: 'Renaissance Hoi An Resort & Spa 5★', hotelQuery: 'Renaissance Hoi An Resort & Spa', hotelNote: '· on Cua Dai beach, about 5 km from the old town.',
         weather: 'Mild, some rain; the sea is about 22–23 °C and often rough in January.',
         intro: 'Five slow days by the pool and the sea, with the old town a short taxi ride away for dinner and tailor fittings.',
-        venues: [], dishes: [], walks: [], warn: [] },
+        photo: P('Playa_An_Bang,_Hoi_An,_Vietnam_(39510560665).jpg', 'An Bang beach near Hoi An', 'Edgardo W. Olivera, CC BY 2.0'),
+        venues: [
+          V('deck-house', '🏖 Beach lunch', 'The Deck House', { where: 'An Bang beach', far: 'about 10 min by taxi', price: '€€', order: 'seafood and a sunset drink', why: 'Right on the sand with a sea view; one of An Bang’s best-liked places.', src: [S('Local Vietnam', 'https://localvietnam.com/quang-nam/hoi-an/an-bang-beach-hoi-an/')] }),
+          V('soul-kitchen', '🏖 Beach bar', 'Soul Kitchen', { where: 'An Bang beach', far: 'about 10 min by taxi', price: '€€', order: 'a long casual lunch and cold beers', why: 'The long-standing beach restaurant and bar, with loungers and often live music.', src: [S('Rusty Compass', 'https://www.rustycompass.com/vietnam-travel-guide-233/hoi-an-28/eating-16/an-bang-beach-eating-guide-hoi-an-1463')] }),
+          V('hon', '🦐 Seafood', 'Hon Restaurant', { where: 'Cua Dai beach', far: 'a short walk or taxi from the resort', price: '€€', order: 'grilled seafood', why: 'The nearest seafood restaurant outside the resort.', note: 'check it is open', src: [S('Vinpearl guide', 'https://vinpearl.com/en/seafood-restaurants-in-hoi-an')] }),
+          V('sound-silence', '☕ Café', 'Sound of Silence Coffee', { where: 'An Bang beach', far: 'about 10 min by taxi', price: '€', order: 'coffee and juice in the garden by the sea', why: 'A quiet beach café for a slow morning.', src: [S('Rusty Compass', 'https://www.rustycompass.com/vietnam-travel-guide-233/hoi-an-28/eating-16/an-bang-beach-eating-guide-hoi-an-1463')] }),
+          V('mi-quang', '🍜 Da Nang', 'Mì Quảng Bà Mua', { where: '95 Nguyen Chi Thanh, Da Nang', far: 'about 40 min by taxi', price: '€', order: 'mi quang with pork, shrimp and quail egg', why: 'The most-recommended place for Da Nang’s turmeric noodles. Combine with the Marble Mountains.', src: [S('Vietnam Tourism', 'https://www.vietnamtourism.com/en/da-nang-food-scene-what-and-where-to-eat')] }),
+          V('banh-xeo', '🥞 Da Nang', 'Bánh Xèo Bà Dưỡng', { where: '280/23 Hoang Dieu, Da Nang', far: 'about 40 min by taxi', price: '€', order: 'banh xeo pancakes and nem lui skewers', why: 'An alley institution that makes one thing very well.', note: 'opening hours differ between sources — check', src: [S('Danang Fantasticity', 'https://danangfantasticity.com/en/discovery/top-10-local-restaurants-you-must-eat-in-da-nang.html')] }),
+          V('sky36', '🌃 Rooftop', 'Sky36', { where: 'Novotel Danang Premier Han River, Da Nang', far: 'about 40 min by taxi', price: '€€€', order: 'a cocktail on the 36th floor', why: 'The big-view rooftop over the river and the Dragon Bridge.', src: [S('Vietnam Airlines guide', 'https://www.vietnamairlines.com/en/useful-information/travel-guide/bar-in-danang')] }),
+          V('te-bar', '🍸 Speakeasy', 'Tê Bar', { where: '39–41 Nguyen Thai Hoc, Da Nang', far: 'about 40 min by taxi', price: '€€', order: 'cocktails', why: 'A small cocktail bar, open from 19:00. Reserve at the weekend.', src: [S('VinWonders guide', 'https://vinwonders.com/en/wonderpedia/news/da-nang-bars-top-13-destinations-for-a-relaxing-night-out/')] })],
+        dishes: [{ n: 'Mì Quảng', d: 'turmeric noodles with shrimp, pork and peanuts' }, { n: 'Bánh xèo', d: 'crisp pancake wrapped in rice paper with herbs' }, { n: 'Bún chả cá', d: 'Da Nang’s fish-cake noodle soup' }, { n: 'Grilled seafood', d: 'by the beach, chosen from the tank' }],
+        walks: [{ n: 'Along the beach', t: '1–1.5 hours one way', d: 'north from Cua Dai towards An Bang; the sand may be interrupted by erosion works.' }, { n: 'Old town evenings', t: '15 min by taxi', d: 'for dinner, fittings and the lanterns.' }, { n: 'Marble Mountains', t: 'half a day', d: 'on the way to Da Nang, then lunch in the city.' }],
+        warn: ['The sea is usually rough and the sky often grey in January. Plan on the pool and swim in the sea only where the resort staff say it is safe.', 'Cua Dai beach has suffered from erosion for years; a restoration brought sand back in 2026 but storms can undo it. Ask the resort how the beach is right now.', 'An Bang is the livelier beach with bars and restaurants; Cua Dai is quiet and mostly resorts.'] },
       { id: 'hanoi', city: 'Hanoi', emoji: '🏛️', nights: 3, dates: '11–13 Jan and 14–15 Jan', hotel: 'The Q Hotel 4★', hotelQuery: 'The Q Hotel Hanoi', hotelNote: '· near the Old Quarter. We come back here for the last night.',
         weather: 'Cool and grey: 14–20 °C by day, around 12 °C at night. Jacket weather.',
         intro: 'The capital: lakes, the Old Quarter’s tangle of streets, egg coffee and the best pho. Two nights, then one more after the cruise.',
-        venues: [], dishes: [], walks: [], warn: [] },
+        photo: P('Turtle_Tower,_Hoan_Kiem_Lake,_Hanoi_4G4A7301.jpg', 'Turtle Tower on Hoan Kiem Lake in Hanoi', 'Khoitran1957, CC BY-SA 4.0'),
+        venues: [
+          V('pho-gia-truyen', '🍜 Pho', 'Phở Gia Truyền', { where: '49 Bat Dan, Old Quarter', far: 'Old Quarter', price: '€', order: 'pho bo', why: 'Widely called the best pho in Hanoi. Queue, order at the counter, pay cash, carry the bowl yourself.', src: [S('Tatler Asia', 'https://www.tatlerasia.com/dining/others/a-food-lovers-guide-to-hanoi-vietnam?listId=113')] }),
+          V('bun-cha-dac-kim', '🍖 Bun cha', 'Bún Chả Đắc Kim', { where: '1 Hang Manh, Old Quarter', far: 'Old Quarter', price: '€', order: 'bun cha with crab spring rolls', why: 'The Old Quarter institution for Hanoi’s grilled pork with noodles.', src: [S('VietNamNet', 'https://vietnamnet.vn/en/5-must-try-bun-cha-restaurants-in-hanoi-s-old-quarter-2548527.html')] }),
+          V('bun-cha-ta', '🍖 Bun cha', 'Bún Chả Ta', { where: '21 Nguyen Huu Huan', far: 'Old Quarter, by the lake', price: '€', order: 'bun cha', why: 'Michelin-listed and a few doors from Cafe Giang — lunch and egg coffee in one stop.', src: [S('Michelin Guide', 'https://guide.michelin.com/en/best-of/best-places-to-eat-in-hanoi-s-old-quarter')] }),
+          V('cha-ca', '🐟 Cha ca', 'Chả Cá Thăng Long', { where: '6B Duong Thanh, Old Quarter', far: 'Old Quarter', price: '€€', order: 'cha ca — the only dish', why: 'Turmeric fish fried at the table with heaps of dill. A Hanoi dinner we will not get anywhere else.', src: [S('Michelin Guide', 'https://guide.michelin.com/en/best-of/best-places-to-eat-in-hanoi-s-old-quarter')] }),
+          V('banh-mi-25', '🥖 Banh mi', 'Bánh Mì 25', { where: '25 Hang Ca, Old Quarter', far: 'Old Quarter', price: '€', order: 'the beef and cheese banh mi', why: 'An easy, friendly lunch stop.', src: [S('Lonely Planet', 'https://www.lonelyplanet.com/articles/best-street-food-hanoi-vietnam')] }),
+          V('hanoi-garden', '🍽 Farewell dinner', 'Hanoi Garden', { where: 'Old Quarter area', far: 'check the map', price: '€€', order: 'northern Vietnamese classics', why: 'A Michelin pick in an old villa with a courtyard — a calm place for the last dinner.', src: [S('Michelin Guide', 'https://guide.michelin.com/en/best-of/best-places-to-eat-in-hanoi-s-old-quarter')] }),
+          V('cafe-giang', '☕ Egg coffee', 'Cafe Giảng', { where: '39 Nguyen Huu Huan, down a narrow alley', far: 'Old Quarter, by the lake', price: '€', order: 'egg coffee, hot', why: 'The original: the family invented egg coffee here in 1946.', src: [S('Trvlogue', 'https://www.trvlogue.com/en/cafe-giang-hanoi-egg-coffee')] }),
+          V('cafe-dinh', '☕ Egg coffee', 'Cafe Đinh', { where: 'upstairs at 13 Dinh Tien Hoang, facing the lake', far: 'by Hoan Kiem Lake', price: '€', order: 'egg coffee', why: 'Run by the founder’s daughter, scruffy and loved by students, with a little balcony over the lake.', note: 'the address differs between sources — check', src: [S('Vietnam Drive', 'https://vietnamdrive.com/egg-coffee-shops-in-hanoi')] }),
+          V('ne', '🍸 Cocktails', 'Nê Cocktail Bar', { where: '3B Tong Duy Tan', far: 'edge of the Old Quarter', price: '€€', order: 'the Pho cocktail', why: 'The bar that started Vietnamese craft cocktails. Opens at 18:00.', src: [S('Asia Bars', 'https://www.asia-bars.com/?p=86385')] }),
+          V('bia-hoi', '🍺 Bia hoi', 'Bia Hoi Corner', { where: 'corner of Ta Hien and Luong Ngoc Quyen', far: 'Old Quarter', price: '€', order: 'fresh draught beer on a tiny stool', why: 'Hanoi’s street-corner beer ritual. Real bia hoi costs 10,000–15,000 dong a glass; sit at a stall, not a bar, and ask the price first. Best 18:00–21:00.', src: [S('Vietnam Tourism', 'https://www.vietnamtourism.com/en/hanoi-nightlife-ta-hien-bia-hoi-corners-and-the-midnight-closing-rules-explained')] })],
+        dishes: [{ n: 'Phở bò', d: 'the northern original: clear broth, few herbs' }, { n: 'Bún chả', d: 'grilled pork patties in a warm dipping broth with rice noodles' }, { n: 'Chả cá', d: 'turmeric fish with dill, fried at the table' }, { n: 'Cà phê trứng', d: 'egg coffee — like a warm tiramisu in a cup' }],
+        walks: [{ n: 'Around Hoan Kiem Lake', t: '30–40 min', d: 'best early in the morning, when the city does tai chi and badminton. Ngoc Son temple on its island costs about 50,000 dong.' }, { n: 'Old Quarter wander', t: '1–2 hours', d: 'each street once sold one thing: silk, tin, paper. Best between 8:00 and 10:00.' }, { n: 'West Lake and Truc Bach', t: '45–60 min', d: 'if our hotel is the one on Nguyen Truong To, the lakeshore is five minutes away.' }],
+        warn: ['13–19 °C, damp and grey. A proper jacket for the evenings.', 'The air is often badly polluted in winter. Check an air-quality app in the morning and carry a mask for bad days.', 'Use Grab. Cyclo riders and some taxis have badly overcharged tourists; agree any price in full dong, in writing.', 'The weekend walking streets around the lake run Friday to Sunday only, so not on our nights.'],
+        extra: [{ t: '🎭 Water puppets, Train Street and other Hanoi notes', p: [
+          'Water puppets: our ticket is for the Thang Long Water Puppet Theatre at 57B Dinh Tien Hoang, on the north-east corner of the lake. Shows last about 50 minutes, usually in the late afternoon and early evening; arrive 20 minutes early.',
+          'Train Street: officially closed to visitors, though the trackside cafés keep operating between police sweeps, and fewer trains pass since 2026. Expect barriers and to be turned back; do not plan an evening around it.'],
+          src: [S('Vietnam Tourism: puppet theatre', 'https://www.vietnamtourism.com/en/thang-long-water-puppet-theatre-in-hanoi-showtimes-tickets-and-how-long-it-lasts'), S('Tuoi Tre: Train Street', 'https://news.tuoitre.vn/hanois-trackside-coffee-street-remains-bustling-after-foreign-tourists-phone-knocked-away-by-train-103260811185725616.htm'), S('Vietcetera: Train Street', 'https://vietcetera.com/en/hanoi-cuts-train-services-to-famous-train-street-can-it-remain-a-tourist-magnet')] }] },
       { id: 'halong', city: 'Ha Long Bay', emoji: '⛵', nights: 1, dates: '13–14 Jan', hotel: 'Indochine Cruise 5★ · Junior Suite cabin', hotelQuery: 'Indochine Cruise Ha Long Bay', hotelNote: '· one night on board, full board.',
         weather: 'Cool and often misty: 14–19 °C, colder on deck.',
         intro: 'A night among the limestone islands. In January it can be misty and cool, which has its own beauty — bring warm layers for the deck.',
-        venues: [], dishes: [], walks: [], warn: [] }
+        photo: P('Ha_Long_Bay,_Vietnam,_Islands.jpg', 'Limestone islands in Ha Long Bay', 'Vyacheslav Argenberg, CC BY 4.0'),
+        venues: [], dishes: [], walks: [],
+        warn: ['Morning mist is common in January and can flatten the views; it often clears by midday.', 'Sailings are rarely cancelled in winter, but the port authority can stop them in bad weather.', 'It is too cold for most people to swim.'],
+        extra: [{ t: '⛵ What the cruise is usually like', p: [
+          'The usual two-day programme of this boat: welcome drink and lunch on board, in the afternoon a cave by kayak or bamboo boat, in the evening a cooking demonstration on the sun deck and dinner. Next morning tai chi at about 06:00 if the weather allows, another visit, brunch, and back to the pier. Its listings describe a route through Lan Ha Bay, the quieter side near Cat Ba island.',
+          'Included: meals, kayaking, tai chi, the cooking demonstration and entrance fees. Not included: drinks and tips — bring cash in dong for the bar and the crew’s tip box.'],
+          list: ['Warm layers and a windproof jacket', 'A dry change of clothes for after kayaking', 'A small overnight bag — leave the suitcases in Hanoi', 'Sunglasses and sunscreen for clear spells', 'Cash for drinks and the tip box (about 100,000–200,000 dong each)'],
+          src: [S('BestPrice Travel: Indochine Cruise', 'https://www.bestpricetravel.com/en-en/halong-bay-cruises/indochine-cruise-2-days-1-night.html'), S('Local Vietnam: Ha Long in January', 'https://localvietnam.com/quang-ninh/halong-bay/halong-bay-january-weather/')] }] }
     ],
 
     days: [
@@ -70,11 +157,13 @@
           { k: 'opt', t: 'Traditional Vietnamese herbal massage (the tour sells a 90-minute one for about £33 each).' }],
         meals: [{ t: 'Dinner: on our own' }],
         tips: [
+          { h: 'Where to eat tonight', t: 'Keep it simple and close: a bowl of pho or a few street dishes, then one drink nearby.', v: ['pho-minh', 'bep-me-in', 'layla'] },
           { h: 'Be realistic about tonight', t: 'By the time we have our bags and reach the hotel it will be about 18:30, and our bodies think it is lunchtime after a night on a plane. Shower, then go out for two hours and be in bed by 22:00 — it is the fastest way to beat the jet lag.' },
           { h: 'A first walk', t: 'From the hotel walk to the Opera House, down Nguyen Hue walking street to the river and back past the lit-up City Hall. It is about 30 minutes, flat, and shows Saigon at its best time of day.' },
           { h: 'Money first', t: 'Take out cash at an ATM in the airport arrivals hall or near the hotel (about 3 million dong, roughly €100, to start). Decline the machine’s own conversion.' },
           { h: 'Crossing the road', t: 'Walk slowly and steadily, never run or stop suddenly — the motorbikes flow around you. Keep the phone on the building side of the pavement.' }] },
       { n: 2, date: '2026-12-30', stop: 'hcmc', title: 'Mekong Delta day trip', weather: '31 °C',
+        photo: P('Canal_in_Mekong_Delta_-_My_Tho_-_Vietnam_(15726848817).jpg', 'A canal in the Mekong Delta', 'Esin Üstün, CC BY 2.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'incl', t: 'Full-day excursion to the Mekong Delta with our guide: cruise on the Apricot barge, tropical fruit garden, coconut workshop.' },
@@ -83,6 +172,7 @@
           { k: 'move', t: 'Return to Ho Chi Minh City in the late afternoon.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch ✓', inc: true }, { t: 'Dinner: on our own' }],
         tips: [
+          { h: 'Dinner and a drink', t: 'Hoa Túc is four minutes from the hotel; Anan is the splurge. Afterwards a sundowner on the rooftop next to the Opera House, or a craft beer.', v: ['hoa-tuc', 'anan', 'saigon-saigon', 'pasteur'] },
           { h: 'What to bring', t: 'Sun hat, sunscreen, mosquito repellent, water, small notes for tips and a light long-sleeved shirt. Wear sandals you can get wet and clothes that can get a little muddy.' },
           { h: 'Tonight is our only real Saigon evening', t: 'This is the night for a proper dinner and a rooftop drink — we fly to Hue tomorrow. Book a table for about 19:30 before we leave in the morning.' },
           { h: 'Tipping', t: 'It is usual to tip the guide and the driver at the end of their time with us, and the boat rower a small note on the spot.' }] },
@@ -97,9 +187,11 @@
           { k: 'free', t: 'New Year’s Eve in Hue.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Dinner: on our own — book ahead' }],
         tips: [
+          { h: '🎆 New Year’s Eve — our plan', t: 'Hue has no big fireworks on 31 December; the city holds one free countdown concert whose place changes every year. Our favourite plan is the walkable one: dinner near the hotel, drinks on the walking street, midnight by the river at Truong Tien bridge. See the New Year box below for all four options.', v: ['madam-thu', 'quan-hanh', 'carambole', 'dmz', 'dong-bar', 'cocktail99'] }, { h: 'Lunch before the flight', t: 'If we are still in Saigon at midday, share the famous banh mi (check its opening time first).', v: ['huynh-hoa'] },
           { h: 'If the morning is free', t: 'Walk the classic loop: Notre-Dame Cathedral, the Central Post Office, Book Street, then the War Remnants Museum (allow 90 minutes; it is sobering). Or Ben Thanh market for a first look at souvenirs — do not buy much yet, Hoi An is better.' },
           { h: 'Pack for two climates today', t: 'Saigon is 32 °C, Hue about 21 °C and often wet. Keep a jumper and rain jacket in the cabin bag, and remember the 7 kg cabin limit.' }] },
       { n: 4, date: '2027-01-01', stop: 'hue', title: 'Hue — bridge, pagoda and street food', weather: '21 °C, possible drizzle',
+        photo: P('Hue_Vietnam_Thien-Mu-Temple-and-Pagoda-01.jpg', 'Thien Mu Pagoda in Hue', 'CEphoto, Uwe Aranas, CC BY-SA 3.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'incl', t: 'Thanh Toan covered bridge in the countryside.' },
@@ -107,6 +199,7 @@
           { k: 'incl', t: 'Evening street-food tour by traditional cyclo.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Evening street-food tour ✓', inc: true }, { t: 'Lunch: on our own' }],
         tips: [
+          { h: 'Breakfast like Hue', t: 'If we are up early, have a bowl of bun bo Hue before the tour starts.', v: ['quan-cam'] }, { h: 'A quiet drink tonight', t: 'The walking streets are closed to traffic on Friday evenings, so tonight is good for a stroll and a cocktail after the food tour.', v: ['cocktail99', 'dmz'] },
           { h: 'Happy New Year', t: 'Expect a gentle start after last night. 1 January is a public holiday in Vietnam: sights are open but busier with local visitors.' },
           { h: 'Dress for the pagoda', t: 'Shoulders and knees covered, and shoes that slip off easily.' },
           { h: 'Keep lunch light', t: 'The evening food tour is a lot of food. A bowl of noodles at midday is enough.' }] },
@@ -117,10 +210,12 @@
           { k: 'opt', t: 'Excursion: Imperial Citadel, traditional villages, countryside cycling and a cooking demonstration.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Where to eat', t: 'After the Citadel, have banh khoai just outside the walls. For a cheap local lunch try com hen, and for dinner a plate of Hue specialities.', v: ['lac-thien', 'com-hen', 'quan-hanh', 'madam-thu'] },
           { h: 'Do not leave Hue without the Citadel', t: 'The Imperial City is the reason to come to Hue and it is not in our included programme. Either take the optional excursion, or go on our own: it is a short taxi ride, the ticket is bought at the gate, and it takes two to three hours. Go at opening time, before the tour groups.' },
           { h: 'With more energy', t: 'In the afternoon take a taxi or Grab to one royal tomb — Tu Duc is the most atmospheric and closest, Khai Dinh the most ornate.' },
           { h: 'Evening', t: 'Walk the riverside promenade and cross the lit-up Truong Tien bridge after dark.' }] },
       { n: 6, date: '2027-01-03', stop: 'hoian', title: 'Hue → Hai Van Pass → Hoi An', weather: '21 °C',
+        photo: P('Hai_Van_Pass.jpg', 'The Hai Van Pass', 'Andre Hospers, CC BY 4.0'),
         plan: [
           { k: 'incl', t: 'Breakfast, check out.' },
           { k: 'incl', t: 'Scenic drive over the Hai Van Pass and along Lang Co Bay.' },
@@ -129,11 +224,13 @@
           { k: 'idea', t: 'First tailor appointment today, so there is time for fittings.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Dinner in the old town', t: 'Reserve for the first evening — the old town is busy around New Year.', v: ['morning-glory', 'white-rose', 'hoianian'] },
           { h: 'The pass', t: 'Sit on the right side of the car going south for the sea views. The top is often in cloud in January; the views lower down are the good ones.' },
           { h: 'Marble village', t: 'This is a shopping stop. Nothing needs to be bought, and anything heavy would have to fly home in a 20 kg bag.' },
           { h: 'Go to the tailor today', t: 'A suit needs two or three fittings over two to three days. Starting on the first evening means it is finished before we move to the beach, and small corrections can still be made.' },
           { h: 'First evening', t: 'Walk into the old town at dusk when the lanterns come on, cross the bridge to An Hoi island for the night market, and float a paper lantern on the river.' }] },
       { n: 7, date: '2027-01-04', stop: 'hoian', title: 'Hoi An — old town', weather: '22 °C, showers possible',
+        photo: P('Japanese_Covered_Bridge,_Hoi_An,_Vietnam_(6944565326).jpg', 'The Japanese Covered Bridge in Hoi An', 'David McKelvey, CC BY 2.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'free', t: 'Free day to explore Hoi An’s ancient town, old houses and markets.' },
@@ -141,6 +238,7 @@
           { k: 'incl', t: '30-minute foot massage.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Eat our way through the day', t: 'Cao lau for a late breakfast, the banh mi contest for lunch, white rose dumplings in the afternoon, a glass of wine above the market at dusk.', v: ['cao-lau-thanh', 'banh-mi-phuong', 'madam-khanh', 'white-rose', 'market-bar'] },
           { h: 'Old town ticket', t: 'The old town sells a ticket that covers entry to five sights of our choice (old houses, assembly halls, the Japanese Covered Bridge, museums). Buy it at one of the booths at the edge of the old town and keep it with you.' },
           { h: 'Best times', t: 'Early morning (before 9:00) the streets are empty and good for photos; from 15:00 the centre is closed to motorbikes; after dark the lanterns are lit.' },
           { h: 'My Son or not?', t: 'It is a half-day trip to atmospheric brick temple ruins in the jungle. Worth it if we like history; skip it if we would rather have a slow old-town day.' }] },
@@ -152,6 +250,7 @@
           { k: 'opt', t: 'Teh Dar Vietnamese cultural show (bamboo circus) in the evening.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Evening', t: 'Drinks by the river, and if we want the night to go on, the music bar.', v: ['hoianian', 'mango-mango', 'hair-dog'] },
           { h: 'Cycle on our own', t: 'The hotel usually lends bicycles. The ride through the rice fields to Tra Que vegetable village and on to An Bang beach is flat and takes about 30 minutes each way.' },
           { h: 'At the fitting', t: 'Move in the clothes: sit, raise the arms, squat. Say clearly what is too tight or too loose and ask for another fitting — a good tailor expects it.' },
           { h: 'A cooking class', t: 'We have a group cooking class included in Hoi An — ask our guide which day it is planned for, so we do not book a second one.' }] },
@@ -162,6 +261,7 @@
           { k: 'free', t: 'Afternoon by the infinity pool or the beach.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Dinner near the resort', t: 'A seafood dinner nearby, or a short taxi to An Bang.', v: ['hon', 'deck-house'] },
           { h: 'Check the sea first', t: 'In January the sea here is often rough, with red flags on many days, and Cua Dai beach has lost sand to erosion. Swim only where the flags allow and treat the pool as the main swimming.' },
           { h: 'Ask at check-in', t: 'Whether there is a free shuttle to the old town and its times, and where the nearest swimmable stretch of beach is today.' },
           { h: 'From here on, slow down', t: 'Five nights in one place after a busy week: unpack fully and do the laundry (a laundry shop in town costs a fraction of the resort price).' }] },
@@ -173,17 +273,20 @@
           { k: 'idea', t: 'Tailor fitting in Hoi An, then an evening in the old town.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Dinner in town', t: 'After the fitting.', v: ['morning-glory', 'market-bar', 'white-rose'] },
           { h: 'Getting to town', t: 'A Grab or taxi to the old town takes about 15 minutes and costs a few euros. Go around 16:30 for the fitting, stay for dinner, and take a Grab back.' },
           { h: 'Massage in town', t: 'A one-hour massage in a town spa costs about a third of the resort price.' }] },
       { n: 11, date: '2027-01-08', stop: 'beach', title: 'Marble Mountains', weather: '22 °C',
+        photo: P('Marble_Mountains,_Vietnam.jpg', 'The Marble Mountains near Da Nang', 'Bernard Gagnon, CC BY-SA 3.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
           { k: 'idea', t: 'Excursion to the Marble Mountains: caves, Buddhist temples and viewpoints.' },
           { k: 'idea', t: 'Optional stop in Da Nang.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Lunch and a drink in Da Nang', t: 'Noodles or pancakes for lunch; if we stay for the evening, a rooftop over the river.', v: ['mi-quang', 'banh-xeo', 'sky36', 'te-bar'] },
           { h: 'How to do it', t: 'The Marble Mountains are about 20 minutes north by Grab. Go at opening time, take the lift up to save the legs for the caves, and allow two hours. Wear shoes with grip — the steps are steep and slippery after rain.' },
-          { h: 'Add Da Nang', t: 'From there it is 15 minutes on to Da Nang: My Khe beach promenade, a seafood lunch, and on Friday, Saturday and Sunday the Dragon Bridge breathes fire and water at 21:00. Today is a Friday.' }] },
+          { h: 'Add Da Nang', t: 'From there it is 15 minutes on to Da Nang: My Khe beach promenade, a seafood lunch, and the Dragon Bridge breathes fire and water at 21:00 on weekend evenings — today is a Friday, so check whether it runs tonight.' }] },
       { n: 12, date: '2027-01-09', stop: 'beach', title: 'Pool day', weather: '22 °C',
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
@@ -192,6 +295,7 @@
           { k: 'idea', t: 'Last tailor fittings if needed.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Where', t: 'A long lunch on the sand and a coffee in the garden café.', v: ['deck-house', 'soul-kitchen', 'sound-silence'] },
           { h: 'A different beach', t: 'An Bang beach, 10 minutes north, has beach bars and restaurants with sunbeds — good for a long lazy lunch with our feet in the sand, even when it is too rough to swim.' },
           { h: 'A sunset idea', t: 'A basket-boat ride in the coconut palm forest at Cam Thanh is touristy but fun, about 45 minutes, best late in the afternoon.' }] },
       { n: 13, date: '2027-01-10', stop: 'beach', title: 'Last beach day and farewell to Hoi An', weather: '22 °C',
@@ -202,11 +306,13 @@
           { k: 'idea', t: 'Farewell dinner in the lantern-lit old town.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Farewell dinner', t: 'A table on the river terrace opposite the old town. Reserve a day ahead.', v: ['mango-mango', 'morning-glory', 'hoianian'] },
           { h: 'Before paying the tailor', t: 'Try everything on one last time in the shop and check seams, buttons and linings in daylight.' },
           { h: 'Pack tonight', t: 'Tomorrow is a flight with a 20 kg + 7 kg limit, and the new clothes add weight. Weigh the bags at the resort; if we are over, wear the heavy things or post a parcel home from Hoi An.' },
           { h: 'Hanoi is cold', t: 'Put the jumper, jacket and long trousers at the top of the bag.' }] },
       { n: 14, date: '2027-01-11', stop: 'hanoi', title: 'Hoi An → Da Nang → Hanoi', weather: 'Hanoi 17 °C',
         alert: 'We do not have the flight time yet — ask Voyage Privé.',
+        photo: P('Temple_of_Literature_Hanoi.jpg', 'The Temple of Literature in Hanoi', 'Arjunullas, CC BY-SA 4.0'),
         plan: [
           { k: 'incl', t: 'Breakfast, check out, transfer to Da Nang airport (about 45 minutes).' },
           { k: 'move', t: 'Domestic flight Da Nang → Hanoi (about 1 h 20). 20 kg checked + 7 kg cabin.' },
@@ -215,17 +321,20 @@
           { k: 'incl', t: 'Check in at The Q Hotel.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Dinner and drinks', t: 'Start with the famous pho or bun cha, then a fresh beer on a tiny stool.', v: ['pho-gia-truyen', 'bun-cha-dac-kim', 'bia-hoi', 'cafe-giang'] },
           { h: 'Water puppets', t: 'Our package includes a ticket to the water-puppet show in Hanoi (not the transfer to the theatre). Ask the guide which evening it is for.' },
           { h: 'First evening', t: 'Walk around Hoan Kiem Lake after dark — the red bridge to Ngoc Son temple is lit — and then into the Old Quarter for dinner.' }] },
       { n: 15, date: '2027-01-12', stop: 'hanoi', title: 'Hanoi — free day or Ninh Binh', weather: '17 °C, grey',
+        photo: P('Tam_Coc.jpg', 'Tam Coc near Ninh Binh', 'LigerCommon, public domain'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'free', t: 'Free day in Hanoi.' },
           { k: 'opt', t: 'Full-day excursion to Ninh Binh: Hoa Lu ancient capital and a rowing-boat trip through Tam Coc’s limestone hills and caves.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
+          { h: 'Eat and drink', t: 'Bun cha and an egg coffee side by side for lunch, cha ca for dinner, then a cocktail.', v: ['bun-cha-ta', 'cafe-giang', 'banh-mi-25', 'cha-ca', 'ne'] },
           { h: 'Ninh Binh or Hanoi?', t: 'Ninh Binh is beautiful — “Ha Long Bay on land” — but it is two hours each way and we see similar limestone scenery on the cruise tomorrow. With only this one full day in Hanoi, we would stay in the city, unless the forecast is dry and we are keen.' },
-          { h: 'A Hanoi day on foot', t: 'Morning: Ho Chi Minh Mausoleum area and the One Pillar Pagoda (the mausoleum itself is open mornings only and closed Mondays and Fridays), then the Temple of Literature if we want more time there. Afternoon: Hoa Lo Prison museum, Trang Tien street and the Opera House, then the Old Quarter’s streets by trade.' },
+          { h: 'A Hanoi day on foot', t: 'Morning: Ho Chi Minh Mausoleum area and the One Pillar Pagoda (the mausoleum itself is usually open in the mornings only and closed on some days — check), then the Temple of Literature if we want more time there. Afternoon: Hoa Lo Prison museum, Trang Tien street and the Opera House, then the Old Quarter’s streets by trade.' },
           { h: 'Pack a small bag tonight', t: 'Tomorrow we go to the boat for one night. Ask the hotel to store the big suitcases — we come back here on the 14th.' }] },
       { n: 16, date: '2027-01-13', stop: 'halong', title: 'Hanoi → Ha Long Bay cruise', weather: '16 °C, misty',
         plan: [
@@ -247,6 +356,7 @@
           { k: 'free', t: 'Final evening and farewell dinner in Hanoi.' }],
         meals: [{ t: 'Brunch ✓', inc: true }, { t: 'Dinner: on our own' }],
         tips: [
+          { h: 'Farewell dinner', t: 'One last proper Vietnamese dinner, and a final egg coffee.', v: ['hanoi-garden', 'cha-ca', 'cafe-dinh', 'ne'] },
           { h: 'Check in for the flight', t: 'Turkish Airlines online check-in opens at 08:45 this morning. Do it on the phone and save the boarding passes offline.' },
           { h: 'This afternoon', t: 'Last shopping in the Old Quarter: coffee and a phin filter, lacquerware, silk, tea. Then pack completely and weigh the bags — 20 kg checked, 8 kg cabin.' },
           { h: 'Early night', t: 'The alarm is at 04:30. Settle the hotel bill tonight, order the breakfast box and confirm the 05:15 pickup. Spend the last dong, or keep a little for the airport.' }] },
@@ -270,7 +380,8 @@
       { icon: '🦟', t: 'Mosquitoes', d: 'Dengue was high in the south in 2026 and its mosquitoes bite by day. Use repellent in Saigon and the Mekong especially.' },
       { icon: '🙏', t: 'Temples and pagodas', d: 'Cover shoulders and knees, take shoes off where others do, and do not point feet at altars.' },
       { icon: '🧳', t: 'Luggage on this tour', d: 'Turkish allows 20 kg + 8 kg cabin, the domestic flights 20 kg + 7 kg. Pack to 20 kg and 7 kg, and leave space for the tailor-made clothes.' },
-      { icon: '🤝', t: 'Tipping', d: 'Tips are not compulsory but expected on guided tours: guides and drivers at the end of each region, porters and boat rowers a small note on the spot. Keep a stack of small notes.' },
+      { icon: '🤝', t: 'Tipping', d: 'Not compulsory but expected on guided tours. Usual amounts: the guide about 100,000 dong per person per day, the driver about half that, the cruise crew 100,000–200,000 dong each into the tip box. Give it in dong, in an envelope, on the last day with each guide — we will probably have a different guide in each region.', src: [S('Vietnam Tourism', 'https://www.vietnamtourism.com/en/tipping-in-vietnam-2026-when-it-s-insulting-when-it-s-expected'), S('BestPrice Travel', 'https://www.bestpricetravel.com/travel-guide/tipping-vietnam-396.html')] },
+      { icon: '🔋', t: 'Power banks on flights', d: 'Since July 2026 power banks must be in the cabin bag, taken out at security, and not used or charged during the flight. Up to 100 Wh is fine.', src: [S('Vietnam News', 'https://vietnamnews.vn/society/1784083/power-banks-must-be-kept-in-carry-ons-during-flights-from-july.html')] },
       { icon: '🆘', t: 'If something goes wrong', d: 'Police 113, fire 114, ambulance 115. Call the tour’s local emergency number first — get it from Voyage Privé before we leave. Austrian Embassy Hanoi and British Embassy Hanoi both have 24-hour lines; save them in both phones.' }
     ],
 
@@ -289,6 +400,7 @@
         { id: 'm-book', done: true, t: 'Flights and tour booked and paid', when: 'done ✓', d: 'Turkish Airlines and Voyage Privé.' },
         { id: 'm-vpfix', t: 'Correct Mohsey’s passport number in the Voyage Privé booking', when: 'this week', d: 'The contract shows it without the leading letter. The domestic flights are booked on it, so it must match the passport.' },
         { id: 'm-vpflights', t: 'Send Voyage Privé our flight details', when: 'this week', d: 'Arrival TK162 on 29 Dec at 16:30; departure TK253 on 15 Jan at 08:45. Ask for the pickup time on the last morning in writing (about 05:15) and a breakfast box.' },
+        { id: 'm-qhotel', t: 'Ask Voyage Privé which “Q Hotel” in Hanoi is booked', when: 'this week', d: 'The Q Hotel Hanoi (Nguyen Truong To) or The Q Boutique Hotel (Nguyen Huu Huan).' },
         { id: 'm-vpdocs', t: 'Get the travel documents from Voyage Privé', when: 'by 15 December', d: 'Hotel vouchers, the two domestic e-tickets with times, the local agency’s name and 24-hour emergency number, and the day of the cooking class and the water-puppet show.' },
         { id: 'm-doc', t: 'Travel-medicine appointment for both of us', when: 'this week', d: 'Hepatitis A needs about two weeks to protect, so it must happen by about 12 December. Check tetanus, diphtheria, polio and measles; ask about typhoid.' },
         { id: 'm-ins1', t: 'Check Mohsey’s Erste Bank card insurance', when: 'this week', d: 'Does it cover medical treatment abroad and transport home, for 19 days, and only if the trip was paid with that card? Save the emergency number.' },
@@ -320,6 +432,7 @@
         { id: 'c-limit', t: 'Raise the card limits for abroad if needed', d: 'And check the foreign fees of each card; use the cheapest one for ATMs.' },
         { id: 'c-tips', t: 'Plan a tipping budget', d: 'Guides, drivers, porters, boat crew over 18 days.' },
         { id: 'c-tailor', t: 'Decide the tailoring budget', d: 'A suit and a dress in Hoi An, plus anything else we fall for.' },
+        { id: 'c-cruise', t: 'Keep dong for the cruise', d: 'Drinks on board and the crew’s tip box are paid in cash.' },
         { id: 'c-small', t: 'On arrival: break a large note early', d: 'Small notes for tips, street food and taxis.' }] },
       { icon: '👕', t: 'Clothes — three climates', d: 'Saigon is 32 °C, Hue and Hoi An about 21 °C with rain, Hanoi and the boat 12–18 °C.', items: [
         { id: 'k-hot', t: 'Hot weather: 4 T-shirts or tops, 2 shorts or skirts, a dress or linen trousers', d: 'For Saigon, the Mekong and warm days at the beach. Laundry is cheap, so pack for a week.' },
@@ -337,6 +450,7 @@
         { id: 'b-hat', t: 'Sun hat and sunglasses', d: '' },
         { id: 'b-dry', t: 'Dry bag or waterproof phone pouch', d: 'For the Mekong, kayaking in Ha Long and rainy days.' },
         { id: 'b-day', t: 'Small day bag that zips, worn across the body', d: '' },
+        { id: 'b-mask', t: 'A few face masks', d: 'For bad-air days in Hanoi.' },
         { id: 'b-bottle', t: 'Refillable water bottles', d: '' }] },
       { icon: '💊', t: 'Small pharmacy', items: [
         { id: 'h-ors', t: 'Rehydration salts and something for an upset stomach', d: '' },

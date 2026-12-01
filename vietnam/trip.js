@@ -43,7 +43,7 @@
   const dayShort = s => fmt(s, { day: 'numeric', month: 'short' });
   const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   const srcs = a => (a && a.length) ? `<span class="srcs">Source: ${a.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</span>` : '';
-  const photo = (p, cls = '') => p && p.src ? `<figure class="ph ${cls}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.alt || '')}" onerror="this.closest('figure').remove()">${p.credit ? `<figcaption>${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">` : ''}Photo: ${esc(p.credit)}${p.page ? '</a>' : ''}</figcaption>` : ''}</figure>` : '';
+  const photo = (p, cls = '') => p && p.src ? `<figure class="ph ${cls}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.alt || '')}" onerror="var f=this.closest('figure'),h=f.closest('.stop-head');if(h)h.classList.add('nophoto');f.remove()">${p.credit ? `<figcaption>${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">` : ''}Photo: ${esc(p.credit)}${p.page ? '</a>' : ''}</figcaption>` : ''}</figure>` : '';
   const TYPE = { incl: ['good', 'included'], free: ['info', 'free time'], opt: ['warn', 'optional · extra cost'], move: ['info', 'travel'], idea: ['info', 'our idea'] };
   const venue = id => { for (const s of T.stops) { const v = (s.venues || []).find(x => x.id === id); if (v) return Object.assign({ city: s.city }, v); } return null; };
   const vLink = v => v.url || maps(v.name + ' ' + (v.city || ''));
@@ -65,6 +65,7 @@
     const isToday = d.date === today;
     return `<article class="card day ${isToday ? 'today' : ''}" id="day${d.n}"><div class="day-head"><span class="dnum">${d.n}</span><div><h3>${esc(d.title)}</h3><p class="muted">${dayLong(d.date)}${isToday ? ' · <b>today</b>' : ''}${d.weather ? ' · ' + esc(d.weather) : ''}</p></div></div>
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
+      ${photo(d.photo, 'dayph')}
       <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
       ${d.meals ? `<p class="meals">${d.meals.map(m => `<span class="pill ${m.inc ? 'accent' : ''}">${esc(m.t)}</span>`).join(' ')}</p>` : ''}
       <details class="recs" ${PRINT || isToday ? 'open' : ''}><summary>💡 Our tips for this day</summary>

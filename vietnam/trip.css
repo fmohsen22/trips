@@ -32,3 +32,5 @@
 body.print .daychips,body.print .hero-cta{display:none}body.print .day,body.print .venue{break-inside:avoid}body.print .stop{break-before:page}
 .check b{white-space:normal}.must p{margin:.4em 0}
 .stop-head.nophoto{grid-template-columns:1fr}
+.dayph{margin:12px 0 0}.dayph img{height:230px}
+@media(min-width:900px){.dayph{float:right;width:300px;margin:0 0 10px 16px}.dayph img{height:200px}.day::after{content:'';display:block;clear:both}}
