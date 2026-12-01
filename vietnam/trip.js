@@ -44,6 +44,10 @@
   const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   const srcs = a => (a && a.length) ? `<span class="srcs">Source: ${a.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</span>` : '';
   const photo = (p, cls = '') => p && p.src ? `<figure class="ph ${cls}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.alt || '')}" onerror="var f=this.closest('figure'),h=f.closest('.stop-head');if(h)h.classList.add('nophoto');f.remove()">${p.credit ? `<figcaption>${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">` : ''}Photo: ${esc(p.credit)}${p.page ? '</a>' : ''}</figcaption>` : ''}</figure>` : '';
+  const embed = q => 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&z=15&output=embed';
+  const imgs = q => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
+  const hotelLinks = s => `<a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a> · <a href="${esc(s.site || 'https://www.google.com/search?q=' + encodeURIComponent((s.hotelQuery || s.hotel) + ' official website'))}" target="_blank" rel="noopener">${s.site ? 'Hotel website ↗' : 'Find the hotel website ↗'}</a> · <a href="${esc(s.photos || imgs(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Hotel photos ↗</a>`;
+  const mapBox = (s, open) => PRINT ? '' : open ? `<iframe class="map" loading="lazy" title="Map: ${esc(s.hotel)}" src="${esc(embed(s.hotelQuery || s.hotel))}"></iframe>` : `<details class="mapd" data-map="${esc(embed(s.hotelQuery || s.hotel))}"><summary>🗺 Show the hotel on a map</summary></details>`;
   const TYPE = { incl: ['good', 'included'], free: ['info', 'free time'], opt: ['warn', 'optional · extra cost'], move: ['info', 'travel'], idea: ['info', 'our idea'] };
   const venue = id => { for (const s of T.stops) { const v = (s.venues || []).find(x => x.id === id); if (v) return Object.assign({ city: s.city }, v); } return null; };
   const vLink = v => v.url || maps(v.name + ' ' + (v.city || ''));
@@ -68,6 +72,7 @@
       ${photo(d.photo, 'dayph')}
       <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
       ${d.meals ? `<p class="meals">${d.meals.map(m => `<span class="pill ${m.inc ? 'accent' : ''}">${esc(m.t)}</span>`).join(' ')}</p>` : ''}
+      ${(() => { const s = T.stops.find(q => q.id === d.stop); return d.sleep === false ? '' : `<div class="tonight"><p>🏨 <b>Tonight: ${esc(s.hotel)}</b>${s.addr ? ' · ' + esc(s.addr) : ''}<br>${hotelLinks(s)}</p>${mapBox(s, false)}</div>`; })()}
       <details class="recs" ${PRINT || isToday ? 'open' : ''}><summary>💡 Our tips for this day</summary>
         ${d.tips.map(t => `<div class="rec"><b>${esc(t.h)}</b><p>${esc(t.t)}</p>${t.v ? `<p class="vchips">${t.v.map(id => { const v = venue(id); return v ? `<a class="chip" href="${esc(vLink(v))}" target="_blank" rel="noopener">${esc(v.name)} ↗</a>` : ''; }).join('')}</p>` : ''}</div>`).join('')}
       </details></article>`;
@@ -81,15 +86,16 @@
       <div class="hero"><div><p class="eyebrow">${dayShort(T.meta.leave)} → ${dayShort(last)} ${last.slice(0, 4)} · 18 days · 17 nights · all booked ✓</p>
         <h1>Sophie &amp; Mohsey<br>in Vietnam <span>🌴</span></h1><p class="lede">${esc(T.meta.lede)}</p>
         <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Jump to today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div>
-        <div class="hero-card"><small>${toGo > 0 ? 'We fly in' : cur ? 'We are on' : 'Trip'}</small><div class="big">${toGo > 0 ? toGo + ' day' + (toGo > 1 ? 's' : '') : cur ? 'Day ' + cur.n : '🌴'}</div>
+        <div class="hero-card"><small>${toGo > 0 ? 'Countdown — we fly on 28 December in' : cur ? 'We are on' : 'Trip'}</small><div class="big">${toGo > 0 ? toGo + ' day' + (toGo > 1 ? 's' : '') : cur ? 'Day ' + cur.n : '🌴'}</div>
           <p class="muted small" id="prog"></p><ol class="steps">${T.stops.map(s => `<li><a href="#stop-${s.id}"><span class="fl-n">${s.nights}</span><span><b>${s.emoji} ${esc(s.city)}</b><small>${esc(s.dates)} · ${esc(s.hotel)}</small></span></a></li>`).join('')}</ol></div></div>
       ${PRINT ? '' : `<div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div>`}
       ${T.alerts && T.alerts.length ? `<div class="must"><h2>⚠️ Still to sort out</h2>${T.alerts.map(a => `<p><b>${esc(a.t)}</b> ${esc(a.d)}</p>`).join('')}</div>` : ''}
       <h2>✈️ Our flights</h2><div class="grid2">${T.flights.map(flightCard).join('')}</div>
+      <details class="fold card" ${PRINT ? 'open' : ''}><summary><b>🧾 Everything to remember for the flights</b> — before, at the airports, in Istanbul, and if something goes wrong</summary><div class="grid2 fg">${T.flightGuide.map(g => `<div><h3>${g.icon} ${esc(g.t)}</h3><ul class="pros">${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${srcs(g.src)}</div>`).join('')}</div></details>
       ${segs.map(g => { const s = g.stop; return `<section class="stop" ${g.first ? `id="stop-${s.id}"` : ''}>
         ${g.first ? `<div class="stop-head ${s.photo ? '' : 'nophoto'}">${photo(s.photo, 'wide')}<div><p class="eyebrow">${esc(s.dates)} · ${s.nights} night${s.nights > 1 ? 's' : ''}</p><h2>${s.emoji} ${esc(s.city)}</h2><p>${esc(s.intro)}</p>
-          <p class="hotelline">🏨 <b>${esc(s.hotel)}</b> ${esc(s.hotelNote || '')} <a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a></p>
-          <p class="muted small">🌡 ${esc(s.weather)}</p></div></div>` : `<h2>${s.emoji} Back in ${esc(s.short || s.city)}</h2><p class="hotelline">🏨 <b>${esc(s.hotel)}</b> again for the last night. <a href="#stop-${s.id}">Places to eat and drink in ${esc(s.short || s.city)} ↑</a></p>`}
+          <p class="hotelline">🏨 <b>${esc(s.hotel)}</b> ${esc(s.hotelNote || '')}<br>${hotelLinks(s)}</p>
+          <p class="muted small">🌡 ${esc(s.weather)}</p></div></div>${mapBox(s, true)}` : `<h2>${s.emoji} Back in ${esc(s.short || s.city)}</h2><p class="hotelline">🏨 <b>${esc(s.hotel)}</b> again for the last night. <a href="#stop-${s.id}">Places to eat and drink in ${esc(s.short || s.city)} ↑</a></p>`}
         ${g.days.map(dayCard).join('')}
         ${!g.first ? '' : `${(s.venues || []).length ? `<details class="fold card" ${PRINT ? 'open' : ''}><summary><b>🍜 Where to eat and drink in ${esc(s.short || s.city)}</b> — ${(s.venues || []).length} places with links</summary><div class="grid3">${s.venues.map(v => venueCard(v, s.city)).join('')}</div></details>` : ''}
         ${(s.dishes || []).length || (s.walks || []).length || (s.warn || []).length ? `<div class="grid3 mini3">
@@ -99,6 +105,7 @@
         ${(s.extra || []).map(x => `<details class="fold card" ${PRINT ? 'open' : ''}><summary><b>${esc(x.t)}</b></summary>${x.p.map(p => `<p>${esc(p)}</p>`).join('')}${x.list ? `<ul class="pros">${x.list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${srcs(x.src)}</details>`).join('')}`}
       </section>`; }).join('')}
       <section class="stop"><h2>🧭 Useful every day</h2><div class="grid3">${T.practical.map(p => `<div class="card"><div class="ico">${p.icon}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${srcs(p.src)}</div>`).join('')}</div></section>
+      ${T.insurance ? `<section class="stop"><h2>🩺 ${esc(T.insurance.t)}</h2><div class="card">${T.insurance.p.map(x => `<p>${esc(x)}</p>`).join('')}<ul class="pros">${T.insurance.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${srcs(T.insurance.src)}</div></section>` : ''}
       <section class="stop"><h2>💶 What we have paid</h2><div class="tablewrap"><table class="tbl"><tbody>${T.paid.map(p => `<tr><td><b>${esc(p.t)}</b><br><small>${esc(p.d)}</small></td><td>${esc(p.v)}</td></tr>`).join('')}</tbody></table></div></section>
       <p class="muted small">Photos are from Wikimedia Commons; tap a photo credit for the licence. Restaurant links open Google Maps or the place’s own website, where you can see photos, opening hours and the menu. Opening times and prices change — check the day before.</p>`;
     updateProgress();
@@ -139,6 +146,7 @@
     if (t.id === 'theme') { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('smv.theme', JSON.stringify(r.dataset.theme)); } catch (x) { } }
     if (t.id === 'print') window.open('itinerary.pdf', '_blank');
   });
+  document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.map && d.open && !d.querySelector('iframe')) d.insertAdjacentHTML('beforeend', `<iframe class="map" loading="lazy" title="Hotel map" src="${esc(d.dataset.map)}"></iframe>`); }, true);
   document.addEventListener('change', e => { const d = e.target.dataset; if (d.todo) { todo[d.todo] = e.target.checked; ls.set('todo', todo); updateProgress(); } });
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'checklist' || h === 'itinerary') go(h); else if (/^(day|stop-)/.test(h) && tab !== 'itinerary') { go('itinerary', true); const el = document.getElementById(h); if (el) el.scrollIntoView(); } });
 

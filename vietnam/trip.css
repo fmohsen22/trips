@@ -34,3 +34,7 @@ body.print .daychips,body.print .hero-cta{display:none}body.print .day,body.prin
 .stop-head.nophoto{grid-template-columns:1fr}
 .dayph{margin:12px 0 0}.dayph img{height:230px}
 @media(min-width:900px){.dayph{float:right;width:300px;margin:0 0 10px 16px}.dayph img{height:200px}.day::after{content:'';display:block;clear:both}}
+.map{display:block;width:100%;height:260px;border:0;border-radius:var(--r);margin:10px 0 14px;background:var(--line)}
+.tonight{background:var(--accent-soft);border-radius:12px;padding:8px 12px;margin:10px 0;font-size:.9rem;clear:both}.tonight p{margin:0}
+.mapd summary{cursor:pointer;color:var(--accent);font-weight:600;margin-top:4px}.mapd .map{height:240px;margin:8px 0 2px}
+.fg h3{font-size:1rem;margin-top:10px}.fg ul{margin-top:.2em}

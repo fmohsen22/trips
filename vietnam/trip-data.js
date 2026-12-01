@@ -36,8 +36,73 @@
         notes: ['Leave the hotel about 05:15 — Noi Bai airport is 45 minutes away and check-in closes 60 minutes before departure.', 'Online check-in opens Thursday 14 January, 08:45 Vietnam time — do it on the phone on the way back from Ha Long Bay.', 'Missing this flight costs €450 to rebook. Changing it in advance costs €150.', 'Mohsey’s visa ends on 15 January: if Turkish cancels or moves the flight, get the change confirmed in writing for immigration.'] }
     ],
 
+    flightGuide: [
+      { icon: '🗓', t: 'In the days before', items: [
+        'Check that the names on the ticket match the passports letter for letter.',
+        'Online check-in opens exactly 24 hours before: Sunday 27 December at 16:30. Pick seats together for Vienna–Istanbul; our seats on the long flights are already fixed (28B and 28C).',
+        'Save the boarding passes offline in the Turkish Airlines app and as screenshots.',
+        'The flights must be flown in order. If we miss the first one, the rest of the ticket is cancelled.',
+        'Changing the dates costs €150 per direction plus any fare difference; a missed flight costs €450. The ticket is not refundable.',
+        'Order a special meal (vegetarian and so on) in “Manage booking” at least 24 hours ahead, if wanted.'] },
+      { icon: '🧳', t: 'Bags', items: [
+        'Checked: 20 kg each. Cabin: one bag of up to 8 kg, 55×40×23 cm, plus a small personal item (40×30×15 cm, up to 4 kg).',
+        'The suitcases are tagged through to Ho Chi Minh City; we do not collect them in Istanbul. Check the tag says SGN.',
+        'Cabin bag: passports, e-visa printout, medicines, chargers, power bank, a jumper, a change of clothes and anything valuable.',
+        'Liquids in the cabin bag: containers of 100 ml at most, in one clear bag. Power banks and spare batteries only in the cabin bag.',
+        'Photograph the suitcases and keep the baggage receipts until we have them back.'] },
+      { icon: '🛫', t: 'Vienna airport, 28 December', items: [
+        'Be there by 14:00 for the 16:30 flight. Bag drop usually closes 60 minutes before departure.',
+        'Sophie: carry the Austrian residence card (Article 50 card) with the British passport and show both at passport control, on the way out and on the way back in. Without it she can be treated as a visitor.',
+        'Mohsey: Austrian passport only.',
+        'Eat before boarding: the first flight is short and dinner in Istanbul airport is expensive.'] },
+      { icon: '🕌', t: 'Istanbul, 5 h 35 on the way out', items: [
+        'We stay inside the transit area and follow “International Transfer”. There is another security check, so empty the water bottles first.',
+        'No Turkish visa is needed for a transfer.',
+        'The airport is very large: allow 20–30 minutes to walk to the gate, which is shown about two hours before departure. Boarding for the 02:25 flight starts around 01:25.',
+        'It is the middle of the night for us. Eat, walk, and nap near the gate with an alarm set on both phones.',
+        'Wi-Fi is free for a limited time after registering at a kiosk; our Vietnam eSIM does not work here.'] },
+      { icon: '🛬', t: 'Arriving in Ho Chi Minh City, 29 December 16:30', items: [
+        'Two or three days before landing, each of us fills in Vietnam’s free digital arrival card on prearrival.immigration.gov.vn and saves the QR code as a screenshot. It has been compulsory at Ho Chi Minh City airport since April 2026. Use only the official site; lookalike sites charge for it.',
+        'Set watches six hours ahead of Vienna.',
+        'Immigration: Mohsey shows the Austrian passport and the printed e-visa; Sophie shows her British passport (visa-free for 45 days). Both show the QR code of the digital arrival card.',
+        'Check that the entry stamp shows the right date and length of stay before walking on.',
+        'If a suitcase is missing, report it at the baggage desk before leaving the hall and keep the report number.',
+        'Our driver waits in arrivals with a name sign. Ignore anyone else offering a taxi.'] },
+      { icon: '🛩', t: 'The two flights inside Vietnam', items: [
+        'Saigon → Hue on 31 December and Da Nang → Hanoi on 11 January; the tour books them and we still need the times.',
+        'Usual limits inside Vietnam: 20 kg checked and 7 kg cabin, and cabin bags are sometimes weighed. Ask the tour which airline it is.',
+        'Be at the airport 90 minutes before. Domestic check-in closes 40–60 minutes before departure.',
+        'Passports are needed for domestic flights too.',
+        'Delays are common around New Year; do not plan anything tight after landing.'] },
+      { icon: '🏠', t: 'Flying home, 15 January', items: [
+        'Online check-in opens on 14 January at 08:45 Vietnam time.',
+        'Leave the hotel at about 05:15. Be at Noi Bai airport by 06:15.',
+        'Mohsey’s visa ends that day: if the flight is cancelled or moved, ask Turkish Airlines for written confirmation to show immigration.',
+        'In Istanbul we have 6 hours: same transfer routine as on the way out.',
+        'We land in Vienna at 21:55. Sophie shows passport and residence card again.',
+        'Customs: gifts and purchases from outside the EU are duty-free up to €430 per person arriving by air. Keep the tailor’s receipt.'] },
+      { icon: '🆘', t: 'If something goes wrong', items: [
+        'Delay or cancellation: go to the Turkish Airlines desk or use the app straight away; they must rebook us, and provide meals and a hotel for long waits.',
+        'Flights leaving the EU are covered by EU passenger rights whatever the airline: if we reach Saigon three hours or more late for a reason within the airline’s control, we can claim compensation (up to €600 each on a route this long).',
+        'The flight home starts outside the EU on a non-EU airline, so those EU rules do not apply to it. Keep every receipt and claim from Turkish Airlines and from the travel insurance.',
+        'Lost or damaged bag: report it at the airport before leaving, then claim in writing within 7 days (damage) or 21 days (delay).'], src: [S('Turkish Airlines: cabin baggage', 'https://www.turkishairlines.com/en-at/any-questions/carry-on-baggage/'), S('Vietnam digital arrival card', 'https://prearrival.immigration.gov.vn'), S('EU: air passenger rights', 'https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm'), S('UK government: living in Austria', 'https://www.gov.uk/guidance/living-in-austria')] }
+    ],
+
+    insurance: { t: 'Travel insurance for Sophie', p: [
+      'Sophie has a British passport but lives in Vienna, so she should insure herself as an Austrian resident, with an insurer in Austria. British travel policies normally require the traveller to live in the UK and to start the trip there, so they would not pay out.',
+      'The Austrian e-card and its European health card do not work in Vietnam, and the public health insurance does not pay for transport home. That is why a private policy is needed.'],
+      list: [
+        'The must-have: travel medical insurance, worldwide, for 28 December to 15 January, covering treatment abroad and medically necessary transport back to Austria. As a rough guide, a single-trip worldwide medical policy costs about €20–50.',
+        'Nice to have: luggage cover and help with delays. A “complete” package including cancellation costs clearly more.',
+        'Cancellation cover bought now has a catch: because the trip was booked more than three days ago, Austrian insurers usually only cover cancellation reasons that arise from the tenth day after buying (accidents and deaths excepted). It can still be worth it; read that clause first.',
+        'Where to look: Europäische Reiseversicherung, Allianz Travel, UNIQA and Wiener Städtische all sell single-trip policies online; durchblicker.at compares them. ÖAMTC members can add the club’s worldwide travel cover.',
+        'Check first what she already has: a credit card with travel insurance (often only valid if the trip was paid with that card), cover through her employer, or a private health top-up policy.',
+        'A couple or “duo” policy covers both of us in one contract — useful if Mohsey’s card insurance turns out to be thin.',
+        'Before buying, check: is Vietnam included, is the whole period covered, is there an excess, and is there a 24-hour emergency number? Save that number in both phones.'],
+      src: [S('oesterreich.gv.at: health insurance abroad', 'https://www.oesterreich.gv.at/de/themen/reisen_und_freizeit/3/1/Seite.2960213'), S('finanzinfo.at: travel insurance prices', 'https://finanzinfo.at/versicherung/reiseversicherung/'), S('durchblicker.at comparison', 'https://durchblicker.at/reiseversicherung'), S('Arbeiterkammer Wien: cancellation small print', 'https://wien.arbeiterkammer.at/beratung/konsumentenschutz/reise/Reisestornos___Blick_ins_Kleingedruckte_lohnt_sich.html')] },
+
     stops: [
-      { id: 'hcmc', city: 'Ho Chi Minh City (Saigon)', short: 'Saigon', emoji: '🏙️', nights: 2, dates: '29–31 Dec', hotel: 'Silverland Jolie Hotel 4★', hotelQuery: 'Silverland Jolie Hotel Ho Chi Minh City', hotelNote: '· 4D Thi Sach, District 1 — five minutes’ walk from the Opera House and Nguyen Hue walking street.',
+      { id: 'hcmc', city: 'Ho Chi Minh City (Saigon)', short: 'Saigon', emoji: '🏙️', nights: 2, dates: '29–31 Dec', hotel: 'Silverland Jolie Hotel 4★', hotelQuery: 'Silverland Jolie Hotel Ho Chi Minh City', addr: '4D Thi Sach, District 1', site: 'https://www.silverlandhotels.com/jolie/', hotelNote: '· 4D Thi Sach, District 1 — five minutes’ walk from the Opera House and Nguyen Hue walking street.',
         weather: 'Hot and dry: about 32 °C by day, 22 °C at night.',
         intro: 'Loud, hot, fast and delicious. Two nights is short, so the first evening is for a walk and street food, and day two is the Mekong.',
         photo: P('Saigon_Notre-Dame_Cathedral_(14056336858).jpg', 'Notre-Dame Cathedral in Saigon', 'DoSon, CC BY 2.0'),
@@ -53,7 +118,7 @@
         dishes: [{ n: 'Phở', d: 'beef noodle soup, southern style with a plate of herbs and bean sprouts' }, { n: 'Bánh mì', d: 'crisp baguette with pâté, cold cuts and pickles' }, { n: 'Cơm tấm', d: 'broken rice with a grilled pork chop' }, { n: 'Bún thịt nướng', d: 'cold rice noodles with grilled pork and herbs' }],
         walks: [{ n: 'French-quarter loop', t: '2 hours', d: 'Opera House, Dong Khoi street, Notre-Dame, Central Post Office, Book Street, City Hall, Nguyen Hue walking street.' }, { n: 'Evening stroll', t: '1 hour', d: 'down Nguyen Hue to the river at Bach Dang quay.' }, { n: 'Ben Thanh market', t: '15 min each way', d: 'for a first look at souvenirs.' }],
         warn: ['Phone and bag snatching from motorbikes is the main risk: keep the phone away from the road side.', 'Fake “Grab” drivers wait at the airport. We have a transfer on arrival; later, only board the car whose plate is in the app, or a Vinasun (white) or Mai Linh (green) taxi.', 'In Bui Vien and at rooftop bars ask for the menu with prices and check the bill.', 'Notre-Dame has been under restoration for years; the inside may be closed to visitors.'] },
-      { id: 'hue', city: 'Hue', emoji: '🏯', nights: 3, dates: '31 Dec – 3 Jan', hotel: 'Senna Hue Hotel 5★', hotelQuery: 'Senna Hue Hotel', hotelNote: '· 7 Nguyen Tri Phuong — five minutes’ walk from the river, Truong Tien bridge and the night walking street.',
+      { id: 'hue', city: 'Hue', emoji: '🏯', nights: 3, dates: '31 Dec – 3 Jan', hotel: 'Senna Hue Hotel 5★', hotelQuery: 'Senna Hue Hotel, 7 Nguyen Tri Phuong, Hue', addr: '7 Nguyen Tri Phuong', hotelNote: '· 7 Nguyen Tri Phuong — five minutes’ walk from the river, Truong Tien bridge and the night walking street.',
         weather: 'Cool and often drizzly: 18–23 °C. Bring a rain jacket.',
         intro: 'The old imperial capital on the Perfume River: citadel, pagodas, royal tombs and the most distinctive cooking in Vietnam. We spend New Year’s Eve here.',
         photo: P('Meridian_Gate,_Hue_(I).jpg', 'The Meridian Gate of the Imperial City in Hue', 'Supanut Arunoprayote, CC BY 4.0'),
@@ -75,7 +140,7 @@
           'We land from Saigon that afternoon and holiday flights often run late, so book dinner for 19:30 or later and keep it cancellable. Also ask Senna Hue whether it holds a gala dinner and whether it is compulsory — we found nothing either way.'],
           list: ['Easy and walkable (our favourite): dinner at Madam Thu or Quán Hạnh, drinks at DMZ Bar and along the walking street, then midnight on the riverside boardwalk by Truong Tien bridge. Everything is within 10 minutes of the hotel.', 'Something special: dinner at Les Jardins de la Carambole, then a taxi back to the bars for midnight.', 'The official countdown: early dinner near the hotel, taxi to the concert at about 21:30. Expect closed roads and a 30–40 minute walk back; take a rain jacket.', 'Grand: the gala dinner at Azerai La Residence, if they sell it to outside guests again. Last year it had a DJ, a dragon dance and a countdown in the lounge.'],
           src: [S('Nhan Dan: Countdown 2026 in Hue', 'https://nhandan.vn/ocop/hue-don-chao-nam-moi-soi-dong-cung-countdown-2026-post934272.html'), S('Lao Dong: Countdown 2025', 'https://news.laodong.vn/du-lich/tin-tuc/bien-nguoi-di-xem-countdown-hue-don-nam-moi-2025-1443756.html'), S('Hue Today', 'https://news.huengaynay.vn/life/locals-and-tourists-took-to-the-streets-to-watch-fireworks-and-welcome-new-years-eve-123118.html')] }] },
-      { id: 'hoian', city: 'Hoi An old town', short: 'Hoi An', emoji: '🏮', nights: 3, dates: '3–6 Jan', hotel: 'Anmira Resort & Spa Hoi An 4★', hotelQuery: 'Anmira Resort & Spa Hoi An', hotelNote: '· 276 Cua Dai Road, about 2.5 km from the old town: five minutes by taxi or ten by the hotel’s free bicycles.',
+      { id: 'hoian', city: 'Hoi An old town', short: 'Hoi An', emoji: '🏮', nights: 3, dates: '3–6 Jan', hotel: 'Anmira Resort & Spa Hoi An 4★', hotelQuery: 'Anmira Resort & Spa Hoi An', addr: '276 Cua Dai Road', hotelNote: '· 276 Cua Dai Road, about 2.5 km from the old town: five minutes by taxi or ten by the hotel’s free bicycles.',
         weather: 'Mild with showers: 19–24 °C.',
         intro: 'A lantern-lit trading town of yellow houses, tailors and some of the best food of the trip. Evenings are the highlight.',
         photo: P('Lanterns_in_Hoi_An_4.jpg', 'Silk lanterns in Hoi An', 'Christophe95, CC BY-SA 4.0'),
@@ -97,7 +162,7 @@
           'Typical prices: a two-piece suit about US$150–400 depending on the fabric and the shop, a dress US$35–70 (formal ones more), a shirt US$30–80. First quotes can come down a lot.'],
           list: ['Yaly Couture (47 Tran Phu and other shops) — the biggest fabric choice and the most polished service; among the most expensive.', 'Bebe Tailor (5–7 Hoang Dieu and others) — one of the largest, good service; choose the better fabrics.', 'A Dong Silk (62 Tran Hung Dao and others) — good at copying a garment from a photo.', 'Kimmy Tailor (70 Tran Hung Dao) — long-established and high-end; keeps our measurements for reorders.', 'Tips: bring photos of what we want, ask whether the workshop is on site, bargain politely, insist on a final fitting, and remember the 20 kg limit on the flight to Hanoi.'],
           src: [S('Yaly Couture', 'https://www.yalycouture.com/newsletter/previous/2'), S('Culture Trip', 'https://theculturetrip.com/asia/vietnam/articles/the-best-tailors-in-hoi-an-vietnam'), S('Vietnam Airlines guide', 'https://www.vietnamairlines.com/us/en/useful-information/travel-guide/hoi-an-tailoring'), S('Local Vietnam', 'https://localvietnam.com/hoi-an/best-tailors-hoi-an/')] }] },
-      { id: 'beach', city: 'Hoi An beach', short: 'Hoi An beach & Da Nang', emoji: '🏖️', nights: 5, dates: '6–11 Jan', hotel: 'Renaissance Hoi An Resort & Spa 5★', hotelQuery: 'Renaissance Hoi An Resort & Spa', hotelNote: '· on Cua Dai beach, about 5 km from the old town.',
+      { id: 'beach', city: 'Hoi An beach', short: 'Hoi An beach & Da Nang', emoji: '🏖️', nights: 5, dates: '6–11 Jan', hotel: 'Renaissance Hoi An Resort & Spa 5★', hotelQuery: 'Renaissance Hoi An Resort & Spa', addr: 'Cua Dai beach', site: 'https://www.marriott.com/en-us/hotels/dadha-renaissance-hoi-an-resort-and-spa/overview/', photos: 'https://www.marriott.com/en-us/hotels/dadha-renaissance-hoi-an-resort-and-spa/photos/', hotelNote: '· on Cua Dai beach, about 5 km from the old town.',
         weather: 'Mild, some rain; the sea is about 22–23 °C and often rough in January.',
         intro: 'Five slow days by the pool and the sea, with the old town a short taxi ride away for dinner and tailor fittings.',
         photo: P('Playa_An_Bang,_Hoi_An,_Vietnam_(39510560665).jpg', 'An Bang beach near Hoi An', 'Edgardo W. Olivera, CC BY 2.0'),
@@ -360,7 +425,7 @@
           { h: 'Check in for the flight', t: 'Turkish Airlines online check-in opens at 08:45 this morning. Do it on the phone and save the boarding passes offline.' },
           { h: 'This afternoon', t: 'Last shopping in the Old Quarter: coffee and a phin filter, lacquerware, silk, tea. Then pack completely and weigh the bags — 20 kg checked, 8 kg cabin.' },
           { h: 'Early night', t: 'The alarm is at 04:30. Settle the hotel bill tonight, order the breakfast box and confirm the 05:15 pickup. Spend the last dong, or keep a little for the airport.' }] },
-      { n: 18, date: '2027-01-15', stop: 'hanoi', title: 'Fly home', weather: 'Vienna: about 0 °C',
+      { n: 18, date: '2027-01-15', stop: 'hanoi', sleep: false, title: 'Fly home', weather: 'Vienna: about 0 °C',
         alert: 'The tour plan mentions breakfast and a free morning — with an 08:45 flight there is no time for either.',
         plan: [
           { k: 'incl', time: '05:15', t: 'Private transfer to Noi Bai airport (about 45 minutes). Breakfast box from the hotel.' },
@@ -404,7 +469,9 @@
         { id: 'm-vpdocs', t: 'Get the travel documents from Voyage Privé', when: 'by 15 December', d: 'Hotel vouchers, the two domestic e-tickets with times, the local agency’s name and 24-hour emergency number, and the day of the cooking class and the water-puppet show.' },
         { id: 'm-doc', t: 'Travel-medicine appointment for both of us', when: 'this week', d: 'Hepatitis A needs about two weeks to protect, so it must happen by about 12 December. Check tetanus, diphtheria, polio and measles; ask about typhoid.' },
         { id: 'm-ins1', t: 'Check Mohsey’s Erste Bank card insurance', when: 'this week', d: 'Does it cover medical treatment abroad and transport home, for 19 days, and only if the trip was paid with that card? Save the emergency number.' },
-        { id: 'm-ins2', t: 'Travel insurance for Sophie', when: 'this week', d: 'Her own card or a separate policy, with medical cover and transport home.' },
+        { id: 'm-ins2', t: 'Travel insurance for Sophie', when: 'this week', d: 'From an Austrian insurer, because she lives in Vienna: worldwide medical cover with transport home, 28 Dec – 15 Jan. Details in the insurance section on the Itinerary page.' },
+        { id: 'm-dac', t: 'Fill in Vietnam’s digital arrival card — both of us', when: '26–28 December', d: 'Free, on the official site prearrival.immigration.gov.vn, within three days before landing. Each gets a QR code: save it as a screenshot and print it. It does not replace Mohsey’s e-visa. Sites that charge a fee are not official.', src: [S('Official form', 'https://prearrival.immigration.gov.vn'), S('Singapore embassy in Hanoi: notice', 'https://hanoi.mfa.gov.sg/mission-updates/pre-arrival-declaration-for-foreign-travellers-entering-vietnam/'), S('Time Out: how it works', 'https://www.timeout.com/asia/news/vietnam-introduces-a-digital-arrival-card-heres-all-you-need-to-know-042026')] },
+        { id: 'm-resid', t: 'Sophie: Austrian residence card in the travel wallet', when: 'packing day', d: 'Shown together with the British passport when leaving and re-entering Austria.' },
         { id: 'm-arr', t: 'Fill in the free digital arrival card — both of us', when: '26–28 December', d: 'Within 72 hours before landing at prearrival.immigration.gov.vn. Save the QR codes on both phones. It is free — a payment page means a fake site.' },
         { id: 'm-checkin', t: 'Online check-in with Turkish Airlines', when: 'Sun 27 Dec, 16:30', d: 'Opens 24 hours before departure. Choose seats together on Vienna–Istanbul and save the boarding passes offline.' },
         { id: 'm-meds', t: 'Regular medicines in the hand luggage', when: 'packing day', d: 'In original packaging with a copy of the prescription, enough for the whole trip plus a few days.' }] },
@@ -461,6 +528,7 @@
         { id: 'h-cold', t: 'Something for a cold', d: 'Air-conditioning and the change from 32 °C to 15 °C catch many people.' },
         { id: 'h-own', t: 'Contact-lens solution, tampons, any toiletries we are particular about', d: '' }] },
       { icon: '🧳', t: 'Packing and luggage', items: [
+        { id: 'l-repair', t: 'Get Sophie’s suitcase wheel repaired', when: 'by 18 December', d: 'Liz Lederwaren, Schönbrunner Straße 242, 1120 Vienna, is the Samsonite service point for Austria and repairs all brands in its own workshop. For a Rimowa case, the Rimowa store at Seitzergasse 2–4, 1010 Vienna, repairs on site. Call first and ask how long it takes.', src: [S('Herold: Liz Lederwaren', 'https://www.herold.at/gelbe-seiten/wien/BSWCF/liz-lederwaren-samsonite-servicestelle-oesterreich/'), S('Rimowa Vienna', 'https://www.rimowa.com/at/de/storedetails/wien/rimowa-store-vienna-1012002')] },
         { id: 'l-weigh', t: 'Weigh the bags: 20 kg checked, 7 kg cabin', d: 'The domestic flights are stricter than Turkish.' },
         { id: 'l-space', t: 'Leave 3–4 kg and some space free', d: 'For the tailor-made clothes and souvenirs.' },
         { id: 'l-over', t: 'Small overnight bag for the cruise', d: 'The big suitcases can stay at the hotel in Hanoi.' },
