@@ -41,3 +41,5 @@ body.print .daybar,body.print .hero-cta{display:none}body.print .day,body.print 
 .tonight{background:var(--accent-soft);border-radius:12px;padding:8px 12px;margin:10px 0;font-size:.9rem;clear:both}.tonight p{margin:0}
 .mapd summary{cursor:pointer;color:var(--accent);font-weight:600;margin-top:4px}.mapd .map{height:240px;margin:8px 0 2px}
 .fg h3{font-size:1rem;margin-top:10px}.fg ul{margin-top:.2em}
+.wx{margin:10px 0 4px;font-size:.9rem}.wx p{margin:0 0 6px;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.wx .live{color:var(--muted);font-size:.85rem}.wx .livef{color:var(--accent)}

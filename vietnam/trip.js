@@ -48,6 +48,26 @@
   const imgs = q => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
   const hotelLinks = s => `<a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a> · <a href="${esc(s.site || 'https://www.google.com/search?q=' + encodeURIComponent((s.hotelQuery || s.hotel) + ' official website'))}" target="_blank" rel="noopener">${s.site ? 'Hotel website ↗' : 'Find the hotel website ↗'}</a> · <a href="${esc(s.photos || imgs(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Hotel photos ↗</a>`;
   const mapBox = (s, open) => PRINT ? '' : open ? `<iframe class="map" loading="lazy" title="Map: ${esc(s.hotel)}" src="${esc(embed(s.hotelQuery || s.hotel))}"></iframe>` : `<details class="mapd" data-map="${esc(embed(s.hotelQuery || s.hotel))}"><summary>🗺 Show the hotel on a map</summary></details>`;
+  const wxBox = d => { const list = (d.wx || []).map(k => [k, T.climate[k]]).filter(x => x[1]); if (!list.length) return '';
+    return `<div class="wx">${list.map(([k, c]) => `<p>🌤 <b>${list.length > 1 ? esc(c.name) + ': ' : 'Expected: '}${c.hi} °C by day, ${c.lo} °C at night</b> · ${esc(c.sky)} · ${esc(c.rain)}.${PRINT ? '' : ` <span class="live" data-wx="${k}|${d.date}"></span>`}<br>👕 ${esc(c.wear)}</p>`).join('')}</div>`; };
+  const WMO = c => c === 0 ? 'clear sky' : c <= 2 ? 'partly cloudy' : c === 3 ? 'overcast' : c <= 48 ? 'fog' : c <= 57 ? 'drizzle' : c <= 67 ? 'rain' : c <= 77 ? 'snow' : c <= 82 ? 'rain showers' : c <= 86 ? 'snow showers' : 'thunderstorms';
+  async function liveWx() {
+    const spans = $$('.live[data-wx]'); if (!spans.length) return;
+    const now = new Date(), t0 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const need = {};
+    spans.forEach(sp => { const [k, date] = sp.dataset.wx.split('|'); const diff = Math.round((Date.parse(date) - t0) / 864e5);
+      if (diff >= 0 && diff <= 15) (need[k] = need[k] || []).push(sp);
+      else if (diff > 15) { const from = new Date(Date.parse(date) - 15 * 864e5); sp.textContent = 'The real forecast appears here from ' + from.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + '.'; } });
+    for (const k of Object.keys(need)) { const c = T.climate[k], key = 'vt.wx.' + k + '.' + t0;
+      try {
+        let j = null; try { j = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
+        if (!j) { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`); if (!r.ok) continue; j = (await r.json()).daily; try { sessionStorage.setItem(key, JSON.stringify(j)); } catch (e) {} }
+        need[k].forEach(sp => { const i = j.time.indexOf(sp.dataset.wx.split('|')[1]); if (i < 0 || j.temperature_2m_max[i] == null) return;
+          const pr = j.precipitation_probability_max && j.precipitation_probability_max[i];
+          sp.innerHTML = `<b class="livef">Forecast now: ${Math.round(j.temperature_2m_max[i])} °C by day, ${Math.round(j.temperature_2m_min[i])} °C at night, ${WMO(j.weather_code[i])}${pr != null ? ', ' + pr + ' % chance of rain' : ''}.</b>`; });
+      } catch (e) { /* no forecast: the usual values stay */ }
+    }
+  }
   const TYPE = { incl: ['good', 'included'], free: ['info', 'free time'], opt: ['warn', 'optional · extra cost'], move: ['info', 'travel'], idea: ['info', 'our idea'] };
   const venue = id => { for (const s of T.stops) { const v = (s.venues || []).find(x => x.id === id); if (v) return Object.assign({ city: s.city }, v); } return null; };
   const vLink = v => v.url || maps(v.name + ' ' + (v.city || ''));
@@ -67,7 +87,8 @@
   }
   function dayCard(d) {
     const isToday = d.date === today;
-    return `<article class="card day ${isToday ? 'today' : ''}" id="day${d.n}"><div class="day-head"><span class="dnum">${d.n}</span><div><h3>${esc(d.title)}</h3><p class="muted">${dayLong(d.date)}${isToday ? ' · <b>today</b>' : ''}${d.weather ? ' · ' + esc(d.weather) : ''}</p></div></div>
+    return `<article class="card day ${isToday ? 'today' : ''}" id="day${d.n}"><div class="day-head"><span class="dnum">${d.n}</span><div><h3>${esc(d.title)}</h3><p class="muted">${dayLong(d.date)}${isToday ? ' · <b>today</b>' : ''}</p></div></div>
+      ${wxBox(d)}
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
       ${photo(d.photo, 'dayph')}
       <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
@@ -104,12 +125,13 @@
           ${(s.warn || []).length ? `<div class="card"><h3>⚠️ Good to know</h3><ul class="cons">${s.warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>` : ''}
         ${(s.extra || []).map(x => `<details class="fold card" ${PRINT ? 'open' : ''}><summary><b>${esc(x.t)}</b></summary>${x.p.map(p => `<p>${esc(p)}</p>`).join('')}${x.list ? `<ul class="pros">${x.list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${srcs(x.src)}</details>`).join('')}`}
       </section>`; }).join('')}
+      ${T.clothes ? `<section class="stop" id="clothes"><h2>🧥 ${esc(T.clothes.t)}</h2><p class="muted">${esc(T.clothes.p)}</p><div class="grid3">${T.clothes.rows.map(r => `<div class="card"><p class="eyebrow">${esc(r.dates)}</p><h3>${esc(r.place)}</h3><p><b>${esc(r.temp)}</b></p><p>${esc(r.feel)}</p></div>`).join('')}<div class="card"><h3>👕 Packing rules</h3><ul class="pros">${T.clothes.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></section>` : ''}
       <section class="stop"><h2>🧭 Useful every day</h2><div class="grid3">${T.practical.map(p => `<div class="card"><div class="ico">${p.icon}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${srcs(p.src)}</div>`).join('')}</div></section>
       ${T.insurance ? `<section class="stop"><h2>🩺 ${esc(T.insurance.t)}</h2><div class="card">${T.insurance.p.map(x => `<p>${esc(x)}</p>`).join('')}<ul class="pros">${T.insurance.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${srcs(T.insurance.src)}</div></section>` : ''}
       <section class="stop"><h2>💶 What we have paid</h2><div class="tablewrap"><table class="tbl"><tbody>${T.paid.map(p => `<tr><td><b>${esc(p.t)}</b><br><small>${esc(p.d)}</small></td><td>${esc(p.v)}</td></tr>`).join('')}</tbody></table></div></section>
       <p class="muted small">Photos are from Wikimedia Commons; tap a photo credit for the licence. Restaurant links open Google Maps or the place’s own website, where you can see photos, opening hours and the menu. Opening times and prices change — check the day before.</p>`;
     updateProgress();
-    dayBar();
+    dayBar(); liveWx();
   }
 
   /* ---------- checklist ---------- */

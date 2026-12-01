@@ -36,6 +36,31 @@
         notes: ['Leave the hotel about 05:15 — Noi Bai airport is 45 minutes away and check-in closes 60 minutes before departure.', 'Online check-in opens Thursday 14 January, 08:45 Vietnam time — do it on the phone on the way back from Ha Long Bay.', 'Missing this flight costs €450 to rebook. Changing it in advance costs €150.', 'Mohsey’s visa ends on 15 January: if Turkish cancels or moves the flight, get the change confirmed in writing for immigration.'] }
     ],
 
+    climate: {
+      hcmc: { name: 'Ho Chi Minh City', lat: 10.78, lon: 106.70, hi: 32, lo: 22, rain: 'dry season, rain is unlikely', sky: 'sunny and humid', wear: 'Shorts, T-shirt or a light dress, sandals, sun hat and sunscreen. A thin layer for strong air-conditioning.' },
+      mekong: { name: 'the Mekong Delta', lat: 10.36, lon: 106.36, hi: 32, lo: 22, rain: 'dry season, rain is unlikely', sky: 'sunny, hot on the boat', wear: 'Light clothes, a hat, sunscreen and mosquito repellent. Shoes that can get dusty or wet.' },
+      hue: { name: 'Hue', lat: 16.47, lon: 107.59, hi: 23, lo: 17, rain: 'rain or drizzle on about every second day', sky: 'mostly grey', wear: 'Long trousers, long sleeves and a jumper, with the rain jacket in the bag. In the damp, evenings feel like 14–15 °C.' },
+      hoian: { name: 'Hoi An', lat: 15.88, lon: 108.33, hi: 24, lo: 19, rain: 'showers on about every second day, with dry spells in between', sky: 'cloudy with some sun', wear: 'T-shirt with a light jumper or shirt on top, long trousers in the evening, rain jacket, shoes that cope with wet streets.' },
+      beach: { name: 'Hoi An beach', lat: 15.90, lon: 108.36, hi: 24, lo: 19, rain: 'showers on about every second day', sky: 'cloudy with some sun, breezy; sea about 23 °C and often rough', wear: 'Swimwear and a cover-up for sunny hours, a jumper or light jacket for the windy beach and the evening.' },
+      hanoi: { name: 'Hanoi', lat: 21.03, lon: 105.85, hi: 19, lo: 14, rain: 'little rain, sometimes light drizzle', sky: 'grey and hazy', wear: 'Jeans, a jumper and a warm jacket, plus a scarf in the evening. In a cold spell it is 10–12 °C by day and about 8 °C at night, and restaurants and cafés are not heated.' },
+      halong: { name: 'Ha Long Bay', lat: 20.91, lon: 107.07, hi: 19, lo: 14, rain: 'little rain, often mist', sky: 'misty and grey, windy on deck', wear: 'The warmest things we have: jumper, windproof jacket, scarf, long trousers, socks. On deck in the wind it feels like 10–12 °C. A dry change of clothes after kayaking.' },
+      vienna: { name: 'Vienna', lat: 48.11, lon: 16.57, hi: 3, lo: -2, rain: 'possible snow or rain', sky: 'winter', wear: 'The warm jacket, scarf and closed shoes go in the cabin bag for landing.' }
+    },
+
+    clothes: { t: 'How cold will it be — and what to wear', p: 'We go through three climates in 18 days. These are the usual temperatures for our dates; a real forecast appears on each day about two weeks before.',
+      rows: [
+        { place: 'Ho Chi Minh City and the Mekong', dates: '29–31 Dec', temp: '32 °C by day, 22 °C at night', feel: 'Hot, sunny and sticky. No warm clothes needed, only a thin layer for air-conditioned rooms and buses.' },
+        { place: 'Hue', dates: '31 Dec – 3 Jan', temp: '23 °C by day, 17 °C at night', feel: 'Like a cool, damp spring day at home. Grey with drizzle on and off. A jumper and a rain jacket are enough; on New Year’s Eve by the river add a second layer.' },
+        { place: 'Hoi An and the beach', dates: '3–11 Jan', temp: '24 °C by day, 19 °C at night', feel: 'Mild. T-shirt weather when the sun is out, jumper weather when it rains or the wind blows. Not reliably hot enough for long beach days; the sea is about 23 °C and often too rough for swimming.' },
+        { place: 'Hanoi', dates: '11–13 and 14–15 Jan', temp: '19 °C by day, 14 °C at night', feel: 'Like October in Vienna, but damp and with no heating indoors, so it feels colder than the number. A proper jacket, not a winter coat. If a cold spell comes: 10–12 °C by day and about 8 °C at night.' },
+        { place: 'Ha Long Bay', dates: '13–14 Jan', temp: '19 °C by day, 14 °C at night', feel: 'The coldest part of the trip because of the wind and mist on the water: on deck it feels like 10–12 °C. Kayaking gets us wet, so pack a dry set.' }],
+      tips: [
+        'Layers beat thick clothes: T-shirt, long-sleeved top, jumper, light down or fleece jacket, rain jacket on top. Together they cover everything from 8 to 32 °C.',
+        'Wear the warm jacket to Vienna airport instead of a heavy winter coat. The same jacket does Hanoi and the boat, and a big coat would only be carried around for two weeks.',
+        'No thermals, gloves or winter boots needed. A scarf and one pair of warm socks are worth their space.',
+        'Things dry slowly in Hue and Hoi An in January. Quick-drying fabrics help; hotel or street laundry takes a day.',
+        'The suitcases stay in Hanoi during the cruise, so the overnight bag needs the warm things.'] },
+
     flightGuide: [
       { icon: '🗓', t: 'In the days before', items: [
         'Check that the names on the ticket match the passports letter for letter.',
@@ -214,7 +239,7 @@
     ],
 
     days: [
-      { n: 1, date: '2026-12-29', stop: 'hcmc', title: 'Arrival in Ho Chi Minh City', weather: '32 °C',
+      { n: 1, date: '2026-12-29', stop: 'hcmc', wx: ['hcmc'], title: 'Arrival in Ho Chi Minh City', weather: '32 °C',
         plan: [
           { k: 'move', time: '16:30', t: 'Land at Tan Son Nhat airport (flight TK162). Immigration: Mohsey shows passport + printed e-visa, Sophie her passport; both the arrival-card QR code.' },
           { k: 'incl', t: 'Private transfer to the hotel — the driver waits in arrivals with a name sign. About 30–45 minutes in evening traffic.' },
@@ -227,7 +252,7 @@
           { h: 'A first walk', t: 'From the hotel walk to the Opera House, down Nguyen Hue walking street to the river and back past the lit-up City Hall. It is about 30 minutes, flat, and shows Saigon at its best time of day.' },
           { h: 'Money first', t: 'Take out cash at an ATM in the airport arrivals hall or near the hotel (about 3 million dong, roughly €100, to start). Decline the machine’s own conversion.' },
           { h: 'Crossing the road', t: 'Walk slowly and steadily, never run or stop suddenly — the motorbikes flow around you. Keep the phone on the building side of the pavement.' }] },
-      { n: 2, date: '2026-12-30', stop: 'hcmc', title: 'Mekong Delta day trip', weather: '31 °C',
+      { n: 2, date: '2026-12-30', stop: 'hcmc', wx: ['mekong'], title: 'Mekong Delta day trip', weather: '31 °C',
         photo: P('Canal_in_Mekong_Delta_-_My_Tho_-_Vietnam_(15726848817).jpg', 'A canal in the Mekong Delta', 'Esin Üstün, CC BY 2.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
@@ -241,7 +266,7 @@
           { h: 'What to bring', t: 'Sun hat, sunscreen, mosquito repellent, water, small notes for tips and a light long-sleeved shirt. Wear sandals you can get wet and clothes that can get a little muddy.' },
           { h: 'Tonight is our only real Saigon evening', t: 'This is the night for a proper dinner and a rooftop drink — we fly to Hue tomorrow. Book a table for about 19:30 before we leave in the morning.' },
           { h: 'Tipping', t: 'It is usual to tip the guide and the driver at the end of their time with us, and the boat rower a small note on the spot.' }] },
-      { n: 3, date: '2026-12-31', stop: 'hue', title: 'Saigon → Hue · New Year’s Eve', weather: 'Saigon 32 °C → Hue 21 °C',
+      { n: 3, date: '2026-12-31', stop: 'hue', wx: ['hcmc', 'hue'], title: 'Saigon → Hue · New Year’s Eve', weather: 'Saigon 32 °C → Hue 21 °C',
         alert: 'We do not have the flight time yet. Ask Voyage Privé — it decides whether the morning in Saigon is really free and when we reach Hue.',
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel, then check out.' },
@@ -255,7 +280,7 @@
           { h: '🎆 New Year’s Eve — our plan', t: 'Hue has no big fireworks on 31 December; the city holds one free countdown concert whose place changes every year. Our favourite plan is the walkable one: dinner near the hotel, drinks on the walking street, midnight by the river at Truong Tien bridge. See the New Year box below for all four options.', v: ['madam-thu', 'quan-hanh', 'carambole', 'dmz', 'dong-bar', 'cocktail99'] }, { h: 'Lunch before the flight', t: 'If we are still in Saigon at midday, share the famous banh mi (check its opening time first).', v: ['huynh-hoa'] },
           { h: 'If the morning is free', t: 'Walk the classic loop: Notre-Dame Cathedral, the Central Post Office, Book Street, then the War Remnants Museum (allow 90 minutes; it is sobering). Or Ben Thanh market for a first look at souvenirs — do not buy much yet, Hoi An is better.' },
           { h: 'Pack for two climates today', t: 'Saigon is 32 °C, Hue about 21 °C and often wet. Keep a jumper and rain jacket in the cabin bag, and remember the 7 kg cabin limit.' }] },
-      { n: 4, date: '2027-01-01', stop: 'hue', title: 'Hue — bridge, pagoda and street food', weather: '21 °C, possible drizzle',
+      { n: 4, date: '2027-01-01', stop: 'hue', wx: ['hue'], title: 'Hue — bridge, pagoda and street food', weather: '21 °C, possible drizzle',
         photo: P('Hue_Vietnam_Thien-Mu-Temple-and-Pagoda-01.jpg', 'Thien Mu Pagoda in Hue', 'CEphoto, Uwe Aranas, CC BY-SA 3.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
@@ -268,7 +293,7 @@
           { h: 'Happy New Year', t: 'Expect a gentle start after last night. 1 January is a public holiday in Vietnam: sights are open but busier with local visitors.' },
           { h: 'Dress for the pagoda', t: 'Shoulders and knees covered, and shoes that slip off easily.' },
           { h: 'Keep lunch light', t: 'The evening food tour is a lot of food. A bowl of noodles at midday is enough.' }] },
-      { n: 5, date: '2027-01-02', stop: 'hue', title: 'Hue — free day', weather: '21 °C',
+      { n: 5, date: '2027-01-02', stop: 'hue', wx: ['hue'], title: 'Hue — free day', weather: '21 °C',
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'free', t: 'Free day in Hue.' },
@@ -279,7 +304,7 @@
           { h: 'Do not leave Hue without the Citadel', t: 'The Imperial City is the reason to come to Hue and it is not in our included programme. Either take the optional excursion, or go on our own: it is a short taxi ride, the ticket is bought at the gate, and it takes two to three hours. Go at opening time, before the tour groups.' },
           { h: 'With more energy', t: 'In the afternoon take a taxi or Grab to one royal tomb — Tu Duc is the most atmospheric and closest, Khai Dinh the most ornate.' },
           { h: 'Evening', t: 'Walk the riverside promenade and cross the lit-up Truong Tien bridge after dark.' }] },
-      { n: 6, date: '2027-01-03', stop: 'hoian', title: 'Hue → Hai Van Pass → Hoi An', weather: '21 °C',
+      { n: 6, date: '2027-01-03', stop: 'hoian', wx: ['hue', 'hoian'], title: 'Hue → Hai Van Pass → Hoi An', weather: '21 °C',
         photo: P('Hai_Van_Pass.jpg', 'The Hai Van Pass', 'Andre Hospers, CC BY 4.0'),
         plan: [
           { k: 'incl', t: 'Breakfast, check out.' },
@@ -294,7 +319,7 @@
           { h: 'Marble village', t: 'This is a shopping stop. Nothing needs to be bought, and anything heavy would have to fly home in a 20 kg bag.' },
           { h: 'Go to the tailor today', t: 'A suit needs two or three fittings over two to three days. Starting on the first evening means it is finished before we move to the beach, and small corrections can still be made.' },
           { h: 'First evening', t: 'Walk into the old town at dusk when the lanterns come on, cross the bridge to An Hoi island for the night market, and float a paper lantern on the river.' }] },
-      { n: 7, date: '2027-01-04', stop: 'hoian', title: 'Hoi An — old town', weather: '22 °C, showers possible',
+      { n: 7, date: '2027-01-04', stop: 'hoian', wx: ['hoian'], title: 'Hoi An — old town', weather: '22 °C, showers possible',
         photo: P('Japanese_Covered_Bridge,_Hoi_An,_Vietnam_(6944565326).jpg', 'The Japanese Covered Bridge in Hoi An', 'David McKelvey, CC BY 2.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
@@ -307,7 +332,7 @@
           { h: 'Old town ticket', t: 'The old town sells a ticket that covers entry to five sights of our choice (old houses, assembly halls, the Japanese Covered Bridge, museums). Buy it at one of the booths at the edge of the old town and keep it with you.' },
           { h: 'Best times', t: 'Early morning (before 9:00) the streets are empty and good for photos; from 15:00 the centre is closed to motorbikes; after dark the lanterns are lit.' },
           { h: 'My Son or not?', t: 'It is a half-day trip to atmospheric brick temple ruins in the jungle. Worth it if we like history; skip it if we would rather have a slow old-town day.' }] },
-      { n: 8, date: '2027-01-05', stop: 'hoian', title: 'Hoi An — countryside and fittings', weather: '22 °C',
+      { n: 8, date: '2027-01-05', stop: 'hoian', wx: ['hoian'], title: 'Hoi An — countryside and fittings', weather: '22 °C',
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'opt', t: 'Countryside cycling and traditional boat excursion through villages and rice fields.' },
@@ -319,7 +344,7 @@
           { h: 'Cycle on our own', t: 'The hotel usually lends bicycles. The ride through the rice fields to Tra Que vegetable village and on to An Bang beach is flat and takes about 30 minutes each way.' },
           { h: 'At the fitting', t: 'Move in the clothes: sit, raise the arms, squat. Say clearly what is too tight or too loose and ask for another fitting — a good tailor expects it.' },
           { h: 'A cooking class', t: 'We have a group cooking class included in Hoi An — ask our guide which day it is planned for, so we do not book a second one.' }] },
-      { n: 9, date: '2027-01-06', stop: 'beach', title: 'Move to the beach resort', weather: '22 °C',
+      { n: 9, date: '2027-01-06', stop: 'beach', wx: ['beach'], title: 'Move to the beach resort', weather: '22 °C',
         plan: [
           { k: 'incl', t: 'Breakfast, check out.' },
           { k: 'incl', t: 'Transfer to the Renaissance Hoi An Resort & Spa on Cua Dai beach.' },
@@ -330,7 +355,7 @@
           { h: 'Check the sea first', t: 'In January the sea here is often rough, with red flags on many days, and Cua Dai beach has lost sand to erosion. Swim only where the flags allow and treat the pool as the main swimming.' },
           { h: 'Ask at check-in', t: 'Whether there is a free shuttle to the old town and its times, and where the nearest swimmable stretch of beach is today.' },
           { h: 'From here on, slow down', t: 'Five nights in one place after a busy week: unpack fully and do the laundry (a laundry shop in town costs a fraction of the resort price).' }] },
-      { n: 10, date: '2027-01-07', stop: 'beach', title: 'Beach day and fittings', weather: '22 °C',
+      { n: 10, date: '2027-01-07', stop: 'beach', wx: ['beach'], title: 'Beach day and fittings', weather: '22 °C',
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
           { k: 'free', t: 'Beach, pool, gym.' },
@@ -341,7 +366,7 @@
           { h: 'Dinner in town', t: 'After the fitting.', v: ['morning-glory', 'market-bar', 'white-rose'] },
           { h: 'Getting to town', t: 'A Grab or taxi to the old town takes about 15 minutes and costs a few euros. Go around 16:30 for the fitting, stay for dinner, and take a Grab back.' },
           { h: 'Massage in town', t: 'A one-hour massage in a town spa costs about a third of the resort price.' }] },
-      { n: 11, date: '2027-01-08', stop: 'beach', title: 'Marble Mountains', weather: '22 °C',
+      { n: 11, date: '2027-01-08', stop: 'beach', wx: ['beach'], title: 'Marble Mountains', weather: '22 °C',
         photo: P('Marble_Mountains,_Vietnam.jpg', 'The Marble Mountains near Da Nang', 'Bernard Gagnon, CC BY-SA 3.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
@@ -352,7 +377,7 @@
           { h: 'Lunch and a drink in Da Nang', t: 'Noodles or pancakes for lunch; if we stay for the evening, a rooftop over the river.', v: ['mi-quang', 'banh-xeo', 'sky36', 'te-bar'] },
           { h: 'How to do it', t: 'The Marble Mountains are about 20 minutes north by Grab. Go at opening time, take the lift up to save the legs for the caves, and allow two hours. Wear shoes with grip — the steps are steep and slippery after rain.' },
           { h: 'Add Da Nang', t: 'From there it is 15 minutes on to Da Nang: My Khe beach promenade, a seafood lunch, and the Dragon Bridge breathes fire and water at 21:00 on weekend evenings — today is a Friday, so check whether it runs tonight.' }] },
-      { n: 12, date: '2027-01-09', stop: 'beach', title: 'Pool day', weather: '22 °C',
+      { n: 12, date: '2027-01-09', stop: 'beach', wx: ['beach'], title: 'Pool day', weather: '22 °C',
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
           { k: 'free', t: 'Beach and pool.' },
@@ -363,7 +388,7 @@
           { h: 'Where', t: 'A long lunch on the sand and a coffee in the garden café.', v: ['deck-house', 'soul-kitchen', 'sound-silence'] },
           { h: 'A different beach', t: 'An Bang beach, 10 minutes north, has beach bars and restaurants with sunbeds — good for a long lazy lunch with our feet in the sand, even when it is too rough to swim.' },
           { h: 'A sunset idea', t: 'A basket-boat ride in the coconut palm forest at Cam Thanh is touristy but fun, about 45 minutes, best late in the afternoon.' }] },
-      { n: 13, date: '2027-01-10', stop: 'beach', title: 'Last beach day and farewell to Hoi An', weather: '22 °C',
+      { n: 13, date: '2027-01-10', stop: 'beach', wx: ['beach'], title: 'Last beach day and farewell to Hoi An', weather: '22 °C',
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
           { k: 'free', t: 'Final beach and pool day.' },
@@ -375,7 +400,7 @@
           { h: 'Before paying the tailor', t: 'Try everything on one last time in the shop and check seams, buttons and linings in daylight.' },
           { h: 'Pack tonight', t: 'Tomorrow is a flight with a 20 kg + 7 kg limit, and the new clothes add weight. Weigh the bags at the resort; if we are over, wear the heavy things or post a parcel home from Hoi An.' },
           { h: 'Hanoi is cold', t: 'Put the jumper, jacket and long trousers at the top of the bag.' }] },
-      { n: 14, date: '2027-01-11', stop: 'hanoi', title: 'Hoi An → Da Nang → Hanoi', weather: 'Hanoi 17 °C',
+      { n: 14, date: '2027-01-11', stop: 'hanoi', wx: ['beach', 'hanoi'], title: 'Hoi An → Da Nang → Hanoi', weather: 'Hanoi 17 °C',
         alert: 'We do not have the flight time yet — ask Voyage Privé.',
         photo: P('Temple_of_Literature_Hanoi.jpg', 'The Temple of Literature in Hanoi', 'Arjunullas, CC BY-SA 4.0'),
         plan: [
@@ -389,7 +414,7 @@
           { h: 'Dinner and drinks', t: 'Start with the famous pho or bun cha, then a fresh beer on a tiny stool.', v: ['pho-gia-truyen', 'bun-cha-dac-kim', 'bia-hoi', 'cafe-giang'] },
           { h: 'Water puppets', t: 'Our package includes a ticket to the water-puppet show in Hanoi (not the transfer to the theatre). Ask the guide which evening it is for.' },
           { h: 'First evening', t: 'Walk around Hoan Kiem Lake after dark — the red bridge to Ngoc Son temple is lit — and then into the Old Quarter for dinner.' }] },
-      { n: 15, date: '2027-01-12', stop: 'hanoi', title: 'Hanoi — free day or Ninh Binh', weather: '17 °C, grey',
+      { n: 15, date: '2027-01-12', stop: 'hanoi', wx: ['hanoi'], title: 'Hanoi — free day or Ninh Binh', weather: '17 °C, grey',
         photo: P('Tam_Coc.jpg', 'Tam Coc near Ninh Binh', 'LigerCommon, public domain'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
@@ -401,7 +426,7 @@
           { h: 'Ninh Binh or Hanoi?', t: 'Ninh Binh is beautiful — “Ha Long Bay on land” — but it is two hours each way and we see similar limestone scenery on the cruise tomorrow. With only this one full day in Hanoi, we would stay in the city, unless the forecast is dry and we are keen.' },
           { h: 'A Hanoi day on foot', t: 'Morning: Ho Chi Minh Mausoleum area and the One Pillar Pagoda (the mausoleum itself is usually open in the mornings only and closed on some days — check), then the Temple of Literature if we want more time there. Afternoon: Hoa Lo Prison museum, Trang Tien street and the Opera House, then the Old Quarter’s streets by trade.' },
           { h: 'Pack a small bag tonight', t: 'Tomorrow we go to the boat for one night. Ask the hotel to store the big suitcases — we come back here on the 14th.' }] },
-      { n: 16, date: '2027-01-13', stop: 'halong', title: 'Hanoi → Ha Long Bay cruise', weather: '16 °C, misty',
+      { n: 16, date: '2027-01-13', stop: 'halong', wx: ['halong'], title: 'Hanoi → Ha Long Bay cruise', weather: '16 °C, misty',
         plan: [
           { k: 'incl', t: 'Breakfast, then shared transfer from Hanoi to the harbour (about 2.5 hours).' },
           { k: 'incl', t: 'Board the Indochine Cruise around midday: welcome and lunch.' },
@@ -412,7 +437,7 @@
           { h: 'What is not included', t: 'Drinks on board are normally extra and priced like a hotel bar. We have one free beer each and 20% off food, drinks and spa — remind the crew of it.' },
           { h: 'Dress warmly', t: 'It is cold on deck when the boat is moving. Bring the jacket, a jumper, long trousers and socks, plus swimwear in case the boat has a hot tub.' },
           { h: 'Kayaking', t: 'Take the dry bag for the phone, and expect wet feet.' }] },
-      { n: 17, date: '2027-01-14', stop: 'hanoi', title: 'Ha Long Bay → Hanoi · last evening', weather: '17 °C',
+      { n: 17, date: '2027-01-14', stop: 'hanoi', wx: ['halong', 'hanoi'], title: 'Ha Long Bay → Hanoi · last evening', weather: '17 °C',
         plan: [
           { k: 'incl', t: 'Sunrise over the bay; optional Tai Chi on deck.' },
           { k: 'incl', t: 'More cruising, then brunch on board.' },
@@ -425,7 +450,7 @@
           { h: 'Check in for the flight', t: 'Turkish Airlines online check-in opens at 08:45 this morning. Do it on the phone and save the boarding passes offline.' },
           { h: 'This afternoon', t: 'Last shopping in the Old Quarter: coffee and a phin filter, lacquerware, silk, tea. Then pack completely and weigh the bags — 20 kg checked, 8 kg cabin.' },
           { h: 'Early night', t: 'The alarm is at 04:30. Settle the hotel bill tonight, order the breakfast box and confirm the 05:15 pickup. Spend the last dong, or keep a little for the airport.' }] },
-      { n: 18, date: '2027-01-15', stop: 'hanoi', sleep: false, title: 'Fly home', weather: 'Vienna: about 0 °C',
+      { n: 18, date: '2027-01-15', stop: 'hanoi', wx: ['hanoi', 'vienna'], sleep: false, title: 'Fly home', weather: 'Vienna: about 0 °C',
         alert: 'The tour plan mentions breakfast and a free morning — with an 08:45 flight there is no time for either.',
         plan: [
           { k: 'incl', time: '05:15', t: 'Private transfer to Noi Bai airport (about 45 minutes). Breakfast box from the hotel.' },
@@ -502,16 +527,16 @@
         { id: 'c-tailor', t: 'Decide the tailoring budget', d: 'A suit and a dress in Hoi An, plus anything else we fall for.' },
         { id: 'c-cruise', t: 'Keep dong for the cruise', d: 'Drinks on board and the crew’s tip box are paid in cash.' },
         { id: 'c-small', t: 'On arrival: break a large note early', d: 'Small notes for tips, street food and taxis.' }] },
-      { icon: '👕', t: 'Clothes — three climates', d: 'Saigon is 32 °C, Hue and Hoi An about 21 °C with rain, Hanoi and the boat 12–18 °C.', items: [
+      { icon: '👕', t: 'Clothes — three climates', d: 'Saigon: 32 °C by day and 22 °C at night. Hue and Hoi An: 23–24 °C by day and 17–19 °C at night, with rain. Hanoi and the boat: 19 °C by day and 14 °C at night, and it can drop to 8–12 °C in a cold spell. Pack layers, not a winter coat. The full guide is on the Itinerary page under “How cold will it be”.', items: [
         { id: 'k-hot', t: 'Hot weather: 4 T-shirts or tops, 2 shorts or skirts, a dress or linen trousers', d: 'For Saigon, the Mekong and warm days at the beach. Laundry is cheap, so pack for a week.' },
-        { id: 'k-mid', t: 'Mild and wet: 2 long trousers, 2 long-sleeved tops, a light jumper', d: 'For Hue and Hoi An.' },
+        { id: 'k-mid', t: 'Mild and wet: 2 long trousers, 2 long-sleeved tops, a light jumper', d: 'For Hue and Hoi An: 23–24 °C by day, 17–19 °C in the evening, often damp. Quick-drying fabrics are best.' },
         { id: 'k-rain', t: 'Rain jacket that packs small', d: 'Central Vietnam is in its wet season. A small umbrella too.' },
-        { id: 'k-cold', t: 'Cold: a warm jacket or light down jacket, a second jumper, socks, a scarf', d: 'For Hanoi and the deck of the boat. Many places are unheated.' },
+        { id: 'k-cold', t: 'Cold: a warm jacket or light down jacket, a second jumper, socks, a scarf', d: 'For Hanoi and the deck of the boat: usually 14–19 °C, but 8–12 °C in a cold spell, and restaurants and cafés are not heated. No gloves, thermals or winter boots needed.' },
         { id: 'k-temple', t: 'One outfit covering shoulders and knees', d: 'Pagodas, the Citadel, the mausoleum.' },
         { id: 'k-nye', t: 'Something nice for New Year’s Eve', d: 'Hue is cool in the evening: add a layer.' },
         { id: 'k-shoes', t: 'Walking shoes with grip, sandals, and closed shoes for the north', d: 'The Marble Mountains steps and wet cobbles are slippery.' },
         { id: 'k-swim', t: 'Two sets of swimwear each', d: '' },
-        { id: 'k-plane', t: 'Warm layers for the flight and for landing in Vienna', d: '' }] },
+        { id: 'k-plane', t: 'Warm layers for the flight and for landing in Vienna', d: 'Wear the warm jacket to the airport instead of a heavy winter coat; it is the same one we need in Hanoi. Vienna is around 0 °C when we leave and when we come back.' }] },
       { icon: '🏖️', t: 'Beach, boat and sun', items: [
         { id: 'b-sun', t: 'Sunscreen SPF 50', d: 'Good sunscreen is expensive in Vietnam.' },
         { id: 'b-rep', t: 'Mosquito repellent (DEET or icaridin)', d: '' },
