@@ -440,6 +440,7 @@
 
     practical: [
       { icon: '💵', t: 'Money', d: 'Cash is king for street food, markets and taxis. Withdraw from VPBank or ACB machines and decline the machine’s conversion. €1 is roughly 28,500 dong; the blue 500,000 and 20,000 notes look alike, so keep them apart.' },
+      { icon: '👛', t: 'How much money for the two of us', d: 'From home we only need about €200 in clean, undamaged euro notes as a reserve — no need to buy dollars. Everything else comes out of cash machines in Vietnam, about 3–5 million dong at a time. Most lunches and dinners are not included, so plan roughly €50–80 a day together for food, drinks, taxis, entrance fees and tips: about €900–1,400 for the whole trip. Tailoring in Hoi An, spa treatments and souvenirs come on top. Hotels and better restaurants take cards, sometimes with a 3 % surcharge. Take two cards from different banks and keep them in different bags.' },
       { icon: '🚕', t: 'Getting around on free time', d: 'Use Grab (card works) or Xanh SM electric taxis. Only get into the car whose number plate matches the app. Short city rides cost €1–4.' },
       { icon: '💧', t: 'Food and water', d: 'Never drink tap water; brush teeth with bottled water if our stomachs are sensitive. Busy stalls with high turnover are the safe ones. Ice in cylinders with a hole is factory-made and fine.' },
       { icon: '🦟', t: 'Mosquitoes', d: 'Dengue was high in the south in 2026 and its mosquitoes bite by day. Use repellent in Saigon and the Mekong especially.' },
@@ -495,7 +496,7 @@
         { id: 'p-pb', t: 'Power bank and cables', d: 'Power banks must be in the cabin bag.' },
         { id: 'p-plug', t: 'Plug adapter for Sophie’s British plugs', d: 'Vietnam uses 220 V with two-pin sockets: Austrian plugs fit, British three-pin plugs do not.' }] },
       { icon: '💶', t: 'Money', items: [
-        { id: 'c-cash', t: 'About €200 in cash as a reserve', d: 'Euros are easy to change in the cities.' },
+        { id: 'c-cash', t: 'About €200 in cash as a reserve', d: 'Clean, undamaged euro notes; torn or marked notes are often refused. No need to buy dollars. The rest comes from cash machines in Vietnam — see “How much money” on the Itinerary page.' },
         { id: 'c-limit', t: 'Raise the card limits for abroad if needed', d: 'And check the foreign fees of each card; use the cheapest one for ATMs.' },
         { id: 'c-tips', t: 'Plan a tipping budget', d: 'Guides, drivers, porters, boat crew over 18 days.' },
         { id: 'c-tailor', t: 'Decide the tailoring budget', d: 'A suit and a dress in Hoi An, plus anything else we fall for.' },
