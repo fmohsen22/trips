@@ -141,7 +141,7 @@
     $('#itinerary').innerHTML = `
       <div class="hero hero2"><div class="hero-main"><p class="eyebrow">${dayShort(T.meta.leave)} → ${dayShort(last)} ${last.slice(0, 4)} · 18 days · all booked ✓</p>
         <h1>Sophie &amp; Mohsey <br>in Vietnam <span>🌴</span></h1>
-        <figure class="toon">${toon}<span class="toonbadge">${esc(badge)}</span><figcaption>${esc(caption)}</figcaption></figure></div>
+        <figure class="toon ${T.meta.photo ? 'hasphoto' : ''}">${T.meta.photo ? `<img class="usphoto" src="${esc(T.meta.photo)}" alt="Sophie and Mohsey as cartoon characters in Hoi An at sunset, with lanterns and the Japanese bridge behind them" onerror="this.parentNode.classList.remove('hasphoto');this.remove()">` : ''}${toon}<span class="toonbadge">${esc(badge)}</span><figcaption>${esc(caption)}</figcaption></figure></div>
         <div class="hero-card nowcard"><small>${dayLong(today)}</small>${body}
           <p class="muted small" id="prog"></p>
           <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Open today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div></div>

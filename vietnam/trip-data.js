@@ -10,6 +10,7 @@
 
   window.BOOKED = {
     meta: {
+      photo: 'us.jpg',
       cartoon: { him: { hair: '#2b2019', beard: true, glasses: false }, her: { hair: '#b5773c', glasses: false } },
       leave: '2026-12-28', paidEur: 6640, routeName: 'Guided tour: Saigon · Hue · Hoi An · Hanoi · Ha Long Bay',
       lede: 'Flights, tour, hotels and visa are all booked. This is our day-by-day plan from south to north, with our own tips for where to eat, drink and wander — and the checklist of what is left to do.'
