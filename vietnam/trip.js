@@ -145,7 +145,7 @@
         <div class="hero-card nowcard"><small>${dayLong(today)}</small>${body}
           <p class="muted small" id="prog"></p>
           <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Open today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div></div>
-      <p class="legend"><span class="status good">included</span> already paid with the tour <span class="status bad">💶 not included · we pay</span> optional extras and meals we pay for ourselves <span class="status info">free time</span> nothing planned</p>
+      <ul class="legend"><li><span class="status good">included</span><span>already paid with the tour</span></li><li><span class="status bad">💶 not included · we pay</span><span>optional extras and meals we pay for ourselves</span></li><li><span class="status info">free time</span><span>nothing planned, our own choice</span></li></ul>
       ${PRINT ? '' : `<p class="routeline">${T.stops.map(s => `<a href="#stop-${s.id}">${s.emoji} ${esc(s.short || s.city)} <b>${s.nights}</b></a>`).join('<i>→</i>')}<span class="muted"> nights</span></p>`}
       ${PRINT ? '' : `<div class="daybar"><button class="dnav" data-dir="-1" aria-label="Earlier days" hidden>‹</button><div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div><button class="dnav" data-dir="1" aria-label="Later days" hidden>›</button></div>`}
       ${T.alerts && T.alerts.length ? `<div class="must"><h2>⚠️ Still to sort out</h2>${T.alerts.map(a => `<p><b>${esc(a.t)}</b> ${esc(a.d)}</p>`).join('')}</div>` : ''}
@@ -154,7 +154,7 @@
       ${segs.map(g => { const s = g.stop; return `<section class="stop" ${g.first ? `id="stop-${s.id}"` : ''}>
         ${g.first ? `<div class="stop-head ${s.photo ? '' : 'nophoto'}">${photo(s.photo, 'wide')}<div><p class="eyebrow">${esc(s.dates)} · ${s.nights} night${s.nights > 1 ? 's' : ''}</p><h2>${s.emoji} ${esc(s.city)}</h2><p>${esc(s.intro)}</p>
           <p class="hotelline">🏨 <b>${esc(s.hotel)}</b> ${esc(s.hotelNote || '')}<br>${hotelLinks(s)}</p>
-          <p class="muted small">🌡 ${esc(s.weather)}</p></div></div>${mapBox(s, true)}` : `<h2>${s.emoji} Back in ${esc(s.short || s.city)}</h2><p class="hotelline">🏨 <b>${esc(s.hotel)}</b> again for the last night. <a href="#stop-${s.id}">Places to eat and drink in ${esc(s.short || s.city)} ↑</a></p>`}
+          <p class="muted small">🌡 ${esc(s.weather)}</p></div></div>${mapBox(s, !matchMedia('(max-width: 820px), (hover: none)').matches)}` : `<h2>${s.emoji} Back in ${esc(s.short || s.city)}</h2><p class="hotelline">🏨 <b>${esc(s.hotel)}</b> again for the last night. <a href="#stop-${s.id}">Places to eat and drink in ${esc(s.short || s.city)} ↑</a></p>`}
         ${g.days.map(dayCard).join('')}
         ${!g.first ? '' : `${(s.venues || []).length ? `<details class="fold card" ${PRINT ? 'open' : ''}><summary><b>🍜 Where to eat and drink in ${esc(s.short || s.city)}</b> — ${(s.venues || []).length} places with links</summary><div class="grid3">${s.venues.map(v => venueCard(v, s.city)).join('')}</div></details>` : ''}
         ${(s.dishes || []).length || (s.walks || []).length || (s.warn || []).length ? `<div class="grid3 mini3">

@@ -26,8 +26,8 @@
   var sum=function(k){try{return JSON.parse(localStorage.getItem('trips.summary.'+k))}catch(e){return null}};
   var T=window.TRIPS||[];
   document.getElementById('trips').innerHTML=T.map(function(t){var s=sum(t.key),st=ST[t.status]||ST.idea;
-    return '<a class="card tripcard" href="'+esc(t.key)+'/"><div class="tip-top"><span class="em">'+t.emoji+'</span><span class="status '+st[0]+'">'+st[1]+'</span></div><h2>'+esc(t.country)+'</h2><p class="muted">'+esc(t.dates)+'<br>'+esc(t.blurb)+'</p>'+
-      (s?'<div class="tot">'+eur(s.total)+' <small class="muted" style="font-size:.8rem;font-weight:500">for two</small></div><p class="muted small">'+esc(s.route)+' · '+esc(s.flight)+'</p>':'<p class="muted small">Not opened yet — tap to start planning.</p>')+'<span class="go">Open trip →</span></a>'}).join('');
+    return '<a class="card tripcard" href="'+esc(t.key)+'/"><div class="tip-top"><span class="em">'+t.emoji+'</span><span class="status '+st[0]+'" style="align-self:flex-start;white-space:nowrap">'+st[1]+'</span></div><h2>'+esc(t.country)+'</h2><p class="muted">'+esc(t.dates)+'<br>'+esc(t.blurb)+'</p>'+
+      (s?'<div class="tot">'+eur(s.total)+' <small class="muted" style="font-size:.8rem;font-weight:500">for two</small></div><p class="muted small">'+esc(s.route)+' · '+esc(s.flight)+'</p>':'<p class="muted small">'+(t.status==='booked'?'Everything is booked — tap for the day-by-day plan and the checklist.':'Not opened yet — tap to start planning.')+'</p>')+'<span class="go">Open trip →</span></a>'}).join('');
   var fmt=function(iso){return new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
   document.getElementById('cmp').innerHTML=T.map(function(t){var s=sum(t.key);
     return '<tr><td>'+t.emoji+' <b><a href="'+esc(t.key)+'/">'+esc(t.country)+'</a></b></td>'+(s?'<td>'+fmt(s.d0)+' – '+fmt(s.d1)+'</td><td>'+esc(s.route)+'</td><td>'+esc(s.flight)+'</td><td>'+s.nights+'</td><td><b>'+eur(s.total)+'</b></td><td>'+eur(s.total/s.nights)+'</td>':'<td>'+esc(t.dates)+'</td><td colspan="5" class="muted">open the trip once to see its numbers</td>')+'</tr>'}).join('');
