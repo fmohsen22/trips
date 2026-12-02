@@ -37,7 +37,8 @@
 
   /* ---------- helpers ---------- */
   const iso = d => d.toISOString().slice(0, 10);
-  const today = iso(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4));
+  const QD = new URLSearchParams(location.search).get('date');
+  const today = /^\d{4}-\d\d-\d\d$/.test(QD || '') ? QD : iso(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4));
   const fmt = (s, o) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', Object.assign({ timeZone: 'UTC' }, o));
   const dayLong = s => fmt(s, { weekday: 'long', day: 'numeric', month: 'long' });
   const dayShort = s => fmt(s, { day: 'numeric', month: 'short' });
@@ -92,7 +93,7 @@
       ${d.book ? `<div class="bookbox"><h4>${esc(d.book.t)}</h4><ol>${d.book.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${d.book.links.map(l => `<a href="${esc(l.u)}" ${l.u[0] === '#' ? 'data-open="1"' : 'target="_blank" rel="noopener"'}>${esc(l.t)}${l.u[0] === '#' ? ' ↓' : ' ↗'}</a>`).join(' · ')}</p></div>` : ''}
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
       ${photo(d.photo, 'dayph')}
-      <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
+      <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${p.k === 'opt' ? 'optional' : TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
       ${d.meals ? `<p class="meals">${d.meals.map(m => `<span class="pill ${m.inc ? 'accent' : ''}">${esc(m.t)}</span>`).join(' ')}</p>` : ''}
       ${(() => { const s = T.stops.find(q => q.id === d.stop); return d.sleep === false ? '' : `<div class="tonight"><p>🏨 <b>Tonight: ${esc(s.hotel)}</b>${s.addr ? ' · ' + esc(s.addr) : ''}<br>${hotelLinks(s)}</p>${mapBox(s, false)}</div>`; })()}
       <details class="recs" ${PRINT || isToday ? 'open' : ''}><summary>💡 Our tips for this day</summary>
@@ -104,12 +105,47 @@
     const toGo = Math.round((Date.parse(first) - Date.parse(today)) / 864e5) - 1;
     const cur = T.days.find(d => d.date === today);
     const segs = [], seen = new Set(); T.days.forEach(d => { const l = segs[segs.length - 1]; if (l && l.stop.id === d.stop) l.days.push(d); else { segs.push({ stop: T.stops.find(q => q.id === d.stop), days: [d], first: !seen.has(d.stop) }); seen.add(d.stop); } });
+    const dd = a => Math.round((Date.parse(a) - Date.parse(today)) / 864e5);
+    const rel = n => n < 0 ? 'overdue' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
+    const open = allItems().filter(it => it.due && !isDone(it));
+    const now = open.filter(it => !it.from || it.from <= today).sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0);
+    const later = open.filter(it => it.from && it.from > today).sort((a, b) => a.from < b.from ? -1 : 1)[0];
+    const todoRow = it => { const n = dd(it.due); return `<li><a href="#checklist" data-item="${esc(it.id)}"><span class="status ${n < 0 ? 'bad' : n <= 2 ? 'warn' : 'info'}">${rel(n)}</span><span>${esc(it.t)}</span></a></li>`; };
+    const stopOf = d => T.stops.find(q => q.id === d.stop);
+    const nye = today === '2026-12-31' || today === '2027-01-01';
+    let scene, caption, badge, body;
+    if (cur) {
+      const s = stopOf(cur), nx = T.days.find(d => d.n === cur.n + 1), c = T.climate[(cur.wx || [])[(cur.wx || []).length - 1]];
+      scene = cur.scene || cur.stop; badge = `Day ${cur.n} of ${T.days.length}`;
+      caption = nye && cur.stop === 'hue' ? 'Happy New Year from Hue!' : cur.n === T.days.length ? 'Heading home with full suitcases.' : ({ hcmc: 'Hot, loud and wonderful: hello Saigon!', mekong: 'Floating through the Mekong Delta.', hue: 'Imperial Hue — drizzle included.', hoian: 'Lantern evenings in Hoi An.', beach: 'Beach days near Hoi An.', hanoi: 'Jackets on: we are in Hanoi.', halong: 'Sailing through Ha Long Bay.' })[scene] || `Today we are in ${s.short || s.city}.`;
+      body = `<h3>${esc(cur.title)}</h3>${cur.alert ? `<p class="nowalert">⚠️ ${esc(cur.alert)}</p>` : ''}
+        <ul class="now plain">${cur.plan.filter(p => p.k !== 'idea').slice(0, 4).map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
+        ${c ? `<p class="small">🌤 ${c.hi} °C by day, ${c.lo} °C at night · ${esc(c.sky)}. <span class="live" data-wx="${(cur.wx || []).slice(-1)[0]}|${cur.date}"></span></p>` : ''}
+        ${cur.sleep === false ? '' : `<p class="small">🏨 Tonight: <b>${esc(s.hotel)}</b> · <a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a></p>`}
+        ${nx ? `<p class="small muted">Tomorrow: ${esc(nx.title)}</p>` : ''}
+        ${now.length ? `<h4>Still to do</h4><ul class="now">${now.slice(0, 2).map(todoRow).join('')}</ul>` : ''}`;
+    } else if (toGo === 0) {
+      scene = 'fly'; badge = 'We fly today!'; caption = 'Off we go — Vienna → Istanbul → Saigon.';
+      body = `<h3>Today we fly ✈️</h3><ul class="now plain"><li><span class="status warn">14:00</span><span>Be at Vienna airport. Bag drop closes about 60 minutes before the flight.</span></li><li><span class="status info">16:30</span><span>TK1898 to Istanbul, landing 20:50.</span></li><li><span class="status info">02:25</span><span>TK162 to Ho Chi Minh City, landing 16:30 tomorrow.</span></li></ul>
+        ${now.length ? `<h4>Before leaving home</h4><ul class="now">${now.slice(0, 4).map(todoRow).join('')}</ul>` : '<p class="small">Everything on the must-do list is ticked. Have a wonderful trip!</p>'}`;
+    } else if (toGo > 0) {
+      scene = 'pack'; badge = toGo + (toGo > 1 ? ' days to go' : ' day to go');
+      caption = toGo > 14 ? 'Still in wintry Vienna, dreaming of palm trees.' : toGo > 3 ? 'Not long now — time to get the suitcases out.' : 'Almost there. Bags by the door!';
+      body = `<h3>Important now</h3>${now.length ? `<ul class="now">${now.slice(0, 4).map(todoRow).join('')}</ul>${now.length > 4 ? `<p class="small"><a href="#checklist" data-go="checklist">+ ${now.length - 4} more with a deadline</a></p>` : ''}` : '<p class="small">Nothing with a deadline is open right now. 🎉</p>'}
+        ${later ? `<p class="small muted">Coming up: ${esc(later.t)} — from ${dayShort(later.from)}.</p>` : ''}`;
+    } else {
+      scene = 'home'; badge = 'Home again'; caption = 'Back in Vienna, with a suitcase full of memories.';
+      body = `<h3>Welcome home</h3><p class="small">18 days, six places, one boat. The whole plan stays here to look back on.</p>`;
+    }
+    const toon = window.cartoon ? window.cartoon(scene, { looks: T.meta.cartoon, fireworks: nye, brokenWheel: !isDone({ id: 'l-repair' }), label: caption }) : '';
     $('#itinerary').innerHTML = `
-      <div class="hero"><div><p class="eyebrow">${dayShort(T.meta.leave)} → ${dayShort(last)} ${last.slice(0, 4)} · 18 days · 17 nights · all booked ✓</p>
-        <h1>Sophie &amp; Mohsey<br>in Vietnam <span>🌴</span></h1><p class="lede">${esc(T.meta.lede)}</p>
-        <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Jump to today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div>
-        <div class="hero-card"><small>${toGo > 0 ? 'Countdown — we fly on 28 December in' : cur ? 'We are on' : 'Trip'}</small><div class="big">${toGo > 0 ? toGo + ' day' + (toGo > 1 ? 's' : '') : cur ? 'Day ' + cur.n : '🌴'}</div>
-          <p class="muted small" id="prog"></p><ol class="steps">${T.stops.map(s => `<li><a href="#stop-${s.id}"><span class="fl-n">${s.nights}</span><span><b>${s.emoji} ${esc(s.city)}</b><small>${esc(s.dates)} · ${esc(s.hotel)}</small></span></a></li>`).join('')}</ol></div></div>
+      <div class="hero hero2"><div class="hero-main"><p class="eyebrow">${dayShort(T.meta.leave)} → ${dayShort(last)} ${last.slice(0, 4)} · 18 days · all booked ✓</p>
+        <h1>Sophie &amp; Mohsey <br>in Vietnam <span>🌴</span></h1>
+        <figure class="toon">${toon}<span class="toonbadge">${esc(badge)}</span><figcaption>${esc(caption)}</figcaption></figure></div>
+        <div class="hero-card nowcard"><small>${dayLong(today)}</small>${body}
+          <p class="muted small" id="prog"></p>
+          <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Open today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div></div>
+      ${PRINT ? '' : `<p class="routeline">${T.stops.map(s => `<a href="#stop-${s.id}">${s.emoji} ${esc(s.short || s.city)} <b>${s.nights}</b></a>`).join('<i>→</i>')}<span class="muted"> nights</span></p>`}
       ${PRINT ? '' : `<div class="daybar"><button class="dnav" data-dir="-1" aria-label="Earlier days" hidden>‹</button><div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div><button class="dnav" data-dir="1" aria-label="Later days" hidden>›</button></div>`}
       ${T.alerts && T.alerts.length ? `<div class="must"><h2>⚠️ Still to sort out</h2>${T.alerts.map(a => `<p><b>${esc(a.t)}</b> ${esc(a.d)}</p>`).join('')}</div>` : ''}
       <h2>✈️ Our flights</h2><div class="grid2">${T.flights.map(flightCard).join('')}</div>
@@ -166,6 +202,7 @@
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('button, a'); if (!t) return;
+    if (t.dataset.item) { e.preventDefault(); history.replaceState(null, '', '#checklist'); go('checklist'); const box = document.querySelector(`[data-todo="${t.dataset.item}"]`); if (box) { const row = box.closest('label'); row.scrollIntoView({ block: 'center' }); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 2500); } return; }
     if (t.dataset.go) { e.preventDefault(); history.replaceState(null, '', '#' + t.dataset.go); return go(t.dataset.go); }
     if (t.id === 'theme') { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('smv.theme', JSON.stringify(r.dataset.theme)); } catch (x) { } }
     if (t.id === 'print') window.open('itinerary.pdf', '_blank');

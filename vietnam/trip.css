@@ -46,3 +46,18 @@ body.print .daybar,body.print .hero-cta{display:none}body.print .day,body.print 
 .insopt{margin-bottom:12px}.insopt .card.pick{border:2px solid var(--accent)}.insopt .big2{font-weight:800;font-size:1.05rem;margin:.2em 0}.insopt h3{margin:.1em 0}
 .bookbox{border:2px solid var(--accent);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--accent-soft);clear:both}.bookbox h4{margin:0 0 4px;font-size:1rem}.bookbox ol{margin:.3em 0 .5em;padding-left:1.3em;font-size:.92rem}.bookbox li{margin:.25em 0}.bookbox p{margin:0;font-size:.88rem}
 #nye{scroll-margin-top:110px}
+.hero2{align-items:center}@media(min-width:821px){.hero2{grid-template-columns:1.15fr 1fr}}.hero2 h1{font-size:clamp(1.7rem,4.6vw,2.8rem);margin:.1em 0 .35em}
+.toon{margin:0;position:relative;max-width:460px;z-index:1}.cartoon{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.toon figcaption{color:#e3f1ee;font-size:.9rem;margin-top:8px;font-style:italic}
+.toonbadge{position:absolute;left:12px;top:12px;background:var(--sun);color:#3a2500;font-weight:800;border-radius:999px;padding:5px 14px;font-size:1.05rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.nowcard{align-self:stretch}.nowcard h3{margin:.15em 0 .4em;font-size:1.25rem}.nowcard h4{margin:.8em 0 .3em;font-size:.95rem}.nowcard p{margin:.45em 0}
+.now{list-style:none;margin:0;padding:0}.now li{border-bottom:1px solid var(--line)}.now li:last-child{border-bottom:0}
+.now li>a,.now.plain li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;padding:8px 0;text-decoration:none;color:var(--ink);font-size:.93rem}
+.now li>a:hover span:last-child{text-decoration:underline}.now .status{justify-self:start;white-space:nowrap}
+.nowalert{background:var(--warn-bg);border-radius:10px;padding:6px 10px;font-size:.88rem}
+.routeline{margin:12px 2px 0;font-size:.86rem;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.routeline a{text-decoration:none;color:var(--ink);white-space:nowrap}.routeline a:hover{color:var(--accent)}.routeline i{color:var(--muted);font-style:normal}
+.check.flash{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+@media(max-width:820px){.hero2::after{width:120px;height:120px;right:-60px;top:-60px}.hero2{padding:18px;gap:14px}.hero2 h1 br{display:none}.hero2 h1{font-size:1.55rem}.nowcard{padding:14px}.hero2 .eyebrow{font-size:.7rem}.toon{max-width:none}}
+body.print .toonbadge{print-color-adjust:exact}
+.hero-main{position:relative;z-index:1}
+body.print header.top,body.print nav.tabs{display:none}body.print .hero{break-inside:avoid}
