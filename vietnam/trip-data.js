@@ -78,7 +78,7 @@
         'Photograph the suitcases and keep the baggage receipts until we have them back.'] },
       { icon: '🛫', t: 'Vienna airport, 28 December', items: [
         'Be there by 14:00 for the 16:30 flight. Bag drop usually closes 60 minutes before departure.',
-        'Sophie: carry the Austrian residence card (Article 50 card) with the British passport and show both at passport control, on the way out and on the way back in. Without it she can be treated as a visitor.',
+        'Sophie: as an Irish citizen she needs no residence card. If she has an Irish passport or passport card, she shows that at passport control in Vienna, on the way out and on the way back in, and keeps the British passport for the airline and for Vietnam, because that is the one in the booking.',
         'Mohsey: Austrian passport only.',
         'Eat before boarding: the first flight is short and dinner in Istanbul airport is expensive.'] },
       { icon: '🕌', t: 'Istanbul, 5 h 35 on the way out', items: [
@@ -105,7 +105,7 @@
         'Leave the hotel at about 05:15. Be at Noi Bai airport by 06:15.',
         'Mohsey’s visa ends that day: if the flight is cancelled or moved, ask Turkish Airlines for written confirmation to show immigration.',
         'In Istanbul we have 6 hours: same transfer routine as on the way out.',
-        'We land in Vienna at 21:55. Sophie shows passport and residence card again.',
+        'We land in Vienna at 21:55. Sophie uses the Irish passport at the border again, if she has it with her.',
         'Customs: gifts and purchases from outside the EU are duty-free up to €430 per person arriving by air. Keep the tailor’s receipt.'] },
       { icon: '🆘', t: 'If something goes wrong', items: [
         'Delay or cancellation: go to the Turkish Airlines desk or use the app straight away; they must rebook us, and provide meals and a hotel for long waits.',
@@ -508,7 +508,7 @@
         { id: 'm-doc', t: 'Travel-medicine appointment for both of us', when: 'by 6 December', due: '2026-12-06', d: 'Hepatitis A needs about two weeks to protect, so it must happen by about 12 December. Check tetanus, diphtheria, polio and measles; ask about typhoid.' },
         { id: 'm-ins1', t: 'Check Mohsey’s Erste Bank card insurance', when: 'by 6 December', due: '2026-12-06', d: 'Only the Premiumcard (the former Gold card) includes travel insurance; a standard card has none. With a Premiumcard, simply holding the card is enough: treatment and transport home without a limit, trips up to 180 days. Emergency hotline +43 5 0330 72222. If it is a standard card, take the couple price of Europäische ReiseSchutz (€178 for both).', links: [S('Erste Bank / Sparkasse: cards with travel insurance', 'https://www.sparkasse.at/sgruppe/privatkunden/konto-karten/s-kreditkarten/kreditkarten-mit-reiseversicherung'), S('Cover summary', 'https://www.sparkasse.at/content/dam/at/spk-sgruppe/www_sparkasse_at/karten/versicherungsleistungen-s-kreditkarten-gold-platinum-ebspk.pdf')] },
         { id: 'm-ins2', t: 'Buy travel insurance for Sophie', when: 'by 6 December', due: '2026-12-06', d: 'Our pick: Europäische ReiseSchutz, €88, bought online — hospital, doctor, flight home and luggage. Other options are in the insurance section on the Itinerary page.', src: [S('Europäische ReiseSchutz', 'https://www.europaeische.at/reiseversicherungen/reiseschutz')] },
-        { id: 'm-resid', t: 'Sophie: Austrian residence card in the travel wallet', when: 'packing day', from: '2026-12-26', due: '2026-12-28', d: 'Shown together with the British passport when leaving and re-entering Austria.' },
+        { id: 'm-resid', t: 'Sophie: both passports in the travel wallet', when: 'packing day', from: '2026-12-26', due: '2026-12-28', d: 'The British passport is the one in the flight and tour booking, and it is visa-free in Vietnam for 45 days. The Irish passport or passport card, if she has one, is for the border in Vienna: with it she is an EU citizen and needs no residence card.' },
         { id: 'm-arr', from: '2026-12-26', due: '2026-12-28', t: 'Fill in Vietnam’s digital arrival card — both of us', when: '26–28 December', d: 'Free, on the official site prearrival.immigration.gov.vn, within three days before landing. Each gets a QR code: save it as a screenshot and print it. It does not replace Mohsey’s e-visa. Sites that charge a fee are not official.', src: [S('Official form', 'https://prearrival.immigration.gov.vn'), S('Singapore embassy in Hanoi: notice', 'https://hanoi.mfa.gov.sg/mission-updates/pre-arrival-declaration-for-foreign-travellers-entering-vietnam/'), S('Time Out: how it works', 'https://www.timeout.com/asia/news/vietnam-introduces-a-digital-arrival-card-heres-all-you-need-to-know-042026')] },
         { id: 'm-checkin', t: 'Online check-in with Turkish Airlines', when: 'Sun 27 Dec, 16:30', from: '2026-12-27', due: '2026-12-27', d: 'Opens 24 hours before departure. Choose seats together on Vienna–Istanbul and save the boarding passes offline.' },
         { id: 'm-meds', t: 'Regular medicines in the hand luggage', when: 'packing day', from: '2026-12-26', due: '2026-12-28', d: 'In original packaging with a copy of the prescription, enough for the whole trip plus a few days.' }] },
