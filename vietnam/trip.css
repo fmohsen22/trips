@@ -93,3 +93,4 @@ summary{cursor:pointer}
 }
 .top .btn{white-space:nowrap}
 @media(max-width:820px){.top .logo{display:none}.top-actions{flex:none}}
+@media(max-width:820px){.top .logo{display:inline}}
