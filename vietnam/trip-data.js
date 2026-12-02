@@ -284,7 +284,7 @@
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel, then check out.' },
           { k: 'free', t: 'Morning in Saigon, depending on the flight time.' },
-          { k: 'opt', t: 'Rickshaw (cyclo) sightseeing tour.' },
+          { k: 'opt', t: 'Rickshaw (cyclo) sightseeing tour. Ask Voyage Privé for the price before booking.' },
           { k: 'move', t: 'Domestic flight to Hue (about 1 h 25). Baggage: 20 kg checked + 7 kg cabin each.' },
           { k: 'incl', t: 'Transfer and check-in at Senna Hue Hotel.' },
           { k: 'free', t: 'New Year’s Eve in Hue.' }],
@@ -372,7 +372,7 @@
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
           { k: 'free', t: 'Beach, pool, gym.' },
-          { k: 'opt', t: 'Spa treatments.' },
+          { k: 'opt', t: 'Spa treatments, paid at the resort.' },
           { k: 'idea', t: 'Tailor fitting in Hoi An, then an evening in the old town.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
@@ -394,7 +394,7 @@
         plan: [
           { k: 'incl', t: 'Breakfast at the resort.' },
           { k: 'free', t: 'Beach and pool.' },
-          { k: 'opt', t: 'Cooking class or spa.' },
+          { k: 'opt', t: 'Cooking class or spa, paid at the resort.' },
           { k: 'idea', t: 'Last tailor fittings if needed.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [

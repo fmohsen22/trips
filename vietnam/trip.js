@@ -69,7 +69,7 @@
       } catch (e) { /* no forecast: the usual values stay */ }
     }
   }
-  const TYPE = { incl: ['good', 'included'], free: ['info', 'free time'], opt: ['warn', 'optional · extra cost'], move: ['info', 'travel'], idea: ['info', 'our idea'] };
+  const TYPE = { incl: ['good', 'included'], free: ['info', 'free time'], opt: ['bad', '💶 not included · we pay'], move: ['info', 'travel'], idea: ['info', 'our idea'] };
   const venue = id => { for (const s of T.stops) { const v = (s.venues || []).find(x => x.id === id); if (v) return Object.assign({ city: s.city }, v); } return null; };
   const vLink = v => v.url || maps(v.name + ' ' + (v.city || ''));
 
@@ -93,8 +93,8 @@
       ${d.book ? `<div class="bookbox"><h4>${esc(d.book.t)}</h4><ol>${d.book.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${d.book.links.map(l => `<a href="${esc(l.u)}" ${l.u[0] === '#' ? 'data-open="1"' : 'target="_blank" rel="noopener"'}>${esc(l.t)}${l.u[0] === '#' ? ' ↓' : ' ↗'}</a>`).join(' · ')}</p></div>` : ''}
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
       ${photo(d.photo, 'dayph')}
-      <ul class="plan">${d.plan.map(p => `<li><span class="status ${TYPE[p.k][0]}">${p.k === 'opt' ? 'optional' : TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
-      ${d.meals ? `<p class="meals">${d.meals.map(m => `<span class="pill ${m.inc ? 'accent' : ''}">${esc(m.t)}</span>`).join(' ')}</p>` : ''}
+      <ul class="plan">${d.plan.map(p => `<li${p.k === 'opt' ? ' class="pay"' : ''}><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
+      ${d.meals ? `<p class="meals">${d.meals.map(m => `<span class="pill ${m.inc ? 'accent' : 'pay'}">${m.inc ? '' : '💶 '}${esc(m.t.replace(/on our own/, 'we pay'))}</span>`).join(' ')}</p>` : ''}
       ${(() => { const s = T.stops.find(q => q.id === d.stop); return d.sleep === false ? '' : `<div class="tonight"><p>🏨 <b>Tonight: ${esc(s.hotel)}</b>${s.addr ? ' · ' + esc(s.addr) : ''}<br>${hotelLinks(s)}</p>${mapBox(s, false)}</div>`; })()}
       <details class="recs" ${PRINT || isToday ? 'open' : ''}><summary>💡 Our tips for this day</summary>
         ${d.tips.map(t => `<div class="rec"><b>${esc(t.h)}</b><p>${esc(t.t)}</p>${t.v ? `<p class="vchips">${t.v.map(id => { const v = venue(id); return v ? `<a class="chip" href="${esc(vLink(v))}" target="_blank" rel="noopener">${esc(v.name)} ↗</a>` : ''; }).join('')}</p>` : ''}</div>`).join('')}
@@ -119,7 +119,7 @@
       scene = cur.scene || cur.stop; badge = `Day ${cur.n} of ${T.days.length}`;
       caption = nye && cur.stop === 'hue' ? 'Happy New Year from Hue!' : cur.n === T.days.length ? 'Heading home with full suitcases.' : ({ hcmc: 'Hot, loud and wonderful: hello Saigon!', mekong: 'Floating through the Mekong Delta.', hue: 'Imperial Hue — drizzle included.', hoian: 'Lantern evenings in Hoi An.', beach: 'Beach days near Hoi An.', hanoi: 'Jackets on: we are in Hanoi.', halong: 'Sailing through Ha Long Bay.' })[scene] || `Today we are in ${s.short || s.city}.`;
       body = `<h3>${esc(cur.title)}</h3>${cur.alert ? `<p class="nowalert">⚠️ ${esc(cur.alert)}</p>` : ''}
-        <ul class="now plain">${cur.plan.filter(p => p.k !== 'idea').slice(0, 4).map(p => `<li><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
+        <ul class="now plain">${cur.plan.filter(p => p.k !== 'idea').slice(0, 4).map(p => `<li${p.k === 'opt' ? ' class="pay"' : ''}><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
         ${c ? `<p class="small">🌤 ${c.hi} °C by day, ${c.lo} °C at night · ${esc(c.sky)}. <span class="live" data-wx="${(cur.wx || []).slice(-1)[0]}|${cur.date}"></span></p>` : ''}
         ${cur.sleep === false ? '' : `<p class="small">🏨 Tonight: <b>${esc(s.hotel)}</b> · <a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a></p>`}
         ${nx ? `<p class="small muted">Tomorrow: ${esc(nx.title)}</p>` : ''}
@@ -145,6 +145,7 @@
         <div class="hero-card nowcard"><small>${dayLong(today)}</small>${body}
           <p class="muted small" id="prog"></p>
           <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Open today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div></div>
+      <p class="legend"><span class="status good">included</span> already paid with the tour <span class="status bad">💶 not included · we pay</span> optional extras and meals we pay for ourselves <span class="status info">free time</span> nothing planned</p>
       ${PRINT ? '' : `<p class="routeline">${T.stops.map(s => `<a href="#stop-${s.id}">${s.emoji} ${esc(s.short || s.city)} <b>${s.nights}</b></a>`).join('<i>→</i>')}<span class="muted"> nights</span></p>`}
       ${PRINT ? '' : `<div class="daybar"><button class="dnav" data-dir="-1" aria-label="Earlier days" hidden>‹</button><div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div><button class="dnav" data-dir="1" aria-label="Later days" hidden>›</button></div>`}
       ${T.alerts && T.alerts.length ? `<div class="must"><h2>⚠️ Still to sort out</h2>${T.alerts.map(a => `<p><b>${esc(a.t)}</b> ${esc(a.d)}</p>`).join('')}</div>` : ''}
