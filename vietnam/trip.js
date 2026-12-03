@@ -89,8 +89,9 @@
   function dayCard(d) {
     const isToday = d.date === today;
     return `<article class="card day ${isToday ? 'today' : ''}" id="day${d.n}"><div class="day-head"><span class="dnum">${d.n}</span><div><h3>${esc(d.title)}</h3><p class="muted">${dayLong(d.date)}${isToday ? ' · <b>today</b>' : ''}</p></div></div>
+      ${d.cheer ? `<p class="cheer">${esc(d.cheer)}</p>` : ''}
       ${wxBox(d)}
-      ${d.book ? `<div class="bookbox"><h4>${esc(d.book.t)}</h4><ol>${d.book.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${d.book.links.map(l => `<a href="${esc(l.u)}" ${l.u[0] === '#' ? 'data-open="1"' : 'target="_blank" rel="noopener"'}>${esc(l.t)}${l.u[0] === '#' ? ' ↓' : ' ↗'}</a>`).join(' · ')}</p></div>` : ''}
+      ${d.book ? `<div class="bookbox"><h4>${esc(d.book.t)}</h4>${d.book.pay ? `<p class="bookpay"><span class="pill pay">💶 we pay</span> ${esc(d.book.pay)}</p>` : ''}<ol>${d.book.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${d.book.links.map(l => `<a href="${esc(l.u)}" ${l.u[0] === '#' ? 'data-open="1"' : 'target="_blank" rel="noopener"'}>${esc(l.t)}${l.u[0] === '#' ? ' ↓' : ' ↗'}</a>`).join(' · ')}</p></div>` : ''}
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
       ${photo(d.photo, 'dayph')}
       <ul class="plan">${d.plan.map(p => `<li${p.k === 'opt' ? ' class="pay"' : ''}><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
@@ -117,9 +118,9 @@
     if (cur) {
       const s = stopOf(cur), nx = T.days.find(d => d.n === cur.n + 1), c = T.climate[(cur.wx || [])[(cur.wx || []).length - 1]];
       scene = cur.scene || cur.stop; badge = `Day ${cur.n} of ${T.days.length}`;
-      caption = nye && cur.stop === 'hue' ? 'Happy New Year from Hue!' : cur.n === T.days.length ? 'Heading home with full suitcases.' : ({ hcmc: 'Hot, loud and wonderful: hello Saigon!', mekong: 'Floating through the Mekong Delta.', hue: 'Imperial Hue — drizzle included.', hoian: 'Lantern evenings in Hoi An.', beach: 'Beach days near Hoi An.', hanoi: 'Jackets on: we are in Hanoi.', halong: 'Sailing through Ha Long Bay.' })[scene] || `Today we are in ${s.short || s.city}.`;
-      body = `<h3>${esc(cur.title)}</h3>${cur.alert ? `<p class="nowalert">⚠️ ${esc(cur.alert)}</p>` : ''}
-        <ul class="now plain">${cur.plan.filter(p => p.k !== 'idea').slice(0, 4).map(p => `<li${p.k === 'opt' ? ' class="pay"' : ''}><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
+      caption = cur.cheer ? cur.cheer.replace(/^\S+\s/, '') + ' 🎂' : nye && cur.stop === 'hue' ? 'Happy New Year from Hue!' : cur.n === T.days.length ? 'Heading home with full suitcases.' : ({ hcmc: 'Hot, loud and wonderful: hello Saigon!', mekong: 'Floating through the Mekong Delta.', hue: 'Imperial Hue — drizzle included.', hoian: 'Lantern evenings in Hoi An.', beach: 'Beach days near Hoi An.', hanoi: 'Jackets on: we are in Hanoi.', halong: 'Sailing through Ha Long Bay.' })[scene] || `Today we are in ${s.short || s.city}.`;
+      body = `<h3>${esc(cur.title)}</h3>${cur.cheer ? `<p class="cheer">${esc(cur.cheer)}</p>` : ''}${cur.alert ? `<p class="nowalert">⚠️ ${esc(cur.alert)}</p>` : ''}
+        <ul class="now plain">${(cur.cheer ? cur.plan.filter(p => p.k !== 'idea').slice(-4) : cur.plan.filter(p => p.k !== 'idea').slice(0, 4)).map(p => `<li${p.k === 'opt' ? ' class="pay"' : ''}><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
         ${c ? `<p class="small">🌤 ${c.hi} °C by day, ${c.lo} °C at night · ${esc(c.sky)}. <span class="live" data-wx="${(cur.wx || []).slice(-1)[0]}|${cur.date}"></span></p>` : ''}
         ${cur.sleep === false ? '' : `<p class="small">🏨 Tonight: <b>${esc(s.hotel)}</b> · <a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a></p>`}
         ${nx ? `<p class="small muted">Tomorrow: ${esc(nx.title)}</p>` : ''}
@@ -147,7 +148,7 @@
           <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Open today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div></div>
       <ul class="legend"><li><span class="status good">included</span><span>already paid with the tour</span></li><li><span class="status bad">💶 not included · we pay</span><span>optional extras and meals we pay for ourselves</span></li><li><span class="status info">free time</span><span>nothing planned, our own choice</span></li></ul>
       ${PRINT ? '' : `<p class="routeline">${T.stops.map(s => `<a href="#stop-${s.id}">${s.emoji} ${esc(s.short || s.city)} <b>${s.nights}</b></a>`).join('<i>→</i>')}<span class="muted"> nights</span></p>`}
-      ${PRINT ? '' : `<div class="daybar"><button class="dnav" data-dir="-1" aria-label="Earlier days" hidden>‹</button><div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}</a>`).join('')}</div><button class="dnav" data-dir="1" aria-label="Later days" hidden>›</button></div>`}
+      ${PRINT ? '' : `<div class="daybar"><button class="dnav" data-dir="-1" aria-label="Earlier days" hidden>‹</button><div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}${d.cheer ? ' 🎂' : ''}</a>`).join('')}</div><button class="dnav" data-dir="1" aria-label="Later days" hidden>›</button></div>`}
       ${T.alerts && T.alerts.length ? `<div class="must"><h2>⚠️ Still to sort out</h2>${T.alerts.map(a => `<p><b>${esc(a.t)}</b> ${esc(a.d)}</p>`).join('')}</div>` : ''}
       <h2>✈️ Our flights</h2><div class="grid2">${T.flights.map(flightCard).join('')}</div>
       <details class="fold card" ${PRINT ? 'open' : ''}><summary><b>🧾 Everything to remember for the flights</b> — before, at the airports, in Istanbul, and if something goes wrong</summary><div class="grid2 fg">${T.flightGuide.map(g => `<div><h3>${g.icon} ${esc(g.t)}</h3><ul class="pros">${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${srcs(g.src)}</div>`).join('')}</div></details>
