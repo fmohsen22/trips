@@ -89,7 +89,7 @@
   function dayCard(d) {
     const isToday = d.date === today;
     return `<article class="card day ${isToday ? 'today' : ''}" id="day${d.n}"><div class="day-head"><span class="dnum">${d.n}</span><div><h3>${esc(d.title)}</h3><p class="muted">${dayLong(d.date)}${isToday ? ' · <b>today</b>' : ''}</p></div></div>
-      ${d.cheer ? `<button type="button" class="cheer" data-msg="${esc(d.cheer)}" title="Tap for a surprise">${esc(d.cheer)}</button>` : ''}
+      ${d.cheer ? `<button type="button" class="cheer" data-msg="${esc(d.partyMsg || d.cheer)}" title="Tap for a surprise">${esc(d.cheer)}</button>` : ''}
       ${wxBox(d)}
       ${d.book ? `<div class="bookbox">${d.heroPhoto ? `<img class="bookimg" loading="lazy" src="${esc(d.heroPhoto.src)}" alt="${esc(d.heroPhoto.alt)}" data-alts="${esc((d.heroPhoto.alts || []).join('|'))}" onerror="var a=(this.dataset.alts||'').split('|').filter(Boolean);if(a.length){this.dataset.alts=a.slice(1).join('|');this.src=a[0];return}this.remove()">` : ''}<h4>${esc(d.book.t)}</h4>${d.book.pay ? `<p class="bookpay"><span class="pill pay">💶 we pay</span> ${esc(d.book.pay)}</p>` : ''}<ol>${d.book.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>${d.book.links.map(l => `<a href="${esc(l.u)}" ${l.u[0] === '#' ? 'data-open="1"' : 'target="_blank" rel="noopener"'}>${esc(l.t)}${l.u[0] === '#' ? ' ↓' : ' ↗'}</a>`).join(' · ')}</p></div>` : ''}
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
@@ -119,7 +119,7 @@
       const s = stopOf(cur), nx = T.days.find(d => d.n === cur.n + 1), c = T.climate[(cur.wx || [])[(cur.wx || []).length - 1]];
       scene = cur.scene || cur.stop; badge = `Day ${cur.n} of ${T.days.length}`;
       caption = cur.cheer ? cur.cheer.replace(/^\S+\s/, '') + ' 🎂' : nye && cur.stop === 'hue' ? 'Happy New Year from Hue!' : cur.n === T.days.length ? 'Heading home with full suitcases.' : ({ hcmc: 'Hot, loud and wonderful: hello Saigon!', mekong: 'Floating through the Mekong Delta.', hue: 'Imperial Hue — drizzle included.', hoian: 'Lantern evenings in Hoi An.', beach: 'Beach days near Hoi An.', hanoi: 'Jackets on: we are in Hanoi.', halong: 'Sailing through Ha Long Bay.' })[scene] || `Today we are in ${s.short || s.city}.`;
-      body = `<h3>${esc(cur.title)}</h3>${cur.cheer ? `<button type="button" class="cheer" data-msg="${esc(cur.cheer)}" title="Tap for a surprise">${esc(cur.cheer)}</button>` : ''}${cur.alert ? `<p class="nowalert">⚠️ ${esc(cur.alert)}</p>` : ''}
+      body = `<h3>${esc(cur.title)}</h3>${cur.cheer ? `<button type="button" class="cheer" data-msg="${esc(cur.partyMsg || cur.cheer)}" title="Tap for a surprise">${esc(cur.cheer)}</button>` : ''}${cur.alert ? `<p class="nowalert">⚠️ ${esc(cur.alert)}</p>` : ''}
         <ul class="now plain">${(cur.cheer ? cur.plan.filter(p => p.k !== 'idea').slice(-4) : cur.plan.filter(p => p.k !== 'idea').slice(0, 4)).map(p => `<li${p.k === 'opt' ? ' class="pay"' : ''}><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span>${p.time ? `<b>${esc(p.time)}</b> ` : ''}${esc(p.t)}</span></li>`).join('')}</ul>
         ${c ? `<p class="small">🌤 ${c.hi} °C by day, ${c.lo} °C at night · ${esc(c.sky)}. <span class="live" data-wx="${(cur.wx || []).slice(-1)[0]}|${cur.date}"></span></p>` : ''}
         ${cur.sleep === false ? '' : `<p class="small">🏨 Tonight: <b>${esc(s.hotel)}</b> · <a href="${esc(maps(s.hotelQuery || s.hotel))}" target="_blank" rel="noopener">Map ↗</a></p>`}

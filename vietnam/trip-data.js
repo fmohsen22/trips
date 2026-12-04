@@ -322,6 +322,7 @@
           { h: 'Evening', t: 'Walk the riverside promenade and cross the lit-up Truong Tien bridge after dark.' }] },
       { n: 6, date: '2027-01-03', stop: 'hoian', wx: ['hue', 'hoian'], title: 'Hue → Hai Van Pass → Hoi An · Sophie’s birthday 🎂', weather: '21 °C',
         cheer: '🎂 Happy 33rd birthday, Sophie!',
+        partyMsg: 'Happy birthday my Softoliii 😘',
         heroPhoto: { src: 'birthday.gif', alts: ['Royal Birthday Ballroom Dance.gif', 'birthday.jpg'], alt: 'Sophie and Mohsey as a cartoon princess and prince dancing in a ballroom, with a birthday cake and a sign saying Happy Birthday Princess Softolli' },
         book: { t: '🎂 Sophie turns 33 — the birthday evening', pay: 'None of this is part of the tour: we pay ourselves. Dinner with drinks about €60–90 for two, cocktails about €5–8 each.', steps: [
           '17:30 · Sunset drink at Market Bar, on the terrace above the cloth market (corner of Bach Dang and Hoang Dieu). Open from 16:00, no booking needed.',
