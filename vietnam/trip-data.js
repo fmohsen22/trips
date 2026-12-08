@@ -131,6 +131,21 @@
       cards: [S('Erste Bank / Sparkasse cards', 'https://www.sparkasse.at/sgruppe/privatkunden/konto-karten/s-kreditkarten/kreditkarten-mit-reiseversicherung'), S('Bank Austria Gold', 'https://www.bankaustria.at/files/mastercard_versicherungsvergleich.pdf'), S('card complete', 'https://www.bankaustria.at/files/rsi_classicgold.pdf'), S('PayLife Gold', 'https://www.paylife.at/resource/blob/68484/105af1ae4e4502ef6e129fd6a44720b0/versicherungsschutz-paylife-gold-data.pdf'), S('Raiffeisen Gold', 'https://www.raiffeisen.at/resources/noew/noew/dokumente/kreditkartenfolder2024/2024%2002_Kreditkarte_Gold_Folder.pdf'), S('N26', 'https://n26.com/de-at/reisen/reiseversicherung'), S('American Express Platinum', 'https://www.americanexpress.com/at/vorteile/the-platinum-card/platinum-insurance.html')],
       src: [S('Europäische: ReiseSchutz price sheet', 'https://service.europaeische.at/doc/de/Produktinformationen_ReiseSchutz-PI-RS_2024-DE-003.pdf'), S('Europäische: ReiseSchutz cover', 'https://service.europaeische.at/doc/de/Leistungsbeschreibung_ReiseSchutz_B-PIB-RS_2024-DE-003.pdf'), S('Europäische: KomplettSchutz cover', 'https://service.europaeische.at/doc/de/Leistungsbeschreibung_KomplettSchutz_B-PIB-KS_2024-DE-004.pdf'), S('HanseMerkur: prices', 'https://www.hansemerkur.at/resource/blob/44582/6f79b07cdd20e3aa52ad444f77ce727b/auslandskrankenversicherung-364-praemien-und-leistungen-data.pdf'), S('HanseMerkur: annual policy', 'https://www.hansemerkur.at/reiseversicherungen/jahresversicherungen/jahresauslandskrankenversicherung'), S('ÖAMTC: fact sheet 2027', 'https://www.oeamtc.at/Infoblatt_Weltreisekrankenschutz_barrierefrei.pdf/89.675.409'), S('ÖAMTC: membership prices', 'https://www.oeamtc.at/mitgliedschaft/kosten-fuer-mitgliedschaft-schutzbrief-uebersicht-18057426'), S('ÖAMTC: Weltschutz', 'https://www.oeamtc.at/versicherung/reise-versicherungen/weltschutz/'), S('Allianz', 'https://www.allianz-assistance.at/reiseversicherung/auslandskrankenversicherung.html'), S('UNIQA', 'https://www.uniqa.at/versicherung/reise/reiseversicherung'), S('Wiener Städtische', 'https://www.wienerstaedtische.at/versicherungen/privatkunden/freizeit-reise/auslandsreise-krankenversicherung.html'), S('durchblicker.at comparison', 'https://durchblicker.at/reiseversicherung'), S('Konsument: what travel insurance must cover', 'https://konsument.at/reiseversicherungen'), S('Austrian foreign ministry: Vietnam', 'https://www.bmeia.gv.at/reise-services/reiseinformation/land/vietnam'), S('ÖGK: treatment on other continents', 'https://www.oegk.at/cdscontent/?contentid=10007.870663&portal=oegkportal'), S('oesterreich.gv.at: health insurance abroad', 'https://www.oesterreich.gv.at/de/themen/reisen_und_freizeit/3/1/Seite.2960213')] },
 
+    route: [
+      { k: 'fly', when: '28–29 Dec', t: 'Vienna → Istanbul → Saigon, overnight' },
+      { id: 'hcmc', d: '2 nights, with a day trip to the Mekong Delta on 30 Dec' },
+      { k: 'fly', when: '31 Dec', t: 'flight Saigon → Hue, about 1 h 25' },
+      { id: 'hue' },
+      { k: 'road', when: '3 Jan', t: 'by road over the Hai Van Pass, with stops in Da Nang' },
+      { id: 'hoian', t: 'Hoi An old town' },
+      { k: 'road', when: '6 Jan', t: 'short transfer to the beach resort' },
+      { id: 'beach', t: 'Hoi An beach' },
+      { k: 'fly', when: '11 Jan', t: 'by road to Da Nang airport, then flight to Hanoi, about 1 h 20' },
+      { id: 'hanoi', dates: '11–13 Jan', d: '2 nights' },
+      { k: 'road', when: '13 Jan', t: 'by road to Ha Long Bay' },
+      { id: 'halong', d: '1 night on the cruise boat' },
+      { k: 'road', when: '14 Jan', t: 'back to Hanoi for the last night' },
+      { k: 'fly', when: '15 Jan', t: 'Hanoi → Istanbul → Vienna, home the same evening' }],
     stops: [
       { id: 'hcmc', city: 'Ho Chi Minh City (Saigon)', short: 'Saigon', emoji: '🏙️', nights: 2, dates: '29–31 Dec', hotel: 'Silverland Jolie Hotel 4★', hotelQuery: 'Silverland Jolie Hotel Ho Chi Minh City', addr: '4D Thi Sach, District 1', site: 'https://www.silverlandhotels.com/jolie/', hotelNote: '· 4D Thi Sach, District 1 — five minutes’ walk from the Opera House and Nguyen Hue walking street.',
         weather: 'Hot and dry: about 32 °C by day, 22 °C at night.',

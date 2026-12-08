@@ -147,6 +147,7 @@
         <div class="hero-card nowcard"><small>${dayLong(today)}</small>${body}
           <p class="muted small" id="prog"></p>
           <div class="hero-cta">${cur ? `<a class="btn primary" href="#day${cur.n}">Open today · day ${cur.n}</a>` : ''}<button class="btn ${cur ? '' : 'primary'}" data-go="checklist">Open the checklist</button></div></div></div>
+      ${window.routeMap ? window.routeMap(T, cur && cur.stop) : ''}
       <ul class="legend"><li><span class="status good">included</span><span>already paid with the tour</span></li><li><span class="status bad">💶 not included · we pay</span><span>optional extras and meals we pay for ourselves</span></li><li><span class="status info">free time</span><span>nothing planned, our own choice</span></li></ul>
       ${PRINT ? '' : `<p class="routeline">${T.stops.map(s => `<a href="#stop-${s.id}">${s.emoji} ${esc(s.short || s.city)} <b>${s.nights}</b></a>`).join('<i>→</i>')}<span class="muted"> nights</span></p>`}
       ${PRINT ? '' : `<div class="daybar"><button class="dnav" data-dir="-1" aria-label="Earlier days" hidden>‹</button><div class="chips daychips">${T.days.map(d => `<a class="chip ${d.date === today ? 'on' : ''}" href="#day${d.n}">${d.n} · ${dayShort(d.date)}${d.cheer ? ' 🎂' : ''}</a>`).join('')}</div><button class="dnav" data-dir="1" aria-label="Later days" hidden>›</button></div>`}
