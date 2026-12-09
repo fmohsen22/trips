@@ -134,7 +134,7 @@
     taxi: {
       t: 'Taxis: use the apps, not the street',
       p: ['Uber does not exist in Vietnam — it left in 2018. The app everyone uses is Grab, and it is the best protection against taxi scams: the price is fixed before we get in, the route is tracked, and the driver has a name and a rating.',
-        'Our airport and hotel transfers are part of the tour, so we only need the apps in our free time.'],
+        'At the airports we need no taxi: the tour’s driver picks us up on arrival and all transfers between hotels and airports are included. The apps are for our free time in the cities — evenings out, tailor fittings, trips on free days. That is where we have to be careful.'],
       appsT: 'Download these two apps before travelling',
       apps: [
         { icon: 'app-grab.png', name: 'Grab', price: 'City rides €1–4 · card or cash', d: 'Like Uber, with cars and motorcycle taxis. In English, in all our cities. It takes foreign bank cards (one guide reports a 4 % card fee) or cash.', url: 'https://apps.apple.com/app/id647268330', link: 'Download for iPhone', url2: 'https://www.grab.com/vn/en/', link2: 'Official website' },
@@ -616,7 +616,7 @@
         { id: 'd-cards', t: 'Two bank cards each, kept in different bags', d: 'Tell the banks we are travelling to Vietnam and passing through Türkiye.' }] },
       { icon: '📱', t: 'Phone and apps', items: [
         { id: 'p-grab', t: 'Download Grab on both phones and set it up — our taxi app', when: 'this week, by 13 December', due: '2026-12-13', quick: true, d: 'Uber does not work in Vietnam; Grab is the main taxi app there. Do it now at home: 1) download Grab, 2) sign up with our normal phone number — the code comes by SMS, 3) add a bank card, 4) allow location, 5) save the five hotels as favourites. Each of us on our own phone. Then also download Xanh SM, the electric taxis, as a backup. More under “Taxis: use the apps” on the Itinerary page.', links: [S('Download Grab for iPhone', 'https://apps.apple.com/app/id647268330'), S('Grab website', 'https://www.grab.com/vn/en/'), S('Xanh SM website', 'https://www.xanhsm.com/')] },
-        { id: 'p-grab2', t: 'After landing in Saigon: open Grab once and check it works', when: '29 December', from: '2026-12-29', due: '2026-12-30', d: 'Switch on the eSIM first, then open Grab and look for cars near the hotel. If the card is refused, choose cash in the app.' },
+        { id: 'p-grab2', t: 'First evening in Saigon: open Grab once at the hotel and check it works', when: '29 December', from: '2026-12-29', due: '2026-12-30', d: 'We need no taxi at the airport — the tour’s driver brings us to the hotel. At the hotel, with the eSIM on, open Grab and look for cars nearby, so it is ready for our first free evening. If the card is refused, choose cash in the app.' },
         { id: 'p-esim', t: 'Activate the eSIM from Voyage Privé', d: 'A 3 GB eSIM each is included. Install it at home on Wi-Fi and switch it on after landing. Buy more data if 3 GB runs out — maps and video calls use it fast.' },
         { id: 'p-maps', t: 'Download offline Google Maps', d: 'Ho Chi Minh City, Hue, Hoi An/Da Nang and Hanoi.' },
         { id: 'p-tr', t: 'Google Translate with Vietnamese offline', d: 'The camera mode reads menus.' },
