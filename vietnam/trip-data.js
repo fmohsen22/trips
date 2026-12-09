@@ -164,7 +164,7 @@
       p: ['Vietnam is very safe when it comes to violence. What happens to tourists is small cheating: a wrong price, a wrong note, a “helper” nobody asked for. Almost all of it is avoided with the five rules below.'],
       golden: [
         'Price first. Before we sit down, ride, eat or get a massage: the total for two, in dong, typed on the phone.',
-        'We choose — not them. Anyone who comes up to us (driver, tailor helper, shoe man, “student”) gets a smile and “no, thank you”, and we keep walking.',
+        'We choose — not them. Anyone who comes up to us (driver, tailor helper, shoe cleaner, “student”) gets a smile and “no, thank you”, and we keep walking.',
         'Phone and bag on the wall side, away from the road.',
         'Count the change slowly and count the zeros on every note.',
         'Book rides in the app, and tours and boats through the hotel, the guide or a ticket booth.'],
@@ -185,7 +185,7 @@
         { icon: '🚶', t: 'On the street', items: [
           ['Phone snatching', 'Thieves on scooters grab phones and bags, mostly in Saigon. We step away from the road to look at the map and carry bags across the body, on the wall side.'],
           ['Pickpockets', 'In markets, night markets and crowds on New Year’s Eve. Nothing in back pockets; the passports stay in the hotel safe, a photo is on the phone.'],
-          ['The shoe “repair”', 'In Hanoi a man points at our shoe, starts gluing or polishing and then wants a lot of money. We pull the foot away and walk on.'],
+          ['The shoe cleaner', 'A man points at our shoes, bends down and starts cleaning, polishing or gluing them without asking — sometimes he takes a sandal right off the foot. Then he wants a lot of money and may hold the shoe until we pay. Most common in Hanoi, also in Saigon and Hoi An. We keep our shoes on our feet, say “no, thank you” at the first gesture and keep walking. If it has already happened: we pay a small amount, about 20,000–50,000 dong, and go.'],
           ['The photo with the fruit baskets', 'A seller puts her carrying pole or hat on us for a photo, then asks for money or sells fruit at five times the price. We say no before the pole is on the shoulder.'],
           ['“Free” gifts and collectors', 'A bracelet tied on the wrist, a monk with a gift, a student with a donation list. Nothing is free. We do not take it and do not sign.'],
           ['The new best friend', 'A stranger who has a sister “moving to Vienna” invites us home for tea — it ends in a card game for money. We do not go to anyone’s home.']] },
@@ -217,7 +217,7 @@
         { place: 'Saigon', d: 'Phone snatching from scooters. Bar invitations in Bui Vien. High first prices at Ben Thanh market.' },
         { place: 'Hue', d: 'Cyclo and boat riders at the riverside: total price first. “Guides” who start talking at the Citadel gate.' },
         { place: 'Hoi An', d: 'Tailor helpers in the street. Lantern-boat sellers on the bank. The old-town ticket is real — keep it, it is checked.' },
-        { place: 'Hanoi', d: 'The shoe “repair”, the fruit-basket photo and cyclos. A normal ride in the Old Quarter costs under 200,000 dong.' },
+        { place: 'Hanoi', d: 'The shoe cleaner, the fruit-basket photo and cyclos. A normal ride in the Old Quarter costs under 200,000 dong.' },
         { place: 'Ha Long Bay', d: 'Drinks on board cost extra. The pearl shop on the way is a sales stop.' }],
       help: [
         'A small overcharge is not worth a fight. We pay the fair price, say no to the rest and walk towards other people or back to the hotel.',
