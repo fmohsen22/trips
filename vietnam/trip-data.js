@@ -159,6 +159,72 @@
         'No car in the app? Ask the hotel or restaurant to call a taxi. The two trusted companies are Mai Linh (green) and Vinasun (white with red and green stripes), both with a meter.',
         'Do not take cyclos or street taxis without agreeing the price first — or better, skip them outside the tour.'],
       src: [S('Does Grab work in Vietnam? 2026 guide', 'https://www.vietnamtourism.com/en/does-grab-work-in-vietnam-complete-guide-2026'), S('Expat Focus: taxis and ride-hailing', 'https://www.expatfocus.com/vietnam/guide/vietnam-taxis-and-ride-hailing-services'), S('Hanoi Times: Grab and Xanh SM lead the market', 'https://hanoitimes.vn/grab-and-xanh-sm-dominate-vietnam-s-ride-hailing-market-report.714437.html'), S('Grab at Saigon airport', 'https://www.grab.com/global/airport-rides/tan-son-nhat-international-airport/')] },
+    scams: {
+      t: 'Scams to know — and what we do',
+      p: ['Vietnam is very safe when it comes to violence. What happens to tourists is small cheating: a wrong price, a wrong note, a “helper” nobody asked for. Almost all of it is avoided with the five rules below.'],
+      golden: [
+        'Price first. Before we sit down, ride, eat or get a massage: the total for two, in dong, typed on the phone.',
+        'We choose — not them. Anyone who comes up to us (driver, tailor helper, shoe man, “student”) gets a smile and “no, thank you”, and we keep walking.',
+        'Phone and bag on the wall side, away from the road.',
+        'Count the change slowly and count the zeros on every note.',
+        'Book rides in the app, and tours and boats through the hotel, the guide or a ticket booth.'],
+      phrase: 'Two phrases: “Không, cảm ơn” (khom, gahm un) = no, thank you · “Bao nhiêu tiền?” (bow nyew tee-en) = how much?',
+      groups: [
+        { icon: '🚕', t: 'Taxis, cyclos and rides', items: [
+          ['The fake driver', 'Someone says “you called me” and later asks ten times the price. We only get into the car whose number plate matches the app.'],
+          ['The fast meter', 'A street taxi with a meter that races, or no meter at all. We use Grab; if we need a normal taxi, the hotel calls Mai Linh or Vinasun.'],
+          ['The cyclo price', 'The price was “per minute” or “per person”, or suddenly in dollars. Outside the tour’s cyclo rides we agree the total for two in writing first — or skip it.'],
+          ['“Your hotel is closed”', 'A driver says our hotel is full, closed or has moved and offers another. It is never true. We show the address and insist.'],
+          ['The motorbike “guide”', 'A friendly rider offers a cheap city tour and the price grows on the way. We do not go with people who approach us.']] },
+        { icon: '💵', t: 'Money, cards and cash machines', items: [
+          ['The note swap', 'We hand over 500,000 and are told it was 20,000 — both notes are blue. We say the amount out loud and hold the note up while paying.'],
+          ['Fast change', 'Change is counted quickly and some is missing. We count it at the counter, slowly, before walking away.'],
+          ['“Pay in euros?”', 'Cash machines and card readers offer to convert to euros at a bad rate. We always choose dong and decline the conversion.'],
+          ['Money changers on the street', 'Bad rates or missing notes. We use cash machines; if we must change, a bank or a gold shop with a posted rate.'],
+          ['The card goes away', 'A waiter takes the card out of sight. We pay at the machine or go with the card. A 3 % card fee is normal; a tip typed in without asking is not.']] },
+        { icon: '🚶', t: 'On the street', items: [
+          ['Phone snatching', 'Thieves on scooters grab phones and bags, mostly in Saigon. We step away from the road to look at the map and carry bags across the body, on the wall side.'],
+          ['Pickpockets', 'In markets, night markets and crowds on New Year’s Eve. Nothing in back pockets; the passports stay in the hotel safe, a photo is on the phone.'],
+          ['The shoe “repair”', 'In Hanoi a man points at our shoe, starts gluing or polishing and then wants a lot of money. We pull the foot away and walk on.'],
+          ['The photo with the fruit baskets', 'A seller puts her carrying pole or hat on us for a photo, then asks for money or sells fruit at five times the price. We say no before the pole is on the shoulder.'],
+          ['“Free” gifts and collectors', 'A bracelet tied on the wrist, a monk with a gift, a student with a donation list. Nothing is free. We do not take it and do not sign.'],
+          ['The new best friend', 'A stranger who has a sister “moving to Vienna” invites us home for tea — it ends in a card game for money. We do not go to anyone’s home.']] },
+        { icon: '🍜', t: 'Eating and drinking', items: [
+          ['No prices on the menu', 'Or a second, more expensive menu for tourists. No prices means we ask first or eat somewhere else.'],
+          ['Seafood by weight', 'The fish is “market price” and the bill is a shock. We ask the price per kilo and the weight before it is cooked.'],
+          ['Extras on the table', 'Wet tissues, peanuts or tea we did not order are on the bill. It is only cents, and we can hand them back unopened.'],
+          ['The bar invitation', 'In Saigon’s Bui Vien street and parts of Hanoi’s Old Quarter, a friendly woman asks for a drink, there are no prices, and the bill is €300–600. We choose our own bars from the plan.'],
+          ['The bill', 'We read it before paying: dishes we did not have, a wrong total. We never leave a drink alone.']] },
+        { icon: '🧵', t: 'Shopping and the tailor', items: [
+          ['“My sister has a tailor shop”', 'People in the street or drivers lead tourists to a tailor and get a commission, which we pay. We walk into a tailor we chose ourselves.'],
+          ['Paying everything first', 'We pay at most half as a deposit, get a receipt with the fabric, the price and the date, and pay the rest only after the last fitting.'],
+          ['Market prices', 'The first price is often two or three times too high. We offer about half, smile, and walk away if needed — or buy in a shop with price tags.'],
+          ['Silk, pearls and brands', '“Silk” is often polyester and brands are copies. Fine for a souvenir at a souvenir price.'],
+          ['“We ship it home for you”', 'At the marble village and the pearl stop the guide brings us to a shop. We do not have to buy anything, and nothing heavy fits in a 20 kg bag.']] },
+        { icon: '🎟', t: 'Boats, massages and tours', items: [
+          ['Lantern boats in Hoi An', 'People on the riverbank ask double. The price is fixed at the ticket booths on the river — we buy there.'],
+          ['Basket boats and river boats', 'In Hoi An and on the Perfume River in Hue: the total for two and the length of the ride first. A tip is our choice.'],
+          ['Massage', 'We agree the price and the minutes before, and ask if the tip is included. Some shops demand a big “tip” at the end.'],
+          ['The lucky draw', 'A scratch card or a short “survey” wins us a prize — and a long sales talk for a holiday club. We do not take the card.'],
+          ['Copied names', 'Travel offices and hotels copy the names of good ones. We book nothing on the street; our tours are booked.'],
+          ['On the Ha Long cruise', 'Drinks on board are not included. We look at the price list and check the bill before paying at the end.']] },
+        { icon: '📱', t: 'Phone and online', items: [
+          ['The call from “reception”', 'Someone calls the room and says there is a problem with our card. We give no card number on the phone and walk down to reception.'],
+          ['Messages about our booking', 'An e-mail or WhatsApp “from the hotel” or “from the airline” with a payment link. Everything is already paid: we never pay through a link.'],
+          ['QR codes', 'A sticker with another code is put over a shop’s payment code. We pay by card or cash.'],
+          ['Visa and arrival-card websites', 'Copy sites charge for free forms. We use only the official links on our checklist.']] }],
+      cities: [
+        { place: 'Saigon', d: 'Phone snatching from scooters. Bar invitations in Bui Vien. High first prices at Ben Thanh market.' },
+        { place: 'Hue', d: 'Cyclo and boat riders at the riverside: total price first. “Guides” who start talking at the Citadel gate.' },
+        { place: 'Hoi An', d: 'Tailor helpers in the street. Lantern-boat sellers on the bank. The old-town ticket is real — keep it, it is checked.' },
+        { place: 'Hanoi', d: 'The shoe “repair”, the fruit-basket photo and cyclos. A normal ride in the Old Quarter costs under 200,000 dong.' },
+        { place: 'Ha Long Bay', d: 'Drinks on board cost extra. The pearl shop on the way is a sales stop.' }],
+      help: [
+        'A small overcharge is not worth a fight. We pay the fair price, say no to the rest and walk towards other people or back to the hotel.',
+        'For a Grab ride we report it in the app under the trip — Grab can correct a wrong charge.',
+        'Hotel reception and our guide help with everything, also with calling the police.',
+        'Police 113 · ambulance 115. A stolen card: block it at once in the banking app.'],
+      src: [S('12 tourist traps in Vietnam (2026)', 'https://www.vietnamtourism.com/en/common-scams-in-vietnam-12-tourist-traps-to-avoid-in-2025'), S('Local Vietnam: 14 common scams', 'https://localvietnam.com/vietnam-tips/scams-in-vietnam/'), S('Intrepid: common scams', 'https://www.intrepidtravel.com/adventures/common-scams-in-vietnam/'), S('World Nomads: crime and scams', 'https://www.worldnomads.com/travel-safety/southeast-asia/vietnam/vietnam-crime-and-scams'), S('Hanoi scam guide 2026', 'https://tabiji.ai/scams/hanoi/'), S('Theft and pickpockets in Vietnam', 'https://www.vietnamtourism.com/en/theft-and-pickpockets-in-vietnam-common-scams-and-how-to-stay-safe'), S('The Smart Local: scams in Vietnam', 'https://thesmartlocal.com/vietnam/scams-in-vietnam/'), S('VnExpress: cheating foreign tourists', 'https://e.vnexpress.net/news/travel/cheating-foreign-tourists-threatens-vietnam-s-tourism-recovery-4557118.html')] },
     wheels: {
       t: 'Scooter, bicycle or on foot?',
       p: ['Short answer: Hoi An is the one place where our own wheels are worth it — we have eight nights there, the land is flat and the roads are quiet. Everywhere else we walk and take a Grab.',
@@ -683,6 +749,7 @@
         { id: 'r-saigon', t: 'Reserve dinner in Saigon for 30 December', d: 'Our one proper evening there.' },
         { id: 'r-tailor', t: 'Collect photos of the suit and dress we want', d: 'Front, back and details. Bring a favourite shirt to be copied.' }] },
       { icon: '🏠', t: 'Before leaving home', items: [
+        { id: 'h-scams', t: 'Read “Scams to know” once, together', d: 'Ten minutes on the Itinerary page. The five rules at the top are the ones to remember.' },
         { id: 'o-work', t: 'Out-of-office and handover at work', d: '' },
         { id: 'o-flat', t: 'Flat: heating low, windows shut, bins out, fridge emptied', d: '' },
         { id: 'o-plants', t: 'Someone for the plants and the post', d: '' },
