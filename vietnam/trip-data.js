@@ -143,10 +143,15 @@
       setup: [
         'Install Grab at home, on both phones, and sign up with our normal phone numbers — the confirmation code comes by SMS, which is easy at home and awkward abroad.',
         'Add a bank card in the app and keep cash as a second way to pay. Choose the way to pay before booking.',
-        'Allow location while using the app. In Vietnam the apps need mobile data, so switch on the eSIM first.',
+        'Allow location while using the app. In Vietnam the apps need internet: that comes from the eSIM of the tour company, so we buy no SIM card. Switch the eSIM on after landing.',
         'Type the hotel names once at home and save them as favourites: Silverland Jolie, Senna Hue, Anmira, Renaissance Hoi An, The Q Hotel.'],
+      check: { t: 'Before getting into any car: check these three things', items: [
+        'The number plate is exactly the one shown in the app. This is the one that counts.',
+        'The car is the model and colour shown in the app.',
+        'The driver says our name. We ask “Who are you picking up?” — we never say our name first.'],
+        why: 'The common scam: someone says “you called me”, takes us in a car that is not from the app and then asks for ten times the price. If anything does not match, we do not get in. We wait for our car or cancel in the app.' },
       rules: [
-        'Only get into the car whose number plate matches the app. Check the plate, not the logo on the jacket.',
+        'A jacket, helmet or sticker with the Grab logo proves nothing. Only the number plate does.',
         'Someone who walks up and says “Grab?” is not our driver. Real drivers come only after we book.',
         'The price in the app is the price. Road tolls can be added and are shown in the app; nothing else is.',
         'If we paid by card in the app, we pay nothing in the car.',
