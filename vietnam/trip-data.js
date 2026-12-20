@@ -17,8 +17,9 @@
     },
 
     alerts: [
+      { t: 'Install the eSIM at home, before we leave on 28 December.', d: 'The voucher came with the papers of 19 December: the Hubby app and one code each (page 24 of the Voyage Privé PDF). It must be installed before departure — the steps are in the checklist under “Phone and apps”.' },
       { t: 'Ask Voyage Privé for the last-morning pickup.', d: 'Our flight home leaves Hanoi at 08:45 on 15 January, so we must leave the hotel around 05:15. The tour plan talks about breakfast and sightseeing that morning — that will not happen. Ask for the transfer time in writing and a breakfast box.' },
-      { t: 'Ask Voyage Privé for the two domestic flights.', d: 'We need the airline, flight numbers and times for Saigon → Hue (31 Dec) and Da Nang → Hanoi (11 Jan), and the e-tickets. The 31 Dec time decides how much of New Year’s Eve we have in Hue.' },
+      { t: 'Ask Voyage Privé for the two domestic flights.', d: 'We need the airline, flight numbers and times for Saigon → Hue (31 Dec) and Da Nang → Hanoi (11 Jan), and the e-tickets. The papers of 19 December still only say “we will send more information”. Voyage Privé promises every document at the latest 48 hours before departure, so if nothing has come by 26 December we write to them. The 31 Dec time decides how much of New Year’s Eve we have in Hue.' },
       { t: 'Ask which “Q Hotel” in Hanoi is ours.', d: 'There are two: The Q Hotel Hanoi on Nguyen Truong To (20 minutes’ walk from the lake) and The Q Boutique Hotel on Nguyen Huu Huan (three minutes from the lake). It changes how we get around.' },
       { t: 'We land in Vienna on Friday 15 January at 21:55,', d: 'not on Saturday 16 January as the tour summary says. Our Turkish Airlines ticket is the one that counts.' }
     ],
@@ -94,7 +95,7 @@
         'Immigration: Mohsey shows the Austrian passport and the printed e-visa; Sophie shows her British passport (visa-free for 45 days). Both show the QR code of the digital arrival card.',
         'Check that the entry stamp shows the right date and length of stay before walking on.',
         'If a suitcase is missing, report it at the baggage desk before leaving the hall and keep the report number.',
-        'Our driver waits in arrivals with a name sign. Ignore anyone else offering a taxi.'] },
+        'Our pickup is from Aurora Travel, the tour’s partner in Vietnam. They wait just outside the airport building with a sign showing our name and the Voyage Privé logo — the booking is in Sophie’s name. We do not leave the airport without them, and we ignore anyone else offering a taxi. If we cannot find them: call +84 97 900 13 55.'] },
       { icon: '🛩', t: 'The two flights inside Vietnam', items: [
         'Saigon → Hue on 31 December and Da Nang → Hanoi on 11 January; the tour books them and we still need the times.',
         'Usual limits inside Vietnam: 20 kg checked and 7 kg cabin, and cabin bags are sometimes weighed. Ask the tour which airline it is.',
@@ -391,7 +392,7 @@
       { n: 1, date: '2026-12-29', stop: 'hcmc', wx: ['hcmc'], title: 'Arrival in Ho Chi Minh City', weather: '32 °C',
         plan: [
           { k: 'move', time: '16:30', t: 'Land at Tan Son Nhat airport (flight TK162). Immigration: Mohsey shows passport + printed e-visa, Sophie her passport; both the arrival-card QR code.' },
-          { k: 'incl', t: 'Private transfer to the hotel — the driver waits in arrivals with a name sign. About 30–45 minutes in evening traffic.' },
+          { k: 'incl', t: 'Private transfer to the hotel with Aurora Travel. They wait just outside the airport building with a sign showing our name (the booking is in Sophie’s name) and the Voyage Privé logo. Not there? Call +84 97 900 13 55 and stay at the airport. The drive takes 30–45 minutes in evening traffic.' },
           { k: 'free', t: 'Evening in Saigon: a first walk and dinner.' },
           { k: 'opt', t: 'Traditional Vietnamese herbal massage (the tour sells a 90-minute one for about £33 each).' }],
         meals: [{ t: 'Dinner: on our own' }],
@@ -405,8 +406,8 @@
         photo: P('Canal_in_Mekong_Delta_-_My_Tho_-_Vietnam_(15726848817).jpg', 'A canal in the Mekong Delta', 'Esin Üstün, CC BY 2.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
-          { k: 'incl', t: 'Full-day excursion to the Mekong Delta with our guide: cruise on the Apricot barge, tropical fruit garden, coconut workshop.' },
-          { k: 'incl', t: 'Village visit by bicycle or tuk-tuk, and a traditional rowing-boat trip through the canals.' },
+          { k: 'incl', t: 'Guided excursion to the Mekong Delta: along the waterways on the Apricot barge, then a tropical fruit garden and a coconut workshop, with fruit and sweets to taste.' },
+          { k: 'incl', t: 'A quiet island by bicycle or tuk-tuk, through villages and groves. The papers call this a half-day excursion, but with the drive we are out for most of the day.' },
           { k: 'incl', t: 'Vietnamese lunch.' },
           { k: 'move', t: 'Return to Ho Chi Minh City in the late afternoon.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch ✓', inc: true }, { t: 'Dinner: on our own' }],
@@ -436,29 +437,32 @@
           { h: '🎆 New Year’s Eve — our plan', t: 'Hue has no big fireworks on 31 December; the city holds one free countdown concert whose place changes every year. Our favourite plan is the walkable one: dinner near the hotel, drinks on the walking street, midnight by the river at Truong Tien bridge. See the New Year box below for all four options.', v: ['madam-thu', 'quan-hanh', 'carambole', 'dmz', 'dong-bar', 'cocktail99'] }, { h: 'Lunch before the flight', t: 'If we are still in Saigon at midday, share the famous banh mi (check its opening time first).', v: ['huynh-hoa'] },
           { h: 'If the morning is free', t: 'Walk the classic loop: Notre-Dame Cathedral, the Central Post Office, Book Street, then the War Remnants Museum (allow 90 minutes; it is sobering). Or Ben Thanh market for a first look at souvenirs — do not buy much yet, Hoi An is better.' },
           { h: 'Pack for two climates today', t: 'Saigon is 32 °C, Hue about 21 °C and often wet. Keep a jumper and rain jacket in the cabin bag, and remember the 7 kg cabin limit.' }] },
-      { n: 4, date: '2027-01-01', stop: 'hue', wx: ['hue'], title: 'Hue — bridge, pagoda and street food', weather: '21 °C, possible drizzle',
+      { n: 4, date: '2027-01-01', stop: 'hue', wx: ['hue'], title: 'Hue — Citadel, pagoda and street food', weather: '21 °C, possible drizzle',
         photo: P('Hue_Vietnam_Thien-Mu-Temple-and-Pagoda-01.jpg', 'Thien Mu Pagoda in Hue', 'CEphoto, Uwe Aranas, CC BY-SA 3.0'),
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'incl', t: 'Thanh Toan covered bridge in the countryside.' },
           { k: 'incl', t: 'Thien Mu Pagoda above the Perfume River.' },
-          { k: 'incl', t: 'Evening street-food tour by traditional cyclo.' }],
-        meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Evening street-food tour ✓', inc: true }, { t: 'Lunch: on our own' }],
+          { k: 'incl', t: 'An Hien Garden House, a traditional home with courtyards and old fruit trees.' },
+          { k: 'incl', t: 'The Hue Citadel (Imperial City) — listed as included in the newest papers.' },
+          { k: 'incl', t: 'Evening street-food tour by traditional cyclo. This is our dinner.' }],
+        meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Dinner ✓ (the street-food tour)', inc: true }, { t: 'Lunch: on our own' }],
         tips: [
           { h: 'Breakfast like Hue', t: 'If we are up early, have a bowl of bun bo Hue before the tour starts.', v: ['quan-cam'] }, { h: 'A quiet drink tonight', t: 'The walking streets are closed to traffic on Friday evenings, so tonight is good for a stroll and a cocktail after the food tour.', v: ['cocktail99', 'dmz'] },
           { h: 'Happy New Year', t: 'Expect a gentle start after last night. 1 January is a public holiday in Vietnam: sights are open but busier with local visitors.' },
-          { h: 'Dress for the pagoda', t: 'Shoulders and knees covered, and shoes that slip off easily.' },
+          { h: 'Dress for the pagoda and the Citadel', t: 'Shoulders and knees covered, and shoes that slip off easily. Hats and sunglasses come off inside the halls of the Imperial City.' },
+          { h: 'Ask about the Citadel this morning', t: 'The newest papers list the Hue Citadel in today’s guided excursion. Ask the guide first thing whether the entrance ticket is included too — then tomorrow is truly free.' },
           { h: 'Keep lunch light', t: 'The evening food tour is a lot of food. A bowl of noodles at midday is enough.' }] },
       { n: 5, date: '2027-01-02', stop: 'hue', wx: ['hue'], title: 'Hue — free day', weather: '21 °C',
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'free', t: 'Free day in Hue.' },
-          { k: 'opt', t: 'Excursion: Imperial Citadel, traditional villages, countryside cycling and a cooking demonstration.' }],
+          { k: 'opt', t: 'Excursion to Thuy Bieu village by bicycle: gardens, local craftspeople and cooking traditional dishes, ending at the royal tomb of Tu Duc. Ask Voyage Privé or the guide for the price.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
-          { h: 'Where to eat', t: 'After the Citadel, have banh khoai just outside the walls. For a cheap local lunch try com hen, and for dinner a plate of Hue specialities.', v: ['lac-thien', 'com-hen', 'quan-hanh', 'madam-thu'] },
-          { h: 'Do not leave Hue without the Citadel', t: 'The Imperial City is the reason to come to Hue and it is not in our included programme. Either take the optional excursion, or go on our own: it is a short taxi ride, the ticket is bought at the gate, and it takes two to three hours. Go at opening time, before the tour groups.' },
-          { h: 'With more energy', t: 'In the afternoon take a taxi or Grab to one royal tomb — Tu Duc is the most atmospheric and closest, Khai Dinh the most ornate.' },
+          { h: 'Where to eat', t: 'Banh khoai by the Citadel walls, com hen for a cheap local lunch, and for dinner a plate of Hue specialities.', v: ['lac-thien', 'com-hen', 'quan-hanh', 'madam-thu'] },
+          { h: 'Do not leave Hue without the Citadel', t: 'The Imperial City is the reason to come to Hue. The newest papers put it into yesterday’s guided day. If it was skipped or rushed, go today on our own: it is a short Grab ride, the ticket is bought at the gate (about 200,000 dong each), and it takes two to three hours. Go at opening time, before the tour groups.' },
+          { h: 'A royal tomb', t: 'Take a Grab to one royal tomb — Tu Duc is the most atmospheric and closest, Khai Dinh the most ornate. The tour’s optional bicycle excursion also ends at Tu Duc.' },
           { h: 'Evening', t: 'Walk the riverside promenade and cross the lit-up Truong Tien bridge after dark.' }] },
       { n: 6, date: '2027-01-03', stop: 'hoian', wx: ['hue', 'hoian'], title: 'Hue → Hai Van Pass → Hoi An · Sophie’s birthday 🎂', weather: '21 °C',
         cheer: '🎂 Happy 33rd birthday, Sophie!',
@@ -493,8 +497,8 @@
         plan: [
           { k: 'incl', t: 'Breakfast at the hotel.' },
           { k: 'free', t: 'Free day to explore Hoi An’s ancient town, old houses and markets.' },
-          { k: 'opt', t: 'Excursion to My Son Sanctuary (UNESCO Cham temples), best early in the morning.' },
-          { k: 'incl', t: '30-minute foot massage.' }],
+          { k: 'opt', t: 'Private day tour: My Son Sanctuary (UNESCO Cham temples) and Hoi An’s ancient town, with a guide and a set lunch.' },
+          { k: 'incl', t: '30-minute foot massage. It is in the description of the day, but the newest papers no longer list it under “included” — ask the guide.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
           { h: 'Eat our way through the day', t: 'Cao lau for a late breakfast, the banh mi contest for lunch, white rose dumplings in the afternoon, a glass of wine above the market at dusk.', v: ['cao-lau-thanh', 'banh-mi-phuong', 'madam-khanh', 'white-rose', 'market-bar'] },
@@ -512,7 +516,7 @@
           { h: 'Evening', t: 'Drinks by the river, and if we want the night to go on, the music bar.', v: ['hoianian', 'mango-mango', 'hair-dog'] },
           { h: 'Cycle on our own', t: 'The hotel lends bicycles. The ride through the rice fields to Tra Que herb village and on to An Bang beach is flat and takes about 30 minutes each way. Routes and the scooter question are under “Scooter, bicycle or on foot?”.', go: '#wheels' },
           { h: 'At the fitting', t: 'Move in the clothes: sit, raise the arms, squat. Say clearly what is too tight or too loose and ask for another fitting — a good tailor expects it.' },
-          { h: 'A cooking class', t: 'We have a group cooking class included in Hoi An — ask our guide which day it is planned for, so we do not book a second one.' }] },
+          { h: 'A cooking class and a cocktail', t: 'Our package includes a group cooking class and one free cocktail each in Hoi An. The papers do not say when or where — ask our guide, so we do not book a second class.' }] },
       { n: 9, date: '2027-01-06', stop: 'beach', wx: ['beach'], title: 'Move to the beach resort', weather: '22 °C',
         plan: [
           { k: 'incl', t: 'Breakfast, check out.' },
@@ -577,9 +581,10 @@
         plan: [
           { k: 'incl', t: 'Breakfast, check out, transfer to Da Nang airport (about 45 minutes).' },
           { k: 'move', t: 'Domestic flight Da Nang → Hanoi (about 1 h 20). 20 kg checked + 7 kg cabin.' },
-          { k: 'incl', t: 'Temple of Literature.' },
+          { k: 'incl', t: 'Guided sightseeing after landing: the Vietnam Museum of Ethnology and the Temple of Literature.' },
           { k: 'incl', t: 'Old Quarter and Hoan Kiem Lake; a traditional egg coffee.' },
-          { k: 'incl', t: 'Check in at The Q Hotel.' }],
+          { k: 'incl', t: 'Check in at The Q Hotel.' },
+          { k: 'opt', t: 'Private Old Quarter tour with street-food tastings. Ask the guide for the price.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch and dinner: on our own' }],
         tips: [
           { h: 'Dinner and drinks', t: 'Start with the famous pho or bun cha, then a fresh beer on a tiny stool.', v: ['pho-gia-truyen', 'bun-cha-dac-kim', 'bia-hoi', 'cafe-giang'] },
@@ -602,7 +607,7 @@
           { k: 'incl', t: 'Breakfast, then shared transfer from Hanoi to the harbour (about 2.5 hours).' },
           { k: 'incl', t: 'Board the Indochine Cruise around midday: welcome and lunch.' },
           { k: 'incl', t: 'Cruise among the limestone islands; guided excursions from the boat’s programme (usually a cave, kayaking or a bamboo boat).' },
-          { k: 'incl', t: 'Sunset on deck, dinner and overnight on board.' }],
+          { k: 'incl', t: 'Sunset on deck, dinner and overnight on board. Night fishing from the boat for those who want.' }],
         meals: [{ t: 'Breakfast ✓', inc: true }, { t: 'Lunch ✓', inc: true }, { t: 'Dinner ✓', inc: true }],
         tips: [
           { h: 'What is not included', t: 'Drinks on board are normally extra and priced like a hotel bar. We have one free beer each and 20% off food, drinks and spa — remind the crew of it.' },
@@ -644,7 +649,7 @@
       { icon: '🧳', t: 'Luggage on this tour', d: 'Turkish allows 20 kg + 8 kg cabin, the domestic flights 20 kg + 7 kg. Pack to 20 kg and 7 kg, and leave space for the tailor-made clothes.' },
       { icon: '🤝', t: 'Tipping', d: 'Not compulsory but expected on guided tours. Usual amounts: the guide about 100,000 dong per person per day, the driver about half that, the cruise crew 100,000–200,000 dong each into the tip box. Give it in dong, in an envelope, on the last day with each guide — we will probably have a different guide in each region.', src: [S('Vietnam Tourism', 'https://www.vietnamtourism.com/en/tipping-in-vietnam-2026-when-it-s-insulting-when-it-s-expected'), S('BestPrice Travel', 'https://www.bestpricetravel.com/travel-guide/tipping-vietnam-396.html')] },
       { icon: '🔋', t: 'Power banks on flights', d: 'Since July 2026 power banks must be in the cabin bag, taken out at security, and not used or charged during the flight. Up to 100 Wh is fine.', src: [S('Vietnam News', 'https://vietnamnews.vn/society/1784083/power-banks-must-be-kept-in-carry-ons-during-flights-from-july.html')] },
-      { icon: '🆘', t: 'If something goes wrong', d: 'Police 113, fire 114, ambulance 115. Call the tour’s local emergency number first — get it from Voyage Privé before we leave. Austrian Embassy Hanoi and British Embassy Hanoi both have 24-hour lines; save them in both phones.' }
+      { icon: '🆘', t: 'If something goes wrong', d: 'Police 113, fire 114, ambulance 115. For anything about the tour — a missing driver, a hotel problem, a missed flight — call the emergency number of Aurora Travel, the tour’s partner in Vietnam: +84 97 900 13 55. Their office in Hanoi is +84 366 997 306. Austrian Embassy Hanoi and British Embassy Hanoi both have 24-hour lines; save all of these in both phones.' }
     ],
 
     paid: [
@@ -663,7 +668,7 @@
         { id: 'm-vpfix', t: 'Correct Mohsey’s passport number in the Voyage Privé booking', when: 'by 6 December', due: '2026-12-06', d: 'The contract shows it without the leading letter. The domestic flights are booked on it, so it must match the passport.' },
         { id: 'm-vpflights', t: 'Send Voyage Privé our flight details', when: 'by 6 December', due: '2026-12-06', d: 'Arrival TK162 on 29 Dec at 16:30; departure TK253 on 15 Jan at 08:45. Ask for the pickup time on the last morning in writing (about 05:15) and a breakfast box.' },
         { id: 'm-qhotel', t: 'Ask Voyage Privé which “Q Hotel” in Hanoi is booked', when: 'by 6 December', due: '2026-12-06', d: 'The Q Hotel Hanoi (Nguyen Truong To) or The Q Boutique Hotel (Nguyen Huu Huan).' },
-        { id: 'm-vpdocs', t: 'Get the travel documents from Voyage Privé', when: 'by 15 December', due: '2026-12-15', d: 'Hotel vouchers, the two domestic e-tickets with times, the local agency’s name and 24-hour emergency number, and the day of the cooking class and the water-puppet show.' },
+        { id: 'm-vpdocs', t: 'Get the rest of the travel documents from Voyage Privé', when: 'by 26 December', due: '2026-12-26', d: 'The papers of 19 December brought the eSIM voucher, the name of the local agency (Aurora Travel) and its emergency number. Still missing: the two domestic e-tickets with times, the hotel vouchers, and the days of the cooking class and the water-puppet show. Voyage Privé says everything arrives at the latest 48 hours before departure — on 26 December we check the “Documents” page of the order and write to them if something is missing.' },
         { id: 'm-doc', t: 'Travel-medicine appointment for both of us', when: 'by 6 December', due: '2026-12-06', d: 'Hepatitis A needs about two weeks to protect, so it must happen by about 12 December. Check tetanus, diphtheria, polio and measles; ask about typhoid.' },
         { id: 'm-ins1', t: 'Check Mohsey’s Erste Bank card insurance', when: 'by 6 December', due: '2026-12-06', d: 'Only the Premiumcard (the former Gold card) includes travel insurance; a standard card has none. With a Premiumcard, simply holding the card is enough: treatment and transport home without a limit, trips up to 180 days. Emergency hotline +43 5 0330 72222. If it is a standard card, take the couple price of Europäische ReiseSchutz (€178 for both).', links: [S('Erste Bank / Sparkasse: cards with travel insurance', 'https://www.sparkasse.at/sgruppe/privatkunden/konto-karten/s-kreditkarten/kreditkarten-mit-reiseversicherung'), S('Cover summary', 'https://www.sparkasse.at/content/dam/at/spk-sgruppe/www_sparkasse_at/karten/versicherungsleistungen-s-kreditkarten-gold-platinum-ebspk.pdf')] },
         { id: 'm-ins2', t: 'Buy travel insurance for Sophie', when: 'by 6 December', due: '2026-12-06', d: 'Our pick: Europäische ReiseSchutz, €88, bought online — hospital, doctor, flight home and luggage. Other options are in the insurance section on the Itinerary page.', src: [S('Europäische ReiseSchutz', 'https://www.europaeische.at/reiseversicherungen/reiseschutz')] },
@@ -683,7 +688,8 @@
       { icon: '📱', t: 'Phone and apps', items: [
         { id: 'p-grab', t: 'Download Grab on both phones and set it up — our taxi app', when: 'this week, by 13 December', due: '2026-12-13', quick: true, d: 'Uber does not work in Vietnam; Grab is the main taxi app there. Do it now at home: 1) download Grab, 2) sign up with our normal phone number — the code comes by SMS, 3) add a bank card, 4) allow location, 5) save the five hotels as favourites. Each of us on our own phone. Then also download Xanh SM, the electric taxis, as a backup. More under “Taxis: use the apps” on the Itinerary page.', links: [S('Download Grab for iPhone', 'https://apps.apple.com/app/id647268330'), S('Grab website', 'https://www.grab.com/vn/en/'), S('Xanh SM website', 'https://www.xanhsm.com/')] },
         { id: 'p-grab2', t: 'First evening in Saigon: open Grab once at the hotel and check it works', when: '29 December', from: '2026-12-29', due: '2026-12-30', d: 'We need no taxi at the airport — the tour’s driver brings us to the hotel. At the hotel, with the eSIM on, open Grab and look for cars nearby, so it is ready for our first free evening. If the card is refused, choose cash in the app.' },
-        { id: 'p-esim', t: 'Activate the eSIM from Voyage Privé', d: 'A 3 GB eSIM each is included. Install it at home on Wi-Fi and switch it on after landing. Buy more data if 3 GB runs out — maps and video calls use it fast.' },
+        { id: 'p-esim', t: 'Install the eSIM from Voyage Privé on both phones (Hubby app)', when: 'at home, by 27 December', due: '2026-12-27', quick: true, d: 'The voucher is on page 24 of the Voyage Privé PDF of 19 December, with two codes — one for each of us. At home on Wi-Fi: 1) download the Hubby app (tap or scan the QR code on the voucher), 2) paste one code under “Got a promo code?”, 3) sign up, 4) tap Install eSIM and follow the steps until it says “Installed”. After landing in Saigon: Settings → Mobile → switch the new eSIM on (iPhones call it “Secondary”), turn on Mobile Data and Data Roaming for that eSIM only, and leave roaming off on our normal SIMs. It is 3 GB each; the app sells more if it runs out. Help at any hour: the chat in the app.' },
+        { id: 'p-sos', t: 'Save the tour’s emergency number in both phones', when: 'now', due: '2026-12-27', d: 'Aurora Travel, the tour’s partner in Vietnam: +84 97 900 13 55 (emergencies) and +84 366 997 306 (office in Hanoi). They are also the people who pick us up at Saigon airport.' },
         { id: 'p-maps', t: 'Download offline Google Maps', d: 'Ho Chi Minh City, Hue, Hoi An/Da Nang and Hanoi.' },
         { id: 'p-tr', t: 'Google Translate with Vietnamese offline', d: 'The camera mode reads menus.' },
         { id: 'p-tk', t: 'Turkish Airlines app, logged in to the booking', d: 'For check-in, boarding passes and delay messages.' },
@@ -742,7 +748,7 @@
         { id: 'r-bday', t: 'Book Sophie’s birthday dinner in Hoi An for Sunday 3 January', when: 'by 20 December', due: '2026-12-20', d: 'Our pick: Mango Mango, 45 Nguyen Phuc Chu, phone +84 235 3911 863, for 19:30. Ask for a balcony table facing the river, say it is a 33rd birthday and ask for a candle or small cake. Also ask if they are open that Sunday evening. If calling is awkward, e-mail Anmira Resort and ask reception to reserve for us. The whole evening is on the Itinerary page under day 6.', links: [S('Mango Mango on the map', 'https://www.google.com/maps/search/?api=1&query=Mango+Mango+45+Nguyen+Phuc+Chu+Hoi+An'), S('About Mango Mango', 'https://www.afar.com/places/mango-mango-thanh-pho-hoi-an?p=22'), S('Anmira Resort on the map', 'https://www.google.com/maps/search/?api=1&query=Anmira+Resort+%26+Spa+Hoi+An')] },
         { id: 'r-bday2', t: 'Mohsey: birthday card and present for Sophie in the suitcase', when: 'by 27 December', due: '2026-12-27', d: 'Small and light — it flies in a 20 kg bag. Also worth a short e-mail to Anmira Resort: it is Sophie’s birthday on the day we arrive; many hotels put a little something in the room.' },
         { id: 'r-wheels', t: 'Decide: bicycle or scooter in Hoi An', d: 'Bicycles need nothing. A petrol scooter needs a motorcycle licence and an international driving permit, and the permit has to be bought at ÖAMTC or ARBÖ before we fly. Details on the Itinerary page under “Scooter, bicycle or on foot?”.' },
-        { id: 'r-citadel', t: 'Decide: Hue Citadel with the tour’s excursion or on our own', d: 'It is the one sight in Hue we should not miss.' },
+        { id: 'r-citadel', t: 'Hue Citadel: check with the guide that it is part of the guided day on 1 January', d: 'The newest papers list it as included. If not, we go on our own on 2 January — it is the one sight in Hue we should not miss.' },
         { id: 'r-myson', t: 'Decide: My Son Sanctuary', d: '' },
         { id: 'r-ninh', t: 'Decide: Ninh Binh day trip or a day in Hanoi', d: '' },
         { id: 'r-opt', t: 'Ask Voyage Privé for the prices of the optional excursions', d: 'Then compare with booking them locally.' },
@@ -758,7 +764,7 @@
         { id: 'o-taxi', t: 'Plan the way home on 15 January', d: 'We land at 21:55.' }] },
       { icon: '✈️', t: 'During the trip', items: [
         { id: 't-atm', t: 'Day 1: cash from an ATM at the airport or near the hotel', d: '' },
-        { id: 't-guide', t: 'Day 1: ask the guide for the cooking-class and puppet-show days, and the domestic flight times', d: '' },
+        { id: 't-guide', t: 'Day 1: ask the guide for the cooking-class and puppet-show days, and the domestic flight times', d: 'Also: where the free cocktail in Hoi An is, whether the foot massage in Hoi An is still included, and whether the Hue Citadel ticket is.' },
         { id: 't-tailor', t: 'Day 6: first tailor appointment', d: '' },
         { id: 't-laundry', t: 'Day 9: laundry in Hoi An', d: '' },
         { id: 't-pick', t: 'Day 13: collect the clothes, weigh the bags', d: '' },

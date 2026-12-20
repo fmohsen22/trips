@@ -114,7 +114,7 @@
     const todoRow = it => { const n = dd(it.due); return `<li><a href="#checklist" data-item="${esc(it.id)}"><span class="status ${n < 0 ? 'bad' : n <= 2 ? 'warn' : 'info'}">${rel(n)}</span><span>${esc(it.t)}</span></a></li>`; };
     const stopOf = d => T.stops.find(q => q.id === d.stop);
     const nye = today === '2026-12-31' || today === '2027-01-01';
-    const quick = now.slice(4).find(it => it.quick);
+    const quick = now.slice(4).filter(it => it.quick).slice(0, 2);
     let scene, caption, badge, body;
     if (cur) {
       const s = stopOf(cur), nx = T.days.find(d => d.n === cur.n + 1), c = T.climate[(cur.wx || [])[(cur.wx || []).length - 1]];
@@ -134,7 +134,7 @@
       scene = 'pack'; badge = toGo + (toGo > 1 ? ' days to go' : ' day to go');
       caption = toGo > 14 ? 'Still in wintry Vienna, dreaming of palm trees.' : toGo > 3 ? 'Not long now — time to get the suitcases out.' : 'Almost there. Bags by the door!';
       body = `<h3>Important now</h3>${now.length ? `<ul class="now">${now.slice(0, 4).map(todoRow).join('')}</ul>${now.length > 4 ? `<p class="small"><a href="#checklist" data-go="checklist">+ ${now.length - 4} more with a deadline</a></p>` : ''}` : '<p class="small">Nothing with a deadline is open right now. 🎉</p>'}
-        ${quick ? `<h4>📲 Five-minute job on the phone</h4><ul class="now">${todoRow(quick)}</ul>` : ''}
+        ${quick.length ? `<h4>📲 Five-minute job${quick.length > 1 ? 's' : ''} on the phone</h4><ul class="now">${quick.map(todoRow).join('')}</ul>` : ''}
         ${later ? `<p class="small muted">Coming up: ${esc(later.t)} — from ${dayShort(later.from)}.</p>` : ''}`;
     } else {
       scene = 'home'; badge = 'Home again'; caption = 'Back in Vienna, with a suitcase full of memories.';
