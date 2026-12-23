@@ -36,6 +36,7 @@ const todo = () => { if (!open.length) return; h2('Still open on the royal to-do
 const legs = f => rows(f.filter(l => !l.wait).map(l => [`${l.dep} → ${l.arr}`, `${l.from} → ${l.to} · ${l.air ? l.air + ' ' : ''}${l.no}${l.dur ? ' · ' + l.dur : ''}${l.seats ? ' · seats ' + l.seats : ''}`]));
 const group = name => T.checklist.find(g => g.t.replace(/^\P{L}+/u, '').indexOf(name) === 0);
 const listGroup = name => { const g = group(name); if (!g) return; const it = g.items.filter(i => !i.done); if (!it.length) return; h2(g.t.replace(/^\P{L}+/u, '')); ul(it.map(i => ({ html: `<b>${esc(i.t)}</b>${i.d ? '<br><span style="color:#555">' + esc(i.d) + '</span>' : ''}`, text: i.t + (i.d ? '\n  ' + i.d : '') }))); };
+const form = () => { const it = items.find(i => i.id === 'm-arr'); if (!it || it.done || !it.how || run < '2026-12-25' || run > it.due) return; h2(run < '2026-12-27' ? 'Coming on Sunday 27 December: the Vietnam arrival form' : run === '2026-12-27' ? 'Today’s royal duty: the Vietnam arrival form' : 'Last chance today: the Vietnam arrival form'); p(run < '2026-12-27' ? 'Nothing to do yet. Your agent sends this again on the day; here is how it will go, so that Your Highnesses are prepared.' : 'It is an online form, about ten minutes each. There is no paper form: only the QR code at the end is printed.'); H.push('<ol style="margin:6px 0;padding-left:22px">' + it.how.map(t => `<li style="margin:5px 0">${esc(t)}</li>`).join('') + '</ol>'); it.how.forEach((t, i) => X.push(`${i + 1}. ${t}`)); H.push('<p style="margin:6px 0"><a href="https://prearrival.immigration.gov.vn">Open the official form: prearrival.immigration.gov.vn</a></p>'); X.push('The official form: https://prearrival.immigration.gov.vn'); p('Your agent took the list of questions from travel guides, not from the government itself, so a field may look a little different. If the form asks something unexpected, follow the form.'); };
 const guide = name => { const g = T.flightGuide.find(q => q.t.indexOf(name) === 0); if (!g) return; h2(g.t); ul(g.items); };
 const SCAM = { hcmc: 'Saigon', hue: 'Hue', hoian: 'Hoi An', beach: 'Hoi An', hanoi: 'Hanoi', halong: 'Ha Long Bay' };
 const HELP = () => { h2('If anything goes wrong'); p('Aurora hotline, day and night: +84 888 04 64 99. Voyage Privé emergency number: +84 97 900 13 55. Police 113, ambulance 115. The personal numbers of Ms Thu Ha and the guides are on page 1 of the final papers.'); };
@@ -74,23 +75,23 @@ if (day) {
   if (n === 0) {
     kind = 'depart'; subject = '👑 Today we fly: 16:30 from Vienna — be at the airport by 14:00'; title = 'Today we fly to Vietnam';
     lead = 'the royal journey begins today. Vienna → Istanbul → Ho Chi Minh City with Turkish Airlines. Please be at Vienna airport by 14:00.';
-    h2('The flights'); legs(T.flights[0].legs); ul(T.flights[0].notes);
+    form(); h2('The flights'); legs(T.flights[0].legs); ul(T.flights[0].notes);
     h2('Before Your Highnesses lock the door'); ul(['Both passports and Mohsey’s printed e-visa (two copies: one with the passport, one in the suitcase)', 'Boarding passes saved offline on both phones', 'Suitcases 20 kg at most, cabin bags 8 kg; liquids over 100 ml in the suitcase', 'Power banks, medicines, chargers, a change of clothes and a jumper in the cabin bag', 'eSIM installed (it is switched on only after landing), Grab set up on both phones', 'Bank cards and some euros; the arrival-card QR code as a screenshot', 'Heating low, windows shut, bins out, fridge emptied, keys']);
     ['Vienna airport', 'Istanbul', 'Arriving in Ho Chi Minh City'].forEach(guide); todo(); HELP();
   } else if (n === 1) {
     kind = 'checkin'; subject = '👑 Tomorrow we fly — online check-in opens today at 16:30'; title = 'Tomorrow we fly';
     lead = 'one more sleep. Today there is one fixed job: online check-in opens at 16:30. Tomorrow we leave Vienna at 16:30 and should be at the airport by 14:00.';
-    h2('Today at 16:30: online check-in'); p('In the Turkish Airlines app. Pick seats together for Vienna–Istanbul and save the boarding passes offline on both phones.');
+    form(); h2('Today at 16:30: online check-in'); p('In the Turkish Airlines app. Pick seats together for Vienna–Istanbul and save the boarding passes offline on both phones.');
     h2('Tomorrow’s flights'); legs(T.flights[0].legs);
     ['In the days before', 'Bags'].forEach(guide); todo(); listGroup('Before leaving home'); HELP();
   } else if (n === 3) {
     kind = 'pack'; subject = '👑 Three days to go: time to pack and finish the list'; title = 'Three days to go — packing day';
     lead = 'we fly on Monday 28 December at 16:30. Today is the day to start packing and to close the open jobs. Your agent has put everything in one list.';
-    todo(); ['Documents to carry', 'Phone and apps', 'Money', 'Clothes', 'Beach, boat and sun', 'Small pharmacy', 'Packing and luggage', 'Before leaving home'].forEach(listGroup); guide('Bags'); HELP();
+    form(); todo(); ['Documents to carry', 'Phone and apps', 'Money', 'Clothes', 'Beach, boat and sun', 'Small pharmacy', 'Packing and luggage', 'Before leaving home'].forEach(listGroup); guide('Bags'); HELP();
   } else {
     kind = 'countdown'; subject = `👑 ${n} days to go until Vietnam`; title = `${n} days to go`;
     lead = `we fly on Monday 28 December at 16:30 — ${n} days from now. Here is what is still open.`;
-    todo(); listGroup('Packing and luggage'); listGroup('Before leaving home'); HELP();
+    form(); todo(); listGroup('Packing and luggage'); listGroup('Before leaving home'); HELP();
   }
 } else done({ kind: 'none', run });
 
