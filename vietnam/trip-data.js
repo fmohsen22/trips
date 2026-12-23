@@ -31,6 +31,14 @@
           { wait: '5 h 35 in Istanbul — dinner, a walk, a nap' },
           { dep: '02:25', from: 'Istanbul · Tue 29 Dec', no: 'TK162', dur: '10 h 05', seats: '28B · 28C', arr: '16:30', to: 'Ho Chi Minh City (SGN)' }],
         notes: ['Bags: 20 kg checked + one 8 kg cabin bag each (55×40×23 cm). They are checked through to Saigon.', 'Online check-in opens 24 hours before: Sunday 27 December, 16:30. That is when we get seats on the Vienna–Istanbul flight.', 'Be at Vienna airport by 14:00.', 'Saigon is 6 hours ahead of Vienna.'] },
+      { label: 'Inside Vietnam · 1', title: 'Ho Chi Minh City → Hue', sub: 'Thursday 31 December · Vietnam Airlines · economy · part of the tour',
+        legs: [
+          { dep: '16:10', from: 'Ho Chi Minh City (SGN)', no: 'VN1374', dur: '1 h 30', arr: '17:40', to: 'Hue (HUI)' }],
+        notes: ['Bags: 20 kg checked each; keep the cabin bag to 8 kg.', 'The driver takes us to the airport at about 13:30 — ask the guide on 30 December for the exact time. Be there by 14:40.', 'At the hotel in Hue by about 18:30, in time for New Year’s Eve.', 'Check-in: with the booking code on page 1 of the final papers, in the Vietnam Airlines app or at the desk. Passports needed.'] },
+      { label: 'Inside Vietnam · 2', title: 'Da Nang → Hanoi', sub: 'Monday 11 January · Vietnam Airlines · economy · part of the tour',
+        legs: [
+          { dep: '08:40', from: 'Da Nang (DAD)', no: 'VN162', dur: '1 h 25', arr: '10:05', to: 'Hanoi (HAN)' }],
+        notes: ['Early start: the driver collects us at the beach resort at about 06:15 — confirm the time. Be at the airport by 07:10.', 'Order a breakfast box and settle the resort bill the evening before.', 'Bags: 20 kg checked each; weigh them, the tailor-made clothes add weight.', 'In Hanoi the guide waits at the exit gate, column 12.'] },
       { label: 'Return', title: 'Hanoi → Vienna', sub: 'Friday 15 January · Turkish Airlines · economy · home the same evening',
         legs: [
           { dep: '08:45', from: 'Hanoi (HAN)', no: 'TK253', dur: '10 h 50', seats: '28C · 28B', arr: '15:35', to: 'Istanbul (IST)' },
