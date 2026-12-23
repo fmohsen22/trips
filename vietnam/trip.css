@@ -156,3 +156,24 @@ body.print button.cheer{animation:none}
 .dayfly h4{margin:0 0 2px;font-size:1rem}
 .dayfly .legs{list-style:none;margin:6px 0 2px;padding:0}
 .dayfly p{margin:.3em 0 0}
+
+/* day timeline: time | kind | what */
+.planh{margin:14px 0 0;font-size:1rem}
+.plan.tl{margin-top:6px}
+.plan.tl li{grid-template-columns:92px 190px 1fr;gap:10px;align-items:start}
+.plan.tl .ptime{font-weight:800;font-size:1rem;font-variant-numeric:tabular-nums;line-height:1.35;color:var(--ink)}
+.plan.tl .ptime.approx{font-weight:700}
+.plan.tl .ptime.soft{font-weight:700;font-size:.8rem;color:var(--muted);line-height:1.5;text-transform:uppercase;letter-spacing:.02em}
+@media(max-width:700px){
+  .plan.tl li{grid-template-columns:68px 1fr;column-gap:10px;row-gap:3px}
+  .plan.tl .ptime{grid-row:1 / span 2}
+  .plan.tl .status{grid-column:2}
+  .plan.tl .ptxt{grid-column:2}
+  .plan.tl .ptime.soft{font-size:.7rem}
+}
+/* flight box: what to know */
+.flyinfo{margin:8px 0 0;border-top:1px solid var(--line);padding-top:4px}
+.flyinfo>div{display:grid;grid-template-columns:200px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.flyinfo>div:last-child{border-bottom:0}
+.flyinfo dt{font-weight:700;margin:0}.flyinfo dd{margin:0}
+@media(max-width:700px){.flyinfo>div{grid-template-columns:1fr;gap:1px}}
