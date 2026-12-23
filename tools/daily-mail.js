@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /* Builds the trip e-mail for the Vietnam trip from vietnam/trip-data.js.
    Usage: node tools/daily-mail.js <YYYY-MM-DD | today> [outDir] [--eve]
-   Default: the morning briefing for that date. --eve: the evening-before briefing for the NEXT day
+   Default: the morning briefing for that date. --home / --trip: only before / from the first day in Vietnam. --eve: the evening-before briefing for the NEXT day
    (only produced when the next day starts very early). "today" means today's date in Vietnam.
    With outDir it writes subject.txt, mail.html and mail.txt and prints a short JSON line. */
 const path = require('path'), fs = require('fs');
 global.window = {};
 require(path.join(__dirname, '..', 'vietnam', 'trip-data.js'));
 const T = window.BOOKED, SITE = 'https://trips-three-theta.vercel.app/vietnam/';
-const args = process.argv.slice(2), eve = args.includes('--eve'), pos = args.filter(a => a !== '--eve');
+const args = process.argv.slice(2), eve = args.includes('--eve'), pos = args.filter(a => !/^--/.test(a));
 let run = pos[0];
 if (run === 'today') run = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
 if (!/^\d{4}-\d\d-\d\d$/.test(run || '')) { console.error('usage: daily-mail.js <YYYY-MM-DD|today> [outDir] [--eve]'); process.exit(2); }
@@ -21,6 +21,8 @@ const date = eve ? addDays(run, 1) : run, day = T.days.find(d => d.date === date
 const done = (out) => { if (pos[1]) { fs.mkdirSync(pos[1], { recursive: true }); for (const f of ['mail.html', 'mail.txt', 'subject.txt']) fs.rmSync(path.join(pos[1], f), { force: true }); } console.log(JSON.stringify(out)); process.exit(0); };
 if (eve && !EARLY.includes(date)) done({ kind: 'none', run, reason: 'no early start tomorrow' });
 if (!eve && run > T.days[T.days.length - 1].date) done({ kind: 'over', run, reason: 'the trip is over' });
+if (args.includes('--home') && run >= T.days[0].date) done({ kind: 'over', run, reason: 'we have left home; the trip schedule sends the mails now' });
+if (args.includes('--trip') && run < T.days[0].date) done({ kind: 'none', run, reason: 'still at home; the home schedule sends the mails' });
 
 const items = T.checklist.flatMap(g => g.items.map(it => Object.assign({ group: g.t }, it)));
 const inTrip = date >= T.days[0].date;   // on the road only today's and tomorrow's jobs matter, not the old home list
