@@ -96,6 +96,7 @@
       ${d.alert ? `<p class="note warnnote">⚠️ ${esc(d.alert)}</p>` : ''}
       ${photo(d.photo, 'dayph')}
       <h4 class="planh">🕒 The day, hour by hour</h4><ul class="plan tl">${d.plan.map(p => `<li${p.k === 'opt' ? ' class="pay"' : ''}><span class="ptime${/^\d/.test(p.time || '') ? '' : /^≈/.test(p.time || '') ? ' approx' : ' soft'}">${esc(p.time || '')}</span><span class="status ${TYPE[p.k][0]}">${TYPE[p.k][1]}</span><span class="ptxt">${esc(p.t)}</span></li>`).join('')}</ul>
+      ${d.take ? `<div class="take"><h4>🎒 Take with us today</h4><ul>${d.take.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
       ${d.meals ? `<p class="meals">${d.meals.map(m => `<span class="pill ${m.inc ? 'accent' : 'pay'}">${m.inc ? '' : '💶 '}${esc(m.t.replace(/on our own/, 'we pay'))}</span>`).join(' ')}</p>` : ''}
       ${(() => { const s = T.stops.find(q => q.id === d.stop); return d.sleep === false ? '' : `<div class="tonight"><p>🏨 <b>Tonight: ${esc(s.hotel)}</b>${s.addr ? ' · ' + esc(s.addr) : ''}<br>${hotelLinks(s)}</p>${mapBox(s, false)}</div>`; })()}
       <details class="recs" ${PRINT || isToday ? 'open' : ''}><summary>💡 Our tips for this day</summary>

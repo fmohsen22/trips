@@ -400,6 +400,7 @@
 
     days: [
       { n: 1, date: '2026-12-29', fly: [{ dep: '02:25', from: 'Istanbul (IST)', air: 'Turkish Airlines', no: 'TK162', dur: '10 h 05', seats: '28B · 28C', arr: '16:30', to: 'Ho Chi Minh City (SGN)' }], flyInfo: [['🧳 Suitcases', 'Checked through from Vienna: we collect them here in Saigon, after immigration. 20 kg each.'], ['🎒 Cabin bag', 'One bag up to 8 kg (55×40×23 cm) and one small personal item each. Liquids only in bottles up to 100 ml, in one clear bag.'], ['🔋 Only in the cabin bag', 'Power banks and spare batteries. Also there: passports, the printed e-visa, medicines, valuables and a change of clothes.'], ['🛂 At immigration', 'Mohsey: passport and the printed e-visa. Sophie: British passport. Both: the arrival-card QR code (a screenshot is enough).'], ['📶 Internet', 'Switch the eSIM on after landing: Settings → Mobile → turn the new line on, with data roaming for that line only.'], ['🚗 After the suitcases', 'Guide and driver wait in the arrival hall between columns 8 and 9, with a sign with our name. We need no taxi and no cash for this. Not there? Aurora hotline: +84 888 04 64 99.']], stop: 'hcmc', wx: ['hcmc'], title: 'Arrival in Ho Chi Minh City', weather: '32 °C',
+        take: ['Passports and Mohsey’s printed e-visa, in the cabin bag — not in the suitcase', 'The arrival-card QR code as a screenshot, and a pen', 'Light clothes to change into: it is 32 °C when we land', 'Bank card for the first cash machine; some euros as a reserve', 'The hotel name and address on the phone: Eden Star Saigon, 38 Bui Thi Xuan, District 1'],
         plan: [
           { k: 'move', time: '16:30', t: 'Land at Tan Son Nhat airport (flight TK162). Immigration: Mohsey shows passport + printed e-visa, Sophie her passport; both the arrival-card QR code. Then collect the suitcases.' },
           { k: 'incl', time: '≈17:30', t: 'Meet our guide for the south, Mr Kim Long, and the driver in the arrival hall between columns 8 and 9. They hold a sign with our name (the booking is in Sophie’s name). Not there? Call the Aurora hotline, +84 888 04 64 99, and stay at the airport.' },
@@ -417,6 +418,7 @@
           { h: 'Crossing the road', t: 'Walk slowly and steadily, never run or stop suddenly — the motorbikes flow around you. Keep the phone on the building side of the pavement.' }] },
       { n: 2, date: '2026-12-30', stop: 'hcmc', scene: 'mekong', wx: ['mekong'], title: 'Mekong Delta day trip', weather: '31 °C',
         photo: P('Canal_in_Mekong_Delta_-_My_Tho_-_Vietnam_(15726848817).jpg', 'A canal in the Mekong Delta', 'Esin Üstün, CC BY 2.0'),
+        take: ['Sun hat, sunscreen and mosquito repellent', 'Sandals or shoes that may get wet and muddy', 'Water and a power bank — it is a long day out', 'Small dong notes for tips: the guide (about US$3–5 each for the day), the driver (US$2–3 each) and the boat rower (US$1 each)', 'Passports stay in the room safe; a photo of them on the phone is enough'],
         plan: [
           { k: 'incl', time: '≈07:00', t: 'Breakfast at the hotel.' },
           { k: 'move', time: '08:00', t: 'Leave with our guide: a two-hour drive to Ben Tre province in the Mekong Delta.' },
@@ -444,6 +446,7 @@
           'No ticketed party has been announced in Hue. The city’s countdown concert is free and needs no ticket.'],
           links: [S('Restaurant on the map', 'https://www.google.com/maps/search/?api=1&query=Les+Jardins+de+la+Carambole+32+Dang+Tran+Con+Hue'), S('Restaurant listing', 'https://khamphahue.com.vn/en-us/Tourism/Detail/tid/Les-Jardins-de-la-Carambole-Restaurant.html/pid/15121/cid/Les%20Jardins%20de%20la%20Carambole%20Restaurant'), S('DMZ Bar on the map', 'https://www.google.com/maps/search/?api=1&query=DMZ+Bar+60+Le+Loi+Hue'), S('Full New Year plan', '#nye')] },
         alert: 'The pickup time for the airport is not in the papers. With a 16:10 flight it should be about 13:30 — ask the guide on 30 December.',
+        take: ['Both passports — needed for the flight', 'In the cabin bag: jumper and rain jacket for Hue, power banks, medicines, valuables', 'Suitcases weighed and under 20 kg before the driver comes', 'The restaurant’s phone number, in case the flight is late', 'Something warm for midnight by the river: about 17 °C and damp'],
         plan: [
           { k: 'incl', time: '≈08:00', t: 'Breakfast at the hotel.' },
           { k: 'free', time: 'Morning', t: 'Free in Saigon. Our idea: a Grab to the Opera House, then on foot to Notre-Dame, the Central Post Office and Book Street. Or Ben Thanh market, 12 minutes’ walk.' },
@@ -463,6 +466,7 @@
           { h: 'Pack for two climates today', t: 'Saigon is 32 °C, Hue about 21 °C and often wet. Keep a jumper and rain jacket in the cabin bag, and keep that bag under 8 kg.' }] },
       { n: 4, date: '2027-01-01', stop: 'hue', wx: ['hue'], title: 'Hue — Citadel, pagoda and street food', weather: '21 °C, possible drizzle',
         photo: P('Hue_Vietnam_Thien-Mu-Temple-and-Pagoda-01.jpg', 'Thien Mu Pagoda in Hue', 'CEphoto, Uwe Aranas, CC BY-SA 3.0'),
+        take: ['Shoulders and knees covered — for the pagoda and the Citadel', 'Rain jacket or small umbrella, and comfortable shoes: the Citadel is a lot of walking', 'Dong for the guide’s tip (her only day with us), the driver and the cyclo riders in the evening', 'Cash for lunch', 'An empty stomach for 18:00'],
         plan: [
           { k: 'incl', time: '≈07:00', t: 'Breakfast at the hotel.' },
           { k: 'incl', time: '08:00', t: 'Leave with our Hue guide, Ms Trần Linh: Thanh Toan covered bridge, its market and village.' },
@@ -481,6 +485,7 @@
           { h: 'Our only guided day in Hue', t: 'The guide is with us today only, so her tip is due this evening. Ask her anything we need for tomorrow’s free day, and what time the driver collects us on 3 January (the papers say 08:30).' },
           { h: 'Keep lunch light', t: 'The evening food tour is a lot of food. A bowl of noodles at midday is enough.' }] },
       { n: 5, date: '2027-01-02', stop: 'hue', wx: ['hue'], title: 'Hue — free day', weather: '21 °C',
+        take: ['Rain jacket and a jumper', 'Dong for the Grab rides and the tomb entry (about 150,000 dong each)', 'Shoulders and knees covered if we visit a tomb or temple', 'The hotel card with the address, to show a driver'],
         plan: [
           { k: 'incl', time: '≈08:30', t: 'Breakfast at the hotel.' },
           { k: 'free', time: 'Morning', t: 'Free day. Our idea: a Grab to the royal tomb of Tu Duc (entry about 150,000 dong each).' },
@@ -508,6 +513,7 @@
           'Still awake? Hair of the Dog has music until late. Then a taxi or Grab back to the hotel, about €2–3.'],
           links: [S('Mango Mango on the map', 'https://www.google.com/maps/search/?api=1&query=Mango+Mango+45+Nguyen+Phuc+Chu+Hoi+An'), S('Market Bar on the map', 'https://www.google.com/maps/search/?api=1&query=Market+Bar+Hoi+An+cloth+market'), S('Speakeasy Moon Bar on the map', 'https://www.google.com/maps/search/?api=1&query=Speakeasy+Moon+Bar+23+Nguyen+Phuc+Chu+Hoi+An'), S('Mezcal Cocteleria on the map', 'https://www.google.com/maps/search/?api=1&query=Mezcal+Cocteleria+38+Phan+Chu+Trinh+Hoi+An'), S('About Mango Mango', 'https://www.afar.com/places/mango-mango-thanh-pho-hoi-an?p=22')] },
         photo: P('Hai_Van_Pass.jpg', 'The Hai Van Pass', 'Andre Hospers, CC BY 4.0'),
+        take: ['Sophie’s present and card — hidden in Mohsey’s bag 🎁', 'A jumper or wind jacket to hand: the Hai Van Pass is windy and cloudy', 'Valuables and passports in the day bag, not in the suitcases in the boot', 'Dong for lunch on the way and for the driver’s tip', 'The birthday outfit at the top of the suitcase'],
         plan: [
           { k: 'incl', time: '≈07:30', t: 'Breakfast, check out.' },
           { k: 'move', time: '08:30', t: 'Leave Hue with the driver — today there is no guide. Scenic drive along Lang Co Bay and over the Hai Van Pass.' },
@@ -530,6 +536,7 @@
           { h: 'Getting there and back', t: 'The hotel is a little under 2 km from the old town: five minutes by Grab, or about 25 minutes on foot. The old town is for walking only in the evening, so the car drops us at the edge.' }] },
       { n: 7, date: '2027-01-04', stop: 'hoian', wx: ['hoian'], title: 'Hoi An — old town', weather: '22 °C, showers possible',
         photo: P('Japanese_Covered_Bridge,_Hoi_An,_Vietnam_(6944565326).jpg', 'The Japanese Covered Bridge in Hoi An', 'David McKelvey, CC BY 2.0'),
+        take: ['Photos of the clothes we want copied, for the tailor', 'Dong for the old-town ticket (120,000 dong each) — keep the ticket, it is checked', 'A light rain jacket, and mosquito repellent for the evening by the river', 'Card or cash for the tailor’s deposit — ask for a written receipt'],
         plan: [
           { k: 'incl', time: '≈08:30', t: 'Breakfast at the hotel.' },
           { k: 'idea', time: '≈09:30', t: 'Tailor: choose the fabrics and get measured.' },
@@ -546,6 +553,7 @@
           { h: 'Best times', t: 'Early morning (before 9:00) the streets are empty and good for photos; from 15:00 the centre is closed to motorbikes; after dark the lanterns are lit.' },
           { h: 'My Son or not?', t: 'It is a half-day trip to atmospheric brick temple ruins in the jungle. Worth it if we like history; skip it if we would rather have a slow old-town day.' }] },
       { n: 8, date: '2027-01-05', stop: 'hoian', wx: ['hoian'], title: 'Hoi An — fittings and our cooking class', weather: '22 °C',
+        take: ['For cycling: hat, sunscreen, water and swimwear if we stop at An Bang beach', 'The tailor’s receipt for the fitting', 'Dong for the Grab to the class and back', 'A good appetite at 17:50 — and be on time, the class starts at 18:00'],
         plan: [
           { k: 'incl', time: '≈08:30', t: 'Breakfast at the hotel.' },
           { k: 'idea', time: 'Morning', t: 'Cycle on our own to the Tra Que herb village and An Bang beach: flat, about 30 minutes each way.' },
@@ -564,6 +572,7 @@
           { h: 'The cooking class', t: 'It is a group class and a gift of the tour. Be at Hai Cafe (98 Nguyen Thai Hoc; there is a second entrance at 111 Tran Phu) by 17:50. The transfer is not included: a Grab from the hotel takes five minutes and drops us at the edge of the old town, so leave at 17:20. Welcome drinks and the recipes are included. Keep lunch light.' },
           { h: 'The free cocktail', t: 'Voyage Privé’s summary also promises one free cocktail each in Hoi An. The final papers do not mention it — ask Ms Thu Ha at Aurora where it is.' }] },
       { n: 9, date: '2027-01-06', stop: 'beach', wx: ['beach'], title: 'Move to the beach resort', weather: '22 °C',
+        take: ['Empty the room safe; collect the laundry and anything left at the tailor', 'Swimwear at the top of the suitcase, for the pool on arrival', 'Dong for the driver’s tip', 'Passports to hand: the resort needs them at check-in'],
         plan: [
           { k: 'incl', time: '≈08:30', t: 'Breakfast, then pack.' },
           { k: 'free', time: 'Morning', t: 'Last errands in the old town: a tailor fitting, and drop the laundry.' },
@@ -578,6 +587,7 @@
           { h: 'Ask at check-in', t: 'For the timetable of the resort’s shuttle bus to Hoi An, when we can have our included foot massage (30 minutes each, once in the stay), and where the nearest swimmable stretch of beach is today. We have 15% off the à la carte menu and the spa.' },
           { h: 'From here on, slow down', t: 'Five nights in one place after a busy week: unpack fully and do the laundry (a laundry shop in town costs a fraction of the resort price).' }] },
       { n: 10, date: '2027-01-07', stop: 'beach', wx: ['beach'], title: 'Beach day and fittings', weather: '22 °C',
+        take: ['Sunscreen, hat, swimwear and a cover-up', 'A jumper for the breezy evening', 'The tailor’s receipt, if we go for a fitting', 'Dong for the Grab or the shuttle times from reception'],
         plan: [
           { k: 'incl', time: 'Morning', t: 'Breakfast at the resort.' },
           { k: 'free', time: 'Day', t: 'Beach, pool, gym.' },
@@ -591,6 +601,7 @@
           { h: 'Massage in town', t: 'A one-hour massage in a town spa costs about a third of the resort price.' }] },
       { n: 11, date: '2027-01-08', stop: 'beach', wx: ['beach'], title: 'Marble Mountains', weather: '22 °C',
         photo: P('Marble_Mountains,_Vietnam.jpg', 'The Marble Mountains near Da Nang', 'Bernard Gagnon, CC BY-SA 3.0'),
+        take: ['Good shoes: the Marble Mountains are many steep, slippery steps', 'Shoulders and knees covered for the pagodas in the caves', 'Water, hat, sunscreen', 'Dong for the entrance (about 40,000 dong each, plus the lift if we take it) and the Grab'],
         plan: [
           { k: 'incl', time: 'Morning', t: 'Breakfast at the resort.' },
           { k: 'idea', time: '≈09:00', t: 'Grab to the Marble Mountains, about 25 minutes: caves, Buddhist temples and viewpoints. We pay the ride and a small entrance fee.' },
@@ -603,6 +614,7 @@
           { h: 'How to do it', t: 'The Marble Mountains are about 20 minutes north by Grab. Go at opening time, take the lift up to save the legs for the caves, and allow two hours. Wear shoes with grip — the steps are steep and slippery after rain.' },
           { h: 'Add Da Nang', t: 'From there it is 15 minutes on to Da Nang: My Khe beach promenade, a seafood lunch, and the Dragon Bridge breathes fire and water at 21:00 on weekend evenings — today is a Friday, so check whether it runs tonight.' }] },
       { n: 12, date: '2027-01-09', stop: 'beach', wx: ['beach'], title: 'Pool day', weather: '22 °C',
+        take: ['Hat, sunscreen, water and swimwear for the ride', 'A phone holder or offline map for the way', 'The tailor’s receipt for the last fitting', 'A jumper for the evening'],
         plan: [
           { k: 'incl', time: 'Morning', t: 'Breakfast at the resort.' },
           { k: 'idea', time: '≈09:00', t: 'A morning on two wheels: An Bang beach and the Tra Que herb village, back for the pool by lunch.' },
@@ -617,6 +629,7 @@
           { h: 'A different beach', t: 'An Bang beach, 10 minutes north, has beach bars and restaurants with sunbeds — good for a long lazy lunch with our feet in the sand, even when it is too rough to swim.' },
           { h: 'A sunset idea', t: 'A basket-boat ride in the coconut palm forest at Cam Thanh is touristy but fun, about 45 minutes, best late in the afternoon.' }] },
       { n: 13, date: '2027-01-10', stop: 'beach', wx: ['beach'], title: 'Last beach day and farewell to Hoi An', weather: '22 °C',
+        take: ['The tailor’s receipt, and card or cash for the rest of the bill — try everything on before paying', 'A foldable bag for the new clothes', 'Tonight: suitcases weighed (20 kg), warm jacket and closed shoes laid out for Hanoi', 'Tonight: pay the resort bill and order two breakfast boxes for 06:00'],
         plan: [
           { k: 'incl', time: 'Morning', t: 'Breakfast at the resort.' },
           { k: 'free', time: 'Day', t: 'Final beach and pool day.' },
@@ -632,6 +645,7 @@
       { n: 14, date: '2027-01-11', fly: [{ dep: '08:40', from: 'Da Nang (DAD)', air: 'Vietnam Airlines', no: 'VN162', dur: '1 h 25', arr: '10:05', to: 'Hanoi (HAN)' }], flyInfo: [['🚗 To the airport', 'The driver collects us at the resort at about 06:15 — confirm the time the day before. No guide. The drive takes about 45 minutes; we should be at the airport by 07:10.'], ['🌙 The evening before', 'Pay the resort bill, order two breakfast boxes, pack and weigh the bags. Alarm for 05:15.'], ['🎫 Check-in', 'At the Vietnam Airlines desk, or online from about 24 hours before with the booking code from page 1 of the final papers. The desk closes 40–60 minutes before departure.'], ['🛂 Documents', 'Both passports.'], ['🧳 Suitcase', 'One each, up to 20 kg. The tailor-made clothes add weight: if a bag is over, wear the heavy things or move them to the cabin bag — extra kilos cost money at the desk.'], ['🎒 Cabin bag', 'One bag and one small item each, 10 kg together (bag up to 56×36×23 cm).'], ['🔋 Only in the cabin bag', 'Power banks and spare batteries. Also there: passports, medicines, valuables and the warm jacket — Hanoi is about 17 °C.'], ['🧴 Liquids', 'Bottles over 100 ml go in the suitcase.'], ['🛬 In Hanoi', 'Our guide and the driver wait at the exit gate, column 12. It is about 45 minutes into the city, and the sightseeing starts straight away; the suitcases normally stay in the car until we check in.']], stop: 'hanoi', wx: ['beach', 'hanoi'], title: 'Hoi An → Da Nang → Hanoi', weather: 'Hanoi 17 °C',
         alert: 'Early start: the flight leaves Da Nang at 08:40. And the Museum of Ethnology is closed on Mondays — today is a Monday, so ask the guide what we see instead.',
         photo: P('Temple_of_Literature_Hanoi.jpg', 'The Temple of Literature in Hanoi', 'Arjunullas, CC BY-SA 4.0'),
+        take: ['Both passports — needed for the flight', 'Warm jacket, long trousers and closed shoes on or in the cabin bag: Hanoi is 10 °C colder', 'The breakfast boxes', 'Dong for the guide’s tip (his only day with us) and the driver', 'Power banks in the cabin bag'],
         plan: [
           { k: 'incl', time: '≈06:15', t: 'Check out with a breakfast box. The driver takes us to Da Nang airport, without a guide (about 45 minutes). Confirm the time the day before.' },
           { k: 'move', time: '08:40', t: 'Vietnam Airlines flight VN162 to Hanoi. Bags: 20 kg checked each.' },
@@ -650,6 +664,7 @@
           { h: 'First evening', t: 'Walk around Hoan Kiem Lake after dark — the red bridge to Ngoc Son temple is lit — and then into the Old Quarter for dinner.' }] },
       { n: 15, date: '2027-01-12', stop: 'hanoi', wx: ['hanoi'], title: 'Hanoi — free day or Ninh Binh', weather: '17 °C, grey',
         photo: P('Tam_Coc.jpg', 'Tam Coc near Ninh Binh', 'LigerCommon, public domain'),
+        take: ['Warm jacket and scarf', 'For the mausoleum: long trousers or skirt and covered shoulders — no shorts', 'The puppet-show tickets', 'Dong for entrances, coffee and lunch', 'Phone and bag on the wall side in the Old Quarter'],
         plan: [
           { k: 'incl', time: '≈08:30', t: 'Breakfast at the hotel.' },
           { k: 'free', time: 'Morning', t: 'Free day. Our idea: the Ho Chi Minh Mausoleum area and the One Pillar Pagoda (the mausoleum is usually open in the mornings only).' },
@@ -666,6 +681,7 @@
           { h: 'A Hanoi day on foot', t: 'Morning: Ho Chi Minh Mausoleum area and the One Pillar Pagoda (the mausoleum itself is usually open in the mornings only and closed on some days — check), then the Temple of Literature if we want more time there. Afternoon: Hoa Lo Prison museum, Trang Tien street and the Opera House, then the Old Quarter’s streets by trade.' },
           { h: 'Pack a small bag tonight', t: 'Tomorrow we go to the boat for one night. Ask the hotel to store the big suitcases — we come back here on the 14th.' }] },
       { n: 16, date: '2027-01-13', stop: 'halong', wx: ['halong'], title: 'Hanoi → Ha Long Bay cruise', weather: '16 °C, misty',
+        take: ['Only the small overnight bag — the suitcases stay at the hotel; ask for a luggage receipt', 'Both passports: the ship registers them', 'Warm jacket and hat for the deck, swimwear and a quick-dry towel for the kayak', 'Seasickness tablets, just in case', 'Dong or a card for drinks on board and the crew tip', 'Chargers and a power bank'],
         plan: [
           { k: 'incl', time: '≈07:00', t: 'Breakfast at the hotel.' },
           { k: 'incl', time: '07:30', t: 'Be in the hotel lobby: the shared limousine bus collects us between 07:30 and 08:00. No guide today.' },
@@ -686,6 +702,7 @@
           { h: 'Dress warmly', t: 'It is cold on deck when the boat is moving. Bring the jacket, a jumper, long trousers and socks, plus swimwear in case the boat has a hot tub.' },
           { h: 'Kayaking', t: 'Take the dry bag for the phone, and expect wet feet.' }] },
       { n: 17, date: '2027-01-14', stop: 'hanoi', wx: ['halong', 'hanoi'], title: 'Ha Long Bay → Hanoi · last evening', weather: '17 °C',
+        take: ['Check the cabin, the safe and the bathroom before we leave it at 09:00', 'Card or cash for the bar bill, and the crew tip', 'The luggage receipt for the suitcases in Hanoi', 'From 08:45 this morning: online check-in for the flight home, in the Turkish Airlines app', 'Tonight: everything packed, warm clothes for Vienna at the top'],
         plan: [
           { k: 'incl', time: '06:00', t: 'Coffee, tea and pastries.' },
           { k: 'incl', time: '06:30', t: 'Tai chi on the sundeck.' },
@@ -706,6 +723,7 @@
           { h: 'Early night', t: 'The alarm is at 04:30. Settle the hotel bill tonight, order the breakfast box and confirm the 05:15 pickup. Spend the last dong, or keep a little for the airport.' }] },
       { n: 18, date: '2027-01-15', fly: [{ dep: '08:45', from: 'Hanoi (HAN)', air: 'Turkish Airlines', no: 'TK253', dur: '10 h 50', seats: '28C · 28B', arr: '15:35', to: 'Istanbul (IST)' }, { wait: '6 h in Istanbul' }, { dep: '21:35', from: 'Istanbul (IST)', air: 'Turkish Airlines', no: 'TK1889', dur: '2 h 20', arr: '21:55', to: 'Vienna (VIE)' }], flyInfo: [['🚗 To the airport', 'The driver collects us at the hotel at about 05:15 — the exact time still has to be confirmed. About 45 minutes. Take the breakfast boxes.'], ['🎫 Check-in', 'Online from Thursday 14 January, 08:45 Vietnam time, in the Turkish Airlines app. Bag drop closes 60 minutes before departure.'], ['🧳 Suitcase', 'One each, up to 20 kg. They are tagged through to Vienna — check that the tag says VIE. Each extra kilo is charged.'], ['🎒 Cabin bag', 'One bag up to 8 kg (55×40×23 cm) and one small personal item (40×30×15 cm, up to 4 kg) each.'], ['🧴 Liquids', 'Only bottles up to 100 ml in the cabin bag. Fish sauce, chilli sauce and anything bigger go in the suitcase, well wrapped.'], ['🔋 Only in the cabin bag', 'Power banks and spare batteries. Also there: passports, valuables, and a warm jacket, hat and closed shoes for Vienna.'], ['🛂 Passport control in Hanoi', 'Mohsey shows the passport and the printed e-visa; the visa ends today. Sophie shows the British passport.'], ['🕌 Istanbul', 'We stay inside the transit area and follow “International Transfer”. There is another security check, so empty the water bottles first. The gate is shown about two hours before.'], ['🏠 Vienna', 'We land at 21:55. Sophie can use the Irish passport at the border, if she has it with her.']], stop: 'hanoi', scene: 'fly', wx: ['hanoi', 'vienna'], sleep: false, title: 'Fly home', weather: 'Vienna: about 0 °C',
         alert: 'The tour plan mentions breakfast and a free morning — with an 08:45 flight there is no time for either.',
+        take: ['Both passports, Mohsey’s printed e-visa and the boarding passes', 'Warm jacket, hat and closed shoes in the cabin bag — Vienna is around 0 °C', 'The breakfast boxes and an empty water bottle', 'Chargers, a power bank and something to read for six hours in Istanbul', 'The last dong: spend it at the airport, it is hard to change at home', 'House keys and Austrian SIM settings ready for landing'],
         plan: [
           { k: 'free', time: '04:30', t: 'Alarm.' },
           { k: 'incl', time: '≈05:15', t: 'Private transfer to Noi Bai airport with the driver, without a guide (about 45 minutes). The exact time is not in the papers yet. Breakfast box from the hotel.' },
