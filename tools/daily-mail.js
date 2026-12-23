@@ -111,6 +111,7 @@ if (welcome) {
   if (day.fly) { h2(day.fly.filter(l => !l.wait).length > 1 ? 'Flight tickets' : 'Flight ticket'); legs(day.fly); ul((day.flyInfo || []).filter(r => /To the airport|Check-in|Suitcase|Cabin bag/.test(r[0])).map(r => ({ html: `<b>${esc(r[0])}:</b> ${esc(short(r))}`, text: r[0] + ': ' + short(r) }))); }
   weather(day);
   if (day.take) { h2('Take with you'); ul(day.take.filter(mine)); }
+  if (day.friend) { h2('A friend recommends'); ul(day.friend); }
   hotel(day); todo(); news();
   const next = T.days.find(d => d.n === day.n + 1); if (next && next.fly) tonight(next);
   HELP();
