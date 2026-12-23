@@ -2,6 +2,7 @@
 /* Builds the one short, personal trip e-mail a day for the Vietnam trip from vietnam/trip-data.js: today only (before a flying day also tonight's jobs).
    On 24 December it is a Christmas card with the picture tools/christmas.jpg.
    Usage: node tools/daily-mail.js <YYYY-MM-DD | today> [outDir] --who=mohsey|sophie [--to=a@b.c] [--home | --trip] [--welcome] [--news="..."] [--prefix="[TEST]"]
+   Without --to the address comes from the environment variable TRIP_MAIL_MOHSEY or TRIP_MAIL_SOPHIE.
    --home / --trip: only before / from the first day in Vietnam. --welcome: the one-time invitation instead of the daily mail.
    --birthday-link: a web address for the birthday greeting, shown only to Sophie on 3 January.
    --news: one plain sentence about what changed on the trip page. "today" means today's date in Vietnam.
@@ -76,7 +77,7 @@ const packing = () => {
 };
 const HELP = () => { X.push(''); p('Emergency: Aurora hotline, day and night, +84 888 04 64 99. Police 113, ambulance 115.'); };
 
-let kind, subject, lead; const hail = `Good morning, Your Majesty ${NAME},`;
+let kind, subject, lead; const hail = `${welcome ? '' : 'Good morning, '}Your Majesty ${NAME},`;
 const left = Math.round((Date.parse(T.meta.leave) - Date.parse(run)) / 864e5);
 const tonight = d => {   // only before a flying day: what has to be done today
   h2('Tonight'); p(`Passports ready, suitcases packed and under 20 kg. We start at ${d.plan[0].time.toLowerCase()} tomorrow.`);
@@ -92,7 +93,7 @@ if (welcome) {
   if (left < 1) done({ kind: 'none', run, reason: 'the invitation is only for before the trip' });
   kind = 'welcome'; subject = `👑 A royal invitation: Vietnam in ${left} days`;
   lead = `the royal journey to Vietnam begins in ${left} day${left === 1 ? '' : 's'}, on Monday 28 December at 16:30 from Vienna.`;
-  p('It has started: Mohsey’s agent is now at your service, for Prince Mohsey and Princess Softoli both.');
+  p('It has started: I am Mohsey’s agent, made by Prince Mohsey to help you both during this trip.');
   p('Every morning you receive one short e-mail with what matters that day.');
 } else if (run === '2026-12-24') {
   kind = 'christmas'; subject = `🎄 Merry Christmas! ${left} days to go until Vietnam`; picture = true;
@@ -134,6 +135,6 @@ const link = SITE + (day ? '#day' + day.n : '');
 const sign = 'Your devoted royal travel agent', auto = 'This is an automatic message. Please do not reply.';
 const html = `<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#1c1917;max-width:560px"><p style="margin:0 0 10px;font-size:16px"><b>${esc(hail)}</b></p><p style="margin:0 0 6px">${esc(lead)}</p>${picture ? '<p style="margin:12px 0"><img src="cid:christmas" alt="Merry Christmas" width="560" style="width:100%;max-width:560px;border-radius:10px;display:block"></p>' : ''}${H.join('')}<p style="margin:16px 0 0">Everything else: <a href="${link}">open the trip page</a>.</p><p style="margin:14px 0 0;color:#555;font-size:13px">With a deep bow,<br>${esc(sign)}</p><p style="margin:10px 0 0;color:#888;font-size:12px">${auto}</p></div>`;
 const text = [hail, '', lead, ...X, '', 'Everything else: ' + link, '', 'With a deep bow,', sign, '', auto].join('\n');
-const to = opt('to').split(',').map(a => a.trim()).filter(Boolean);
+const to = (opt('to') || process.env['TRIP_MAIL_' + who.toUpperCase()] || '').split(',').map(a => a.trim()).filter(Boolean);
 if (pos[1]) { fs.mkdirSync(pos[1], { recursive: true }); fs.writeFileSync(path.join(pos[1], 'mail.html'), html); fs.writeFileSync(path.join(pos[1], 'mail.txt'), text); fs.writeFileSync(path.join(pos[1], 'subject.txt'), subject); if (to.length) fs.writeFileSync(path.join(pos[1], 'resend.json'), JSON.stringify(Object.assign({ from: FROM, to, subject, html, text }, picture ? { attachments: [{ filename: 'christmas.jpg', content_type: 'image/jpeg', content_id: 'christmas', content: fs.readFileSync(path.join(__dirname, 'christmas.jpg')).toString('base64') }] } : {}))); console.log(JSON.stringify({ kind, who, run, date, subject, weather: live ? 'live' : 'usual values', htmlBytes: html.length, resend: to.length ? 'resend.json' : null })); }
 else console.log(JSON.stringify({ kind, run, date, subject, text, html }));
