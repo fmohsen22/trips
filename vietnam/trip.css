@@ -150,3 +150,9 @@ body.print button.cheer{animation:none}
 /* Scams */
 #scams{scroll-margin-top:108px}.golden{border:2px solid var(--accent);background:var(--accent-soft);margin-bottom:12px}.golden h3{margin:0 0 6px}.golden ol{margin:.2em 0 .6em;padding-left:1.4em}.golden li{margin:.35em 0;font-weight:600}.golden p{margin:0}
 .scam{margin-bottom:8px}.scam dl{margin:10px 0 2px}.scam dt{font-weight:800;margin-top:10px}.scam dt:first-child{margin-top:0}.scam dd{margin:2px 0 0;color:var(--ink2);font-size:.94rem}
+
+/* flight box inside a day */
+.dayfly{border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--card)}
+.dayfly h4{margin:0 0 2px;font-size:1rem}
+.dayfly .legs{list-style:none;margin:6px 0 2px;padding:0}
+.dayfly p{margin:.3em 0 0}

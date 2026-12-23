@@ -399,7 +399,7 @@
     ],
 
     days: [
-      { n: 1, date: '2026-12-29', stop: 'hcmc', wx: ['hcmc'], title: 'Arrival in Ho Chi Minh City', weather: '32 °C',
+      { n: 1, date: '2026-12-29', fly: [{ dep: '02:25', from: 'Istanbul (IST)', air: 'Turkish Airlines', no: 'TK162', dur: '10 h 05', seats: '28B · 28C', arr: '16:30', to: 'Ho Chi Minh City (SGN)' }], flyNote: 'We left Vienna on Monday 28 December at 16:30 with TK1898. The guide waits in the arrival hall between columns 8 and 9.', stop: 'hcmc', wx: ['hcmc'], title: 'Arrival in Ho Chi Minh City', weather: '32 °C',
         plan: [
           { k: 'move', time: '16:30', t: 'Land at Tan Son Nhat airport (flight TK162). Immigration: Mohsey shows passport + printed e-visa, Sophie her passport; both the arrival-card QR code.' },
           { k: 'incl', t: 'Our guide for the south, Mr Kim Long, and the driver meet us in the arrival hall between columns 8 and 9, with a sign showing our name (the booking is in Sophie’s name). Not there? Call the Aurora hotline, +84 888 04 64 99, and stay at the airport. The drive to the Eden Star hotel takes 30–45 minutes in evening traffic.' },
@@ -430,7 +430,7 @@
           { h: 'Tonight is our only real Saigon evening', t: 'This is the night for a proper dinner and a rooftop drink — we fly to Hue tomorrow. Book a table for about 19:30 before we leave in the morning.' },
           { h: 'Tipping', t: 'Tonight is the last time we see our guide for the south, so the tip for his two days is due today (Aurora suggests US$3–5 per person per day for a guide, US$2–3 for a driver), and the boat rower gets a small note on the spot.' },
           { h: 'Ask the guide before he leaves', t: 'What time the driver collects us tomorrow for the flight to Hue. Tomorrow’s transfer is without a guide.' }] },
-      { n: 3, date: '2026-12-31', stop: 'hue', wx: ['hcmc', 'hue'], title: 'Saigon → Hue · New Year’s Eve', weather: 'Saigon 32 °C → Hue 21 °C',
+      { n: 3, date: '2026-12-31', fly: [{ dep: '16:10', from: 'Ho Chi Minh City (SGN)', air: 'Vietnam Airlines', no: 'VN1374', dur: '1 h 30', arr: '17:40', to: 'Hue (HUI)' }], flyNote: 'Driver to the airport at about 13:30 (to be confirmed). 20 kg checked each. Check in with the booking code on page 1 of the final papers.', stop: 'hue', wx: ['hcmc', 'hue'], title: 'Saigon → Hue · New Year’s Eve', weather: 'Saigon 32 °C → Hue 21 °C',
         book: { t: '🎆 New Year’s Eve — what to book', steps: [
           'Book dinner at Les Jardins de la Carambole for about 20:00: 32 Dang Tran Con, inside the Citadel walls, phone +84 234 3548 815. There is no online booking, so call, or e-mail Senna Hue and ask reception to reserve for two.',
           'Ask the restaurant: are you open on 31 December, is there a set menu, and what does it cost?',
@@ -593,7 +593,7 @@
           { h: 'Before paying the tailor', t: 'Try everything on one last time in the shop and check seams, buttons and linings in daylight.' },
           { h: 'Pack tonight — early start tomorrow', t: 'The flight to Hanoi leaves at 08:40, so the driver comes at about 06:15 (confirm the time). Settle the bill tonight and order a breakfast box. The limit is 20 kg checked, and the new clothes add weight: weigh the bags at the resort; if we are over, wear the heavy things or post a parcel home from Hoi An.' },
           { h: 'Hanoi is cold', t: 'Put the jumper, jacket and long trousers at the top of the bag.' }] },
-      { n: 14, date: '2027-01-11', stop: 'hanoi', wx: ['beach', 'hanoi'], title: 'Hoi An → Da Nang → Hanoi', weather: 'Hanoi 17 °C',
+      { n: 14, date: '2027-01-11', fly: [{ dep: '08:40', from: 'Da Nang (DAD)', air: 'Vietnam Airlines', no: 'VN162', dur: '1 h 25', arr: '10:05', to: 'Hanoi (HAN)' }], flyNote: 'Driver at the beach resort at about 06:15 (to be confirmed). 20 kg checked each. In Hanoi the guide waits at the exit gate, column 12.', stop: 'hanoi', wx: ['beach', 'hanoi'], title: 'Hoi An → Da Nang → Hanoi', weather: 'Hanoi 17 °C',
         alert: 'Early start: the flight leaves Da Nang at 08:40. And the Museum of Ethnology is closed on Mondays — today is a Monday, so ask the guide what we see instead.',
         photo: P('Temple_of_Literature_Hanoi.jpg', 'The Temple of Literature in Hanoi', 'Arjunullas, CC BY-SA 4.0'),
         plan: [
@@ -650,7 +650,7 @@
           { h: 'Check in for the flight', t: 'Turkish Airlines online check-in opens at 08:45 this morning. Do it on the phone and save the boarding passes offline.' },
           { h: 'This afternoon', t: 'Last shopping in the Old Quarter: coffee and a phin filter, lacquerware, silk, tea. Then pack completely and weigh the bags — 20 kg checked, 8 kg cabin.' },
           { h: 'Early night', t: 'The alarm is at 04:30. Settle the hotel bill tonight, order the breakfast box and confirm the 05:15 pickup. Spend the last dong, or keep a little for the airport.' }] },
-      { n: 18, date: '2027-01-15', stop: 'hanoi', scene: 'fly', wx: ['hanoi', 'vienna'], sleep: false, title: 'Fly home', weather: 'Vienna: about 0 °C',
+      { n: 18, date: '2027-01-15', fly: [{ dep: '08:45', from: 'Hanoi (HAN)', air: 'Turkish Airlines', no: 'TK253', dur: '10 h 50', seats: '28C · 28B', arr: '15:35', to: 'Istanbul (IST)' }, { wait: '6 h in Istanbul' }, { dep: '21:35', from: 'Istanbul (IST)', air: 'Turkish Airlines', no: 'TK1889', dur: '2 h 20', arr: '21:55', to: 'Vienna (VIE)' }], flyNote: 'Leave the hotel at about 05:15.', stop: 'hanoi', scene: 'fly', wx: ['hanoi', 'vienna'], sleep: false, title: 'Fly home', weather: 'Vienna: about 0 °C',
         alert: 'The tour plan mentions breakfast and a free morning — with an 08:45 flight there is no time for either.',
         plan: [
           { k: 'incl', time: '05:15', t: 'About this time: private transfer to Noi Bai airport with the driver, without a guide (about 45 minutes). The exact time is not in the papers yet. Breakfast box from the hotel.' },
